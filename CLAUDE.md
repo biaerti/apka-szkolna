@@ -33,7 +33,7 @@ Wzór: `filmiki/przenosnia/`, `frazeologizmy/`, `zdrobnienia/`, `zlosc/`, `recyt
 4. `python filmiki/X/generuj-audio.py film1` (audio + timeline + forced alignment).
 5. `film1.html`: sceny `<section data-id="...">`, animacje wiązane ze słowem narracji przez `data-slowo`. Sprawdź, czy każde `data-slowo` występuje w słowach sceny w `timeline-film1.json`.
 6. `node filmiki/X/podejrzyj.mjs film1 <czasy końców scen>` → obejrzyj zrzuty (ucięte i zawinięte napisy) → popraw.
-7. `node filmiki/X/renderuj.mjs film1` → `output/filmiki/X-film1.mp4` → `python filmiki/wyslij.py X-film1.mp4` → kopia do `public/filmiki/` (dev).
+7. `node filmiki/X/renderuj.mjs film1` → `output/filmiki/X-film1.mp4` → `python filmiki/wyslij.py X-film1.mp4` (sam kompresuje do `output/filmiki-male/`, ok. połowa rozmiaru - darmowy Supabase ma 1 GB na cały Storage) → kopia do `public/filmiki/` (dev).
 8. Wpis w `src/data/filmiki.ts`, a w lekcji: `slideVideo('X-film1')` i zaraz po nim `...(ownSetId ? [{ ...slideRecap(ownSetId), questionCount: 5 }] : [])` z `makeSlides: (previousSetId, ownSetId)`.
 9. `questions` lekcji = **nowe, podobne** zadania do koła po filmie, inne niż w filmie. Kolejność slajdów: [czytanka/ramka] → film → notatka → 2-3 karty „Ćwiczymy razem”.
 10. **Pytania po czytance** (od 2026-11-19): zaraz po czytance slajd z 3-4 pytaniami do klasy (ustnie), np. o relacji bohaterów we fragmencie, prowadzące do pojęcia z filmu. `kind: 'text'`, `krokowo: true`, `studentAction: 'oral'` (wzór: `poCzytance` w `lekturaChlopcy.ts`): pytania wchodzą po kolei strzałką w prawo, klik myszą w prawą połowę ekranu od razu daje kolejny slajd. Odpowiedzi w planie lekcji.
