@@ -38,6 +38,7 @@ import {
 } from '../lib/dyktando';
 import { toDateKey } from '../lib/dates';
 import { doPoprawy, dzienMiesiac, lekcjaTygodnia, type UwagaUcznia } from '../lib/dyktandoPostepy';
+import { DO_PIATKI, SPOZNIEN_NA_MINUS, terminowosc, type StanTerminu } from '../lib/dyktandoTerminowosc';
 import { Arkusz, DolnyPrzycisk, GornyPasek, Karta as KartaPortalu, btnDrugi, btnGlowny, IkonaGlosnik } from './portal/ui';
 import type { KontoUcznia, WynikUcznia } from './portal/konto';
 
@@ -529,6 +530,99 @@ function KartaUwagWnetrze({
   );
 }
 
+/**
+ * Pasek do piatki: kratka na kazda lekcje (zielona w terminie, pomaranczowa po
+ * terminie, czerwona przepadla). DO_PIATKI lekcji w terminie = piatka, kazde
+ * SPOZNIEN_NA_MINUS spoznienia = minus (src/lib/dyktandoTerminowosc.ts).
+ */
+function PasekPiatki({ wyniki, dzis }: { wyniki: WynikUcznia[]; dzis: string }) {
+  const napis = useNapis();
+  const t = terminowosc(wyniki, dzis);
+  const kolor: Record<StanTerminu, string> = {
+    naCzas: 'bg-[#22a95b]',
+    spozniona: 'bg-[#f39a2d]',
+    brak: 'bg-[#e5534b]',
+    trwa: 'bg-[#d9ccff] ring-2 ring-[#8b5cf6] ring-offset-1',
+    przyszla: 'bg-[#ecebe5]',
+  };
+  const opisStanu: Record<StanTerminu, Tekst> = {
+    naCzas: { pl: 'w terminie', ua: 'вчасно', es: 'a tiempo' },
+    spozniona: { pl: 'po terminie', ua: 'із запізненням', es: 'con retraso' },
+    brak: { pl: 'nie zrobiona', ua: 'не зроблено', es: 'sin hacer' },
+    trwa: { pl: 'ten tydzień', ua: 'цей тиждень', es: 'esta semana' },
+    przyszla: { pl: 'jeszcze nie', ua: 'ще ні', es: 'todavía no' },
+  };
+  return (
+    <section
+      aria-label={napis({ pl: 'Pasek do piątki', ua: 'Шлях до п’ятірки', es: 'Camino al 5' })}
+      className={clsx(
+        'mt-5 rounded-3xl p-5',
+        t.piatka ? 'bg-[#fff4c2] shadow-[0_6px_0_#f0c419]' : 'bg-white shadow-[0_1px_0_rgba(0,0,0,0.04),0_8px_24px_-12px_rgba(0,0,0,0.12)]',
+      )}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#8a8a85]">
+            {napis({ pl: 'Pasek do piątki', ua: 'Шлях до п’ятірки', es: 'Camino al 5' })}
+          </p>
+          <p className="mt-1 text-xl font-extrabold leading-tight">
+            {t.piatka
+              ? napis({ pl: 'Masz piątkę! ⭐', ua: 'У тебе п’ятірка! ⭐', es: '¡Tienes un 5! ⭐' })
+              : napis({
+                  pl: `${t.naCzas} z ${DO_PIATKI} lekcji w terminie`,
+                  ua: `${t.naCzas} з ${DO_PIATKI} уроків вчасно`,
+                  es: `${t.naCzas} de ${DO_PIATKI} lecciones a tiempo`,
+                })}
+          </p>
+        </div>
+        <span
+          className={clsx(
+            'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl font-extrabold',
+            t.piatka ? 'bg-[#f0b400] text-white shadow-[0_3px_0_#c98f00]' : 'bg-[#ecebe5] text-[#b5b4ad]',
+          )}
+          aria-hidden="true"
+        >
+          5
+        </span>
+      </div>
+      <div className="mt-4 flex gap-1.5">
+        {t.lekcje.map((l) => (
+          <span
+            key={l.lekcja.id}
+            className={clsx('h-5 flex-1 rounded-lg', kolor[l.stan])}
+            title={`${l.lekcja.nr}. ${l.lekcja.temat}: ${napis(opisStanu[l.stan])}`}
+          />
+        ))}
+      </div>
+      <p className="mt-3 text-sm leading-snug text-[#5b5b57]">
+        {napis({
+          pl: `Zrób lekcję do niedzieli. Każde ${SPOZNIEN_NA_MINUS} spóźnienia to minus.`,
+          ua: `Зроби урок до неділі. Кожні ${SPOZNIEN_NA_MINUS} запізнення - мінус.`,
+          es: `Haz la lección antes del domingo. Cada ${SPOZNIEN_NA_MINUS} retrasos, un punto negativo.`,
+        })}
+      </p>
+      {(t.spoznienia > 0 || t.minusy > 0) && (
+        <p className={clsx('mt-2 text-sm font-bold', t.minusy ? 'text-[#c0362c]' : 'text-[#b4560b]')}>
+          {napis({
+            pl: `Spóźnienia: ${t.spoznienia}${t.minusy ? ` · minusy: ${t.minusy}` : ` · do minusa: ${t.doMinusa}`}`,
+            ua: `Запізнення: ${t.spoznienia}${t.minusy ? ` · мінуси: ${t.minusy}` : ` · до мінуса: ${t.doMinusa}`}`,
+            es: `Retrasos: ${t.spoznienia}${t.minusy ? ` · negativos: ${t.minusy}` : ` · para el negativo: ${t.doMinusa}`}`,
+          })}
+        </p>
+      )}
+      {!t.piatka && !t.piatkaMozliwa && (
+        <p className="mt-2 text-sm text-[#5b5b57]">
+          {napis({
+            pl: 'Na piątkę już za późno, ale każda lekcja w terminie chroni przed minusem.',
+            ua: 'На п’ятірку вже пізно, але кожен урок вчасно захищає від мінуса.',
+            es: 'Ya no llegas al 5, pero cada lección a tiempo te protege del negativo.',
+          })}
+        </p>
+      )}
+    </section>
+  );
+}
+
 /** Lekcja, ktora uczen powinien zrobic teraz: tygodnia, a gdy zrobiona - najstarsza zalegla. */
 export function lekcjaDoZrobienia(dzis: string, zrobiona: (id: string) => boolean): DyktandoLekcja | undefined {
   const tydzien = lekcjaTygodnia(dzis);
@@ -623,6 +717,8 @@ function ListaKursu({
           )}
         </section>
       )}
+
+      {wyniki && <PasekPiatki wyniki={wyniki} dzis={dzis} />}
 
       <ol className="relative mt-6 space-y-3 before:absolute before:bottom-6 before:left-[1.85rem] before:top-6 before:w-1 before:rounded-full before:bg-[#e6e5df]">
         {DYKTANDA.map((l) => {

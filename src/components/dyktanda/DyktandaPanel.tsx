@@ -12,6 +12,7 @@ import { getSupabase, isSupabaseConfigured } from '../../data/supabase';
 import { useStore } from '../../data/store';
 import type { Student } from '../../data/types';
 import { JEZYKI, DYKTANDA, type DyktandoLekcja, type Jezyk } from '../../data/dyktanda';
+import { DO_PIATKI, SPOZNIEN_NA_MINUS, terminowosc } from '../../lib/dyktandoTerminowosc';
 import { toDateKey } from '../../lib/dates';
 import {
   INNE,
@@ -871,6 +872,7 @@ export function DyktandaPanel({ klasaId = null }: { klasaId?: string | null }) {
                   <th className="px-4 py-2">Uczeń</th>
                   {tydzien && <th className="px-3 py-2">Lekcja {tydzien.lekcja.nr} (ten tydzień)</th>}
                   <th className="px-3 py-2">Lekcje 1-{DYKTANDA.length}</th>
+                  <th className="px-3 py-2" title={`Piątka za ${DO_PIATKI} lekcji w terminie, minus co ${SPOZNIEN_NA_MINUS} spóźnienia`}>Terminy</th>
                   <th className="px-3 py-2">Najczęstsze błędy</th>
                   <th className="px-3 py-2">Uwaga</th>
                   <th className="px-3 py-2"><span className="sr-only">Szczegóły</span></th>
@@ -885,7 +887,8 @@ export function DyktandaPanel({ klasaId = null }: { klasaId?: string | null }) {
                     .filter((x) => x.uczen_id === u.id)
                     .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
                   const bledy = bledyUcznia(u.id);
-                  const kolumny = tydzien ? 6 : 5;
+                  const kolumny = tydzien ? 7 : 6;
+                  const terminy = terminowosc(moje, dzis);
                   return (
                     <Fragment key={u.id}>
                       <tr className={clsx('border-b border-gray-100', otwartyTen && 'bg-gray-50')}>
@@ -932,6 +935,17 @@ export function DyktandaPanel({ klasaId = null }: { klasaId?: string | null }) {
                               );
                             })}
                           </ol>
+                        </td>
+                        <td className="whitespace-nowrap px-3 py-2.5 text-xs">
+                          <span className={clsx('font-semibold', terminy.piatka ? 'text-green-700' : 'text-gray-800')}>
+                            {terminy.piatka ? '5 ✓' : `${terminy.naCzas}/${DO_PIATKI} do 5`}
+                          </span>
+                          {terminy.spoznienia > 0 && (
+                            <span className={clsx('ml-2', terminy.minusy ? 'font-semibold text-red-700' : 'text-amber-800')}>
+                              spóźn. {terminy.spoznienia}
+                              {terminy.minusy ? ` · minus ×${terminy.minusy}` : ''}
+                            </span>
+                          )}
                         </td>
                         <td className="px-3 py-2.5">
                           {bledy.length ? (
