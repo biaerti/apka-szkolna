@@ -248,7 +248,7 @@ export const ROZDZIAL3_TOPICS: Topic[] = [
       ].join('\n')],
       ['Przebieg (45 min)', przebieg({
         film: '„Opis przedmiotu” (7:52) - zagadka z budzikiem, plan, kolejność, zmysły, 3 zadania',
-        karty: '„Która część opisu?”, „Jakim zmysłem?”, „Z czego jest?”',
+        karty: '„Która część opisu?”, „Jakim zmysłem?”, „Z czego jest?”, potem slajd **„Opisz ten przedmiot”** (ok. 10 min): zdjęcie blaszanego robota, każdy pisze w zeszycie opis z trzech części, 2-3 osoby czytają, klasa sprawdza kolejność od ogółu do szczegółu',
         dom: 's. 110 zad. 3 - opis rzeczy, na którą zbierasz pieniądze (wstęp, rozwinięcie, zakończenie, każda część od nowej linijki).',
       })],
       ['Jak wyjaśnić', [
@@ -270,6 +270,22 @@ export const ROZDZIAL3_TOPICS: Topic[] = [
       ...kolo(previousSetId),
       slideVideo('opis-przedmiotu-film1'),
       ...razem('k4-opis-czesc', 'k4-opis-zmysly', 'k4-opis-material'),
+      {
+        id: newId(),
+        kind: 'image',
+        // Zdjecie z Unsplash (licencja Unsplash, Phillip Glickman), przyciete do samego robota.
+        url: '/prezentacje/opis-przedmiotu-robot.jpg',
+        title: 'Opisz ten przedmiot',
+        body: [
+          'Napisz w zeszycie opis tej zabawki (5-7 zdań).',
+          '- **Wstęp:** co to jest i skąd ją masz (wymyśl).',
+          '- **Rozwinięcie:** od ogółu do szczegółu - wielkość, kształt, kolor, materiał, części.',
+          '- **Zakończenie:** do czego służy, co o niej myślisz.',
+          'Nie powtarzaj ciągle słowa „robot”.',
+        ].join('\n'),
+        studentAction: 'write-answer',
+        studentActionText: 'Do zeszytu',
+      },
       slideNote('Opis przedmiotu', 'Opis przedmiotu ma **wstęp** (co to jest, skąd to mam), **rozwinięcie** (wygląd od ogółu do szczegółu: wielkość, kształt, kolor, materiał, części) i **zakończenie** (do czego służy, co o nim myślę).'),
     ],
   },

@@ -280,7 +280,8 @@ describe('buildTextbook4', () => {
       // Po filmie 2-3 karty, a notatka zamyka lekcje.
       const poFilmie = lesson.slides.slice(kinds.indexOf('video') + 1);
       expect(poFilmie[poFilmie.length - 1].kind).toBe('note');
-      const karty = poFilmie.slice(0, -1);
+      // Lekcje pisania moga miec po kartach slajd ze zdjeciem do opisania w zeszycie.
+      const karty = poFilmie.slice(0, -1).filter((s) => !(s.kind === 'image' && s.studentAction === 'write-answer'));
       expect(karty.length).toBeGreaterThanOrEqual(2);
       expect(karty.length).toBeLessThanOrEqual(3);
       expect(karty.every((s) => s.kind === 'cwiczenie' && Boolean(cwiczenieById(s.cwiczenieId)))).toBe(true);
