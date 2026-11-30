@@ -23,18 +23,18 @@ Uczniowie mówią po polsku, więc pierwsza część jest krótka: tylko te dźw
 
 | Nr | Od | Temat | Co sprawia kłopot |
 |----|----|-------|-------------------|
-| 1 | 23.11 | sz, cz, ch | jeden dźwięk - dwie litery; ch to nie [ч] (Hiszpanie: ch = j) |
-| 2 | 30.11 | ł, l, w | ł = ў; w = в, a nie v (Hiszpanie: w = v, ł = u z „huevo”) |
-| 3 | 7.12 | y, i, j | и = y, і = i, й = j; po cz, sz, rz, ż zawsze y (Hiszpanie: j = y z „yo”, y to samogłoska) |
-| 4 | 14.12 | ś, ć, ń, ź | kreska przed spółgłoską i na końcu, przed samogłoską si, ci, ni, zi (Hiszpanie: ń = ñ) |
-| 5 | 21.12 | ą, ę | он/ен; ogonek na końcu wyrazu (idę, mają) |
-| 6 | 4.01 | c, dz, dż, dź | c = [ц] (Hiszpanie: c to zawsze „ts”), dż = дж |
-| 7 | 11.01 | ó czy u | ó wymienia się na o, e, a (stół - stoły); końcówki -ów, -ówka |
-| 8 | 18.01 | rz czy ż | rz wymienia się na r (morze - morski), ż na g, z, s, h (mogę - może) |
-| 9 | 25.01 | ch czy h | h wymienia się na g, z, ż (wahać - waga); ch na końcu wyrazu |
-| 10 | 1.02 | wielka powtórka | wszystkie reguły naraz, dłuższe zdania |
+| 1 | 30.11 | sz, cz, ch | jeden dźwięk - dwie litery; ch to nie [ч] (Hiszpanie: ch = j) |
+| 2 | 7.12 | ł, l, w | ł = ў; w = в, a nie v (Hiszpanie: w = v, ł = u z „huevo”) |
+| 3 | 14.12 | y, i, j | и = y, і = i, й = j; po cz, sz, rz, ż zawsze y (Hiszpanie: j = y z „yo”, y to samogłoska) |
+| 4 | 21.12 | ś, ć, ń, ź | kreska przed spółgłoską i na końcu, przed samogłoską si, ci, ni, zi (Hiszpanie: ń = ñ) |
+| 5 | 4.01 | ą, ę | он/ен; ogonek na końcu wyrazu (idę, mają) |
+| 6 | 11.01 | c, dz, dż, dź | c = [ц] (Hiszpanie: c to zawsze „ts”), dż = дж |
+| 7 | 1.02 | ó czy u | ó wymienia się na o, e, a (stół - stoły); końcówki -ów, -ówka |
+| 8 | 8.02 | rz czy ż | rz wymienia się na r (morze - morski), ż na g, z, s, h (mogę - może) |
+| 9 | 15.02 | ch czy h | h wymienia się na g, z, ż (wahać - waga); ch na końcu wyrazu |
+| 10 | 22.02 | wielka powtórka | wszystkie reguły naraz, dłuższe zdania |
 
-Daty to poniedziałki - ferie i przerwy przesunąć w polu `od` (każda kolejna lekcja musi mieć późniejszą datę, pilnuje test). Lekcje 7-9 mają przy słowach pole `dlaczego` (słowo do wymiany albo reguła) - uczeń widzi je po błędzie i po wyborze litery w ćwiczeniu.
+Daty to poniedziałki (start przesunięty na 30.11, ferie zimowe 18-31.01 pominięte) - kolejne przerwy przesunąć w polu `od` (każda kolejna lekcja musi mieć późniejszą datę, pilnuje test). Lekcje 7-9 mają przy słowach pole `dlaczego` (słowo do wymiany albo reguła) - uczeń widzi je po błędzie i po wyborze litery w ćwiczeniu.
 
 **Dopasowanie poziomu.** Po lekcjach 1-2 patrzymy na wyniki w zakładce Zadania domowe. Jeśli większość ma ponad 90%, kolejne lekcje można odblokować wcześniej (zmienić `od`). Jeśli ktoś ma poniżej 60%, robi lekcję jeszcze raz - można ją powtarzać.
 

@@ -36,25 +36,31 @@ describe('daty lekcji w JSON-ach', () => {
 
 describe('lekcjaTygodnia', () => {
   it('przed kursem nie ma lekcji tygodnia', () => {
-    expect(lekcjaTygodnia('2026-11-22')).toBeNull();
+    expect(lekcjaTygodnia('2026-11-29')).toBeNull();
   });
 
-  it('w tygodniu lekcji 1: termin w niedziele 29.11', () => {
-    const t = lekcjaTygodnia('2026-11-27')!;
+  it('w tygodniu lekcji 1: termin w niedziele 6.12', () => {
+    const t = lekcjaTygodnia('2026-12-03')!;
     expect(t.lekcja.nr).toBe(1);
-    expect(t.termin).toBe('2026-11-29');
-    expect(t.dniDoTerminu).toBe(3);
-    expect(lekcjaTygodnia('2026-11-29')!.dniDoTerminu).toBe(1);
+    expect(t.termin).toBe('2026-12-06');
+    expect(t.dniDoTerminu).toBe(4);
+    expect(lekcjaTygodnia('2026-12-06')!.dniDoTerminu).toBe(1);
   });
 
   it('w poniedzialek wchodzi nastepna lekcja', () => {
-    expect(lekcjaTygodnia('2026-11-30')!.lekcja.nr).toBe(2);
+    expect(lekcjaTygodnia('2026-12-07')!.lekcja.nr).toBe(2);
   });
 
-  it('przerwa swiateczna: lekcja 5 ma dwa tygodnie', () => {
+  it('przerwa swiateczna: lekcja 4 ma dwa tygodnie', () => {
     const t = lekcjaTygodnia('2026-12-30')!;
-    expect(t.lekcja.nr).toBe(5);
+    expect(t.lekcja.nr).toBe(4);
     expect(t.termin).toBe('2027-01-03');
+  });
+
+  it('ferie zimowe: lekcja 6 trwa do konca ferii', () => {
+    const t = lekcjaTygodnia('2027-01-25')!;
+    expect(t.lekcja.nr).toBe(6);
+    expect(t.termin).toBe('2027-01-31');
   });
 
   it('ostatnia lekcja ma tydzien, potem kurs sie konczy', () => {
@@ -62,7 +68,7 @@ describe('lekcjaTygodnia', () => {
     const t = lekcjaTygodnia(ostatnia.od)!;
     expect(t.lekcja.id).toBe(ostatnia.id);
     expect(t.dniDoTerminu).toBe(7);
-    expect(lekcjaTygodnia('2027-03-01')).toBeNull();
+    expect(lekcjaTygodnia('2027-03-08')).toBeNull();
   });
 
   it('zgadza sie z dostepneLekcje: lekcja tygodnia to ostatnia otwarta', () => {
