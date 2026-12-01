@@ -304,7 +304,7 @@ export const ROZDZIAL3_TOPICS: Topic[] = [
       ].join('\n')],
       ['Przebieg (45 min)', przebieg({
         film: '„Ogłoszenie” (7:01) - kartka „Zgubiłem psa. Kuba”, części ogłoszenia, krótko i konkretnie, 3 zadania',
-        karty: '„Co to za ogłoszenie?”, „Czego brakuje?”, „Ważne czy zbędne?”',
+        karty: '„Co to za ogłoszenie?”, „Czego brakuje?”, „Ważne czy zbędne?”, potem **„Zaginął smok!”** (ogłoszenie-wzór: klasa szuka wszystkich części; czy „uwielbia naleśniki” jest zbędne? - nie, tak go zwabimy) i **„Teraz Ty!”** (ok. 10 min): każdy pisze w zeszycie własne, zwariowane ogłoszenie, 3-4 osoby czytają, klasa sprawdza części',
         dom: 's. 112 zad. 4 - własne ogłoszenie (sprzedam, zgubiono albo zaproszenie).',
       })],
       ['Jak wyjaśnić', [
@@ -326,6 +326,37 @@ export const ROZDZIAL3_TOPICS: Topic[] = [
       ...kolo(previousSetId),
       slideVideo('ogloszenie-film1'),
       ...razem('k4-ogloszenie-rodzaj', 'k4-ogloszenie-brakuje', 'k4-ogloszenie-zbedne'),
+      {
+        id: newId(),
+        kind: 'text',
+        title: 'Ogłoszenie z osiedla',
+        body: [
+          '**ZAGINĄŁ SMOK!**',
+          'Mały smok Pikuś uciekł mi w sobotę na placu zabaw przy ulicy Lipowej.',
+          'Jest biało-różowy, ma brązowe różki, pomarańczowy nos i niebieskie oczy. Nie zieje ogniem, tylko kicha brokatem. Uwielbia naleśniki z dżemem.',
+          'Znalazcę proszę o telefon: 600 123 456. Nagroda: cały słoik żelków!',
+          'Ola z 4c',
+        ].join('\n\n'),
+        // Zdjecie z Unsplash (licencja Unsplash), przyciete do samej zabawki.
+        // Bez plakietki - przy zdjeciu z prawej wchodzi na zdjecie i zegar.
+        photo: { src: '/prezentacje/ogloszenie-smok.jpg', credit: 'fot. Dominik Wang / Unsplash' },
+      },
+      {
+        id: newId(),
+        kind: 'text',
+        title: 'Teraz Ty! Wymyśl zwariowane ogłoszenie',
+        body: [
+          'Napisz w zeszycie własne ogłoszenie. Może być całkiem zwariowane! Na przykład:\n',
+          '- Sprzedam niewidzialną czapkę',
+          '- Zaginęła skarpetka do pary',
+          '- Szukam opiekuna dla dinozaura na ferie',
+          '- Kupię chmurkę do pokoju',
+          '- Zapraszam na urodziny mojego chomika\n',
+          'Sprawdź: **nagłówek, co?, gdzie?, kiedy?, kontakt, podpis**.',
+        ].join('\n'),
+        studentAction: 'write-answer',
+        studentActionText: 'Do zeszytu',
+      },
       slideNote('Ogłoszenie', '**Ogłoszenie** to krótka informacja dla wielu osób.\nMa: nagłówek, informacje (co? gdzie? kiedy?), kontakt i podpis.'),
     ],
   },
