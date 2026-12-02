@@ -147,7 +147,6 @@ export function Wheel({
       ctx.save();
       ctx.translate(cx, cy);
       ctx.rotate(mid);
-      const inactiveText = isAbsent ? ABSENT_TEXT : DONE_TEXT;
       ctx.fillStyle = isHighlighted ? '#1f2937' : isAbsent ? ABSENT_TEXT : isDone ? DONE_TEXT : '#ffffff';
       ctx.font = `bold ${fontSize}px sans-serif`;
       ctx.textAlign = 'right';
@@ -162,9 +161,11 @@ export function Wheel({
       }
       ctx.fillText(label, radius * 0.92, 0);
       // Przekreslenie - sam kolor to za malo, gdy sala patrzy pod katem.
-      if (isDone || isAbsent) {
+      // Tylko u tych, ktorzy odpowiadali: nieobecny nie jest skreslony z obiegu
+      // (jutro wraca), wiec ma sam szary sektor, bez kreski.
+      if (isDone) {
         const labelWidth = ctx.measureText(label).width;
-        ctx.strokeStyle = inactiveText;
+        ctx.strokeStyle = DONE_TEXT;
         ctx.lineWidth = Math.max(1.5, fontSize / 12);
         ctx.beginPath();
         ctx.moveTo(radius * 0.92 - labelWidth, 0);

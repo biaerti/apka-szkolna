@@ -57,6 +57,12 @@ export interface QuestionPanelProps {
   questions?: Question[];
   completedQuestionIds?: Set<string>;
   onJumpToQuestion?: (id: string) => void;
+  /**
+   * Przycisk "Nieobecny" w prawym dolnym rogu (nad strzalka): wylosowanej osoby
+   * nie ma - bez oceny i bez skreslenia, dzis szara na kole, jutro wraca.
+   */
+  onAbsent?: () => void;
+  absentDisabled?: boolean;
 }
 
 export function QuestionPanel({
@@ -77,6 +83,8 @@ export function QuestionPanel({
   questions,
   completedQuestionIds,
   onJumpToQuestion,
+  onAbsent,
+  absentDisabled = false,
 }: QuestionPanelProps) {
   const [editing, setEditing] = useState(false);
   const [questionDraft, setQuestionDraft] = useState(question?.text ?? '');
@@ -250,9 +258,9 @@ export function QuestionPanel({
         </p>
       )}
 
-      {!editing && question?.answer && (
+      {!editing && (question?.answer || onAbsent) && (
         <div className="mt-2 shrink-0">
-          {showAnswer && (
+          {showAnswer && question?.answer && (
             <p
               className="mb-1.5 rounded-md bg-gray-800 px-3 py-2 font-medium text-accent-200"
               style={{ fontSize: 'clamp(22px, 2.2vw, 44px)' }}
@@ -260,13 +268,30 @@ export function QuestionPanel({
               {question.answer}
             </p>
           )}
-          <button
-            type="button"
-            onClick={onToggleShowAnswer}
-            className="rounded-md border border-gray-600 px-3 py-1.5 text-base text-gray-300 hover:bg-gray-800"
-          >
-            {showAnswer ? 'ukryj odpowiedź (O)' : 'pokaż odpowiedź (O)'}
-          </button>
+          <div className="flex items-center justify-between gap-2">
+            {question?.answer ? (
+              <button
+                type="button"
+                onClick={onToggleShowAnswer}
+                className="rounded-md border border-gray-600 px-3 py-1.5 text-base text-gray-300 hover:bg-gray-800"
+              >
+                {showAnswer ? 'ukryj odpowiedź (O)' : 'pokaż odpowiedź (O)'}
+              </button>
+            ) : (
+              <span />
+            )}
+            {onAbsent && (
+              <button
+                type="button"
+                onClick={onAbsent}
+                disabled={absentDisabled}
+                title="Nie ma go dziś w klasie: bez oceny, nie znika z koła, jutro wraca do losowania"
+                className="whitespace-nowrap rounded-md bg-gray-600 px-4 py-1 text-lg font-semibold text-white hover:bg-gray-500 disabled:opacity-40"
+              >
+                Nieobecny <span className="text-sm font-normal opacity-75">(4)</span>
+              </button>
+            )}
+          </div>
         </div>
       )}
 

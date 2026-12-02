@@ -104,6 +104,7 @@ export function useRecapSession({
     initialPickMode,
     initialGrading,
     recapMode,
+    setStudentAbsent: attendance.setStudentAbsent,
   });
 
   const currentMonthKey = monthKey(new Date());

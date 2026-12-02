@@ -81,6 +81,8 @@ export function RecapAnswerPanel({
           questions={questions}
           completedQuestionIds={completedQuestionIds}
           onJumpToQuestion={onJumpToQuestion}
+          onAbsent={session.grading && session.canMarkAbsent ? session.markAbsent : undefined}
+          absentDisabled={!session.currentStudent || session.graded}
         />
       </div>
 

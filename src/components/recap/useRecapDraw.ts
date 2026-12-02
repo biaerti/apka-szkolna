@@ -34,7 +34,7 @@ import {
 /** 'sala' = losowanie na rozkladzie lawek (podswietlenie skacze po miejscach). */
 export type PickMode = 'wheel' | 'sequential' | 'sala';
 
-type LastActionKind = 'grade' | 'hint' | 'uwaga' | 'pick';
+type LastActionKind = 'grade' | 'hint' | 'uwaga' | 'pick' | 'absent';
 
 interface LastAction {
   /** Brak dla kind 'pick' - markDoneNoGrade nie zapisuje RecapEvent. */
@@ -76,6 +76,12 @@ export interface UseRecapDrawArgs {
    * tak wylaczone wyzej w drzewie.
    */
   recapMode: RecapMode;
+  /**
+   * Zapis nieobecnosci na dzisiejsza godzine klasy (useAttendance). Przycisk
+   * "Nieobecny": wylosowana osoba nie dostaje oceny, nie jest skreslona z obiegu
+   * kola - tylko dzis jest szara, a nastepnego dnia wraca do losowania.
+   */
+  setStudentAbsent?: (studentId: string, absent: boolean) => void;
 }
 
 export function useRecapDraw({
@@ -95,6 +101,7 @@ export function useRecapDraw({
   initialPickMode,
   initialGrading,
   recapMode,
+  setStudentAbsent,
 }: UseRecapDrawArgs) {
   const addRecapEvent = useStore((s) => s.addRecapEvent);
   const removeRecapEvent = useStore((s) => s.removeRecapEvent);
@@ -248,8 +255,22 @@ export function useRecapDraw({
     setGraded(false);
   }
 
+  /**
+   * Wylosowanej osoby nie ma w klasie: bez oceny i bez skreslenia - zapis
+   * nieobecnosci na dzis (szary sektor), a kolo od razu pozwala krecic dalej.
+   */
+  function markAbsent() {
+    if (!currentEntry || graded || !setStudentAbsent) return;
+    const studentId = currentEntry.student.id;
+    setStudentAbsent(studentId, true);
+    setLastAction({ studentId, kind: 'absent' });
+    setCurrentEntry(null);
+    setGraded(false);
+  }
+
   function undoLast() {
     if (!lastAction) return;
+    if (lastAction.kind === 'absent') setStudentAbsent?.(lastAction.studentId, false);
     if (lastAction.eventId) removeRecapEvent(lastAction.eventId);
     if (lastAction.kind === 'grade' || lastAction.kind === 'pick') {
       undoUsedCount(lastAction.studentId);
@@ -284,6 +305,8 @@ export function useRecapDraw({
     grading,
     setGrading,
     markDoneNoGrade,
+    markAbsent,
+    canMarkAbsent: !!setStudentAbsent,
     clearGradedStudent,
     handleSpinEnd,
     grade,

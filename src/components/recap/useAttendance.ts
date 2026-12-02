@@ -39,6 +39,18 @@ export function useAttendance(classStudents: Student[], classId: string) {
     });
   }
 
+  /** Ustawia nieobecnosc wprost (przycisk "Nieobecny" przy ocenach i jego cofniecie). */
+  function setStudentAbsent(studentId: string, absent: boolean) {
+    const { timetable, periods } = useStore.getState();
+    setAbsent({
+      studentId,
+      classId,
+      date,
+      absent,
+      period: classPeriodToday(timetable, periods, classId, new Date()),
+    });
+  }
+
   const presentStudents = useMemo(
     () => classStudents.filter((st) => !absentSet.has(st.id)),
     [classStudents, absentSet],
@@ -88,6 +100,7 @@ export function useAttendance(classStudents: Student[], classId: string) {
   return {
     absentSet,
     togglePresent,
+    setStudentAbsent,
     presentStudents,
     pullFromVulcan,
   };

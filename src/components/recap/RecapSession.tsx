@@ -306,7 +306,7 @@ export function RecapSession({
         {session.pickMode === 'sequential' ? 'Spacja: następny uczeń' : session.pickMode === 'sala' ? 'Spacja: losuj' : 'Spacja: kręć'}
         {session.grading
           ? session.recapMode === 'powtorzeniowe'
-            ? ' - 1: dobrze - 2: kropka - 3: plomba'
+            ? ' - 1: dobrze - 2: kropka - 3: plomba - 4: nieobecny'
             : ' - 1: dobrze - 2: dalej'
           : ' - Enter: gotowe, następny'}
         {' '}- N: następne pytanie - O: pokaż/ukryj odpowiedź
