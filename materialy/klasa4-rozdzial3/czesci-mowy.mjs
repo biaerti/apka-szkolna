@@ -68,7 +68,7 @@ export const DOM = {
 };
 
 export const KLASA = {
-  zdania: ['Głodny [[P|10]] bocian [[RZ|10]] uważnie [[PRZ|10]] wypatruje [[CZ|10]] żaby [[RZ|10]].', 'Dzieci [[RZ|10]] spokojnie [[PRZ|10]] oglądają [[CZ|10]] ciekawy [[P|10]] film [[RZ|10]].'],
+  zdania: ['Głodny [[P|10]] bocian [[RZ|10]] uważnie [[PRZ|10]] wypatruje [[CZ|10]] żaby [[RZ|10]].', 'Dzieci [[RZ|10]] spokojnie [[PRZ|10]] oglądają [[CZ|10]] ciekawy [[P|10]] film [[RZ|10]].', 'Mały [[P|10]] chłopiec [[RZ|10]] głośno [[PRZ|10]] woła [[CZ|10]] mamę [[RZ|10]].', 'Ciepły [[P|10]] wiatr [[RZ|10]] delikatnie [[PRZ|10]] kołysze [[CZ|10]] gałęzie [[RZ|10]].'],
   wyrazy: [['pływa', 'CZ'], ['kwiat', 'RZ'], ['odważna', 'P'], ['cicho', 'PRZ'], ['padało', 'CZ'], ['drewniany', 'P'], ['przyjaźń', 'RZ'], ['wysoko', 'PRZ'], ['zagrają', 'CZ'], ['rzeka', 'RZ'], ['mokre', 'P'], ['pilnie', 'PRZ'], ['wysoki', 'P'], ['przybiegł', 'CZ'], ['nauczyciel', 'RZ']],
   przyslowki: ['Zwinny kot ((cicho)) miauczy, ((wysoko)) skacze i ((zwinnie)) biega.', 'Marek ((uważnie)) czyta, ((ładnie)) pisze i ((poprawnie)) liczy.'],
   rzeczowniki: ['((Dziadek)) postawił ((koszyk)) obok ((fotela)).', 'Nad ((rzeką)) rosną ((wierzby)) i ((trzciny)).'],

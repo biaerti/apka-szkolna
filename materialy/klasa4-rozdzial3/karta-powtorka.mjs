@@ -49,18 +49,20 @@ const BAZA = {
       ] },
     ] },
     { tytul: 'Ortografia: ó i u', wiedza: ['**Ó** wymienia się na **o, e, a**: lód - lody. Także -ów, -ówka (wyjątki: skuwka, zasuwka, wsuwka).', '**U**: -unek, -uszek, -utki, w czasownikach **-uj-**. Dla ó szukaj wyrazu z wymianą, dla u wskaż odpowiednią cząstkę.'], zadania: [
-      { polecenie: 'Uzupełnij ó lub u.', info: 'Najpierw szukaj zasady. Jeśli nie pasuje, przypomnij sobie zapis wyrazu.', kolumny: 3, linie: [
-        'Rzesz[[ó|6]]w', 'rys[[u|6]]nek', 'temper[[ó|6]]wka', 'got[[u|6]]ję', 'kr[[ó|6]]lik', 'cich[[u|6]]tki',
-      ] },
       { polecenie: 'Dopisz wyraz uzasadniający pisownię ó.', info: 'Szukaj innej formy lub wyrazu pokrewnego z o, e albo a.', kolumny: 3, linie: [
         'dół - [[doły|20]]', 'niósł - [[niesie|20]]', 'powrócić - [[powracać|24]]',
       ] },
-      { polecenie: 'Uzasadnij u: wpisz cząstkę -uj-, -unek lub -utki.', info: 'Przy u nie szukamy wymiany na o, e lub a. W tych wyrazach pisownię wyjaśniają cząstki -uj-, -unek i -utki.', kolumny: 3, linie: [
-        'buduje - [[-uj-|20]]', 'podarunek - [[-unek|20]]', 'malutki - [[-utki|20]]',
-      ] },
+      { polecenie: 'Wpisz ó lub u. Zakreśl regułę, która to wyjaśnia.', info: 'Przy ó szukaj wymiany na o, e, a albo końcówki -ów, -ówka. Przy u szukaj cząstek -uj-, -unek, -utki, -uszek.', przyklad: ['nóżka - ó, bo ==noga== (wymiana na o)', 'kupuje - u, bo cząstka ==-uj-=='], tabela: { naglowki: ['wyraz', 'dlaczego tak?'], wiersze: [
+        ['st[[ó|6]]ł', '{{*wymiana o, e, a|-ów, -ówka|-uj-|-unek|-utki, -uszek}}'],
+        ['mal[[u|6]]je', '{{wymiana o, e, a|-ów, -ówka|*-uj-|-unek|-utki, -uszek}}'],
+        ['rat[[u|6]]nek', '{{wymiana o, e, a|-ów, -ówka|-uj-|*-unek|-utki, -uszek}}'],
+        ['koleg[[ó|6]]w', '{{wymiana o, e, a|*-ów, -ówka|-uj-|-unek|-utki, -uszek}}'],
+        ['kwiat[[u|6]]szek', '{{wymiana o, e, a|-ów, -ówka|-uj-|-unek|*-utki, -uszek}}'],
+        ['r[[ó|6]]g', '{{*wymiana o, e, a|-ów, -ówka|-uj-|-unek|-utki, -uszek}}'],
+      ] } },
     ] },
     { tytul: 'Ogłoszenie', wiedza: ['Podaj **nagłówek, sprawę, potrzebne szczegóły, kontakt i podpis**. Przy wydarzeniu potrzebne są data, godzina i miejsce.'], zadania: [
-      { polecenie: 'Napisz ogłoszenie o wymianie gier w sali 12, 15 grudnia o 13.00. Każdy może przynieść jedną grę. Kontakt przez wychowawcę 4b. Organizatorem jest klasa 4b.', info: 'Ułóż fakty z polecenia w krótką, czytelną wiadomość. Nie dodawaj prawdziwego numeru telefonu.', pisanie: 5,
+      { polecenie: 'Napisz ogłoszenie o wymianie gier w sali 12, 15 grudnia o 13.00. Każdy może przynieść jedną grę. Kontakt przez wychowawcę 4b. Organizatorem jest klasa 4b.', info: 'Ułóż fakty z polecenia w krótką, czytelną wiadomość. Nie dodawaj prawdziwego numeru telefonu.', pisanie: 4,
         wzor: 'WYMIANA GIER!\nKlasa 4b zaprasza na wymianę gier 15 grudnia o 13.00 w sali 12. Każdy może przynieść jedną grę. Kontakt przez wychowawcę klasy 4b.\nOrganizator: klasa 4b',
         kryteria: 'Sprawdź: nagłówek; cel; data i godzina; miejsce; zasada udziału; kontakt i podpis.',
       },
@@ -90,14 +92,14 @@ const OPIS_PRZEDMIOTU = {
   zadania: [{
     polecenie: 'Opisz skrzynkę z ilustracji w 5-6 zdaniach i trzech akapitach. Użyj co najmniej czterech przymiotników. Wyobraź sobie jej wielkość i to, skąd ją masz.',
     info: 'Wstęp - przedstaw skrzynkę. Rozwinięcie - opisz kształt, kolor, materiał i ozdoby. Zakończenie - oceń ją i wyjaśnij dlaczego. Nie opowiadaj przygody. Własny opis może być inny niż wzór.',
-    pisanie: 8,
+    pisanie: 6,
     wzor: 'Moja skrzynka na skarby jest prezentem od babci.\nTo nieduże, prostokątne pudełko z jasnego drewna. Turkusowe wieczko zdobi złota gwiazdka. Z przodu znajduje się metalowe zapięcie. W środku przechowuję ulubione pamiątki.\nLubię tę skrzynkę, ponieważ pomaga mi chronić ważne drobiazgi.',
     kryteria: 'Sprawdź: przedstawienie; wygląd zgodny z ilustracją; materiał i szczegóły; opinia z powodem; cztery przymiotniki; trzy akapity.',
   }],
 };
 export const KARTA = {
   ...BAZA,
-  tematy: [...BAZA.tematy.filter(t => !['Dwa opisy', 'Pomysł, działanie, przysłowie'].includes(t.tytul))],
+  tematy: [...BAZA.tematy.filter(t => !['Dwa opisy', 'Pomysł, działanie, przysłowie'].includes(t.tytul)), OPIS_PRZEDMIOTU],
 };
 export const OPISY = {
   plik: 'klasa4-rozdzial3-opisy-karta', klasa: 'Klasa 4',

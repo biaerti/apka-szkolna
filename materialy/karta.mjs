@@ -187,7 +187,7 @@ body { font-size: 10pt; line-height: 1.3; }
 .wiedza h2 { font-size: 12.5pt; color: var(--k); margin-bottom: 1mm; display: flex; align-items: center; gap: 1.8mm; }
 .wiedza h2 span { background: var(--k); color: #fff; border-radius: 99px; min-width: 5.5mm; height: 5.5mm; font-size: 10pt; display: inline-flex; align-items: center; justify-content: center; }
 .wiedza p + p { margin-top: 1mm; }
-.wiedza .przedmiot { display: block; width: 100%; max-height: 38mm; object-fit: contain; margin-top: 2mm; background: #fff; }
+.wiedza .przedmiot { display: block; width: 100%; max-height: 28mm; object-fit: contain; margin-top: 2mm; background: #fff; }
 .zad + .zad { margin-top: 1.8mm; }
 .pol { font-weight: 800; }
 .pol .nr { display: inline-block; background: var(--k); color: #fff; border-radius: 99px; padding: 0 1.8mm; font-size: 8.5pt; margin-right: .5mm; }
