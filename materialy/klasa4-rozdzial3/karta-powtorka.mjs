@@ -61,18 +61,21 @@ const BAZA = {
         '**dom**: ((domek)), domino, ((domowy)), domem, ((domownik))',
         '**ogród**: ((ogrodnik)), ogrodem, ((ogrodowy)), ((ogródek)), ogórek',
       ] },
+      { polecenie: 'Zbuduj rodzinę wyrazu: dopisz po trzy wyrazy pokrewne.', info: 'Szukaj wyrazów o podobnym znaczeniu i tej samej cząstce: zdrobnienia, przymiotniki, nazwy osób, czasowniki. Nie wpisuj form tego samego wyrazu (las, lasu, lasem).', przyklad: ['**szkoła**', 'zdrobnienie: ==szkółka==', 'jaka? ==szkolna== wycieczka', 'gdzie chodzą małe dzieci? ==przedszkole=='], linie: [
+        '**las**: [[np. lasek, leśny, leśniczy|58]]', '**pisać**: [[np. pisarz, napis, pismo|58]]',
+      ], kolumny: 2 },
     ] },
-    { tytul: 'Ortografia: ó i u', wiedza: ['**Ó** wymienia się na **o, e, a**: lód - lody. Także -ów, -ówka (wyjątki: skuwka, zasuwka, wsuwka).', '**U**: -unek, -uszek, -utki, w czasownikach **-uj-**. Dla ó szukaj wyrazu z wymianą, dla u wskaż odpowiednią cząstkę.'], zadania: [
+    { tytul: 'Ortografia: ó i u', wiedza: ['**Ó** wymienia się na **o, e, a**: lód - lody. Także -ów, -ówka (wyjątki: skuwka, zasuwka, wsuwka).', '**U**: -unek, -uszek, -utki, w czasownikach **-uj-**.', 'Gdy żadna reguła nie pasuje - wyraz **do zapamiętania**: góra, król, róża, żółw, but, kubek, duży.'], zadania: [
       { polecenie: 'Dopisz wyraz uzasadniający pisownię ó.', info: 'Szukaj innej formy lub wyrazu pokrewnego z o, e albo a.', kolumny: 3, linie: [
         'dół - [[doły|20]]', 'niósł - [[niesie|20]]', 'powrócić - [[powracać|24]]',
       ] },
-      { polecenie: 'Wpisz ó lub u. Zakreśl regułę, która to wyjaśnia.', info: 'Przy ó szukaj wymiany na o, e, a albo końcówki -ów, -ówka. Przy u szukaj cząstek -uj-, -unek, -utki, -uszek.', przyklad: ['nóżka - ó, bo ==noga== (wymiana na o)', 'kupuje - u, bo cząstka ==-uj-=='], tabela: { naglowki: ['wyraz', 'dlaczego tak?'], wiersze: [
-        ['st[[ó|6]]ł', '{{*wymiana o, e, a|-ów, -ówka|-uj-|-unek|-utki, -uszek}}'],
-        ['mal[[u|6]]je', '{{wymiana o, e, a|-ów, -ówka|*-uj-|-unek|-utki, -uszek}}'],
-        ['rat[[u|6]]nek', '{{wymiana o, e, a|-ów, -ówka|-uj-|*-unek|-utki, -uszek}}'],
-        ['koleg[[ó|6]]w', '{{wymiana o, e, a|*-ów, -ówka|-uj-|-unek|-utki, -uszek}}'],
-        ['kwiat[[u|6]]szek', '{{wymiana o, e, a|-ów, -ówka|-uj-|-unek|*-utki, -uszek}}'],
-        ['r[[ó|6]]g', '{{*wymiana o, e, a|-ów, -ówka|-uj-|-unek|-utki, -uszek}}'],
+      { polecenie: 'Wpisz ó lub u. Zakreśl, skąd to wiesz.', info: 'Najpierw szukaj wymiany (ó → o, e, a) i końcówki -ów. Przy u szukaj cząstek -uj-, -unek, -utki, -uszek. Gdy żadna reguła nie pasuje, wyraz trzeba zapamiętać.', przyklad: ['nóżka - ó, bo ==noga== (wymiana)', 'góra - nie ma gora ani gera: ==do zapamiętania=='], tabela: { naglowki: ['wyraz', 'skąd wiem?'], wiersze: [
+        ['st[[ó|6]]ł', '{{*wymiana o, e, a|-ów, -ówka|-uj-, -unek, -utki|do zapamiętania}}'],
+        ['r[[ó|6]]ża', '{{wymiana o, e, a|-ów, -ówka|-uj-, -unek, -utki|*do zapamiętania}}'],
+        ['koleg[[ó|6]]w', '{{wymiana o, e, a|*-ów, -ówka|-uj-, -unek, -utki|do zapamiętania}}'],
+        ['k[[u|6]]bek', '{{wymiana o, e, a|-ów, -ówka|-uj-, -unek, -utki|*do zapamiętania}}'],
+        ['ż[[ó|6]]łw', '{{wymiana o, e, a|-ów, -ówka|-uj-, -unek, -utki|*do zapamiętania}}'],
+        ['mal[[u|6]]tki', '{{wymiana o, e, a|-ów, -ówka|*-uj-, -unek, -utki|do zapamiętania}}'],
       ] } },
     ] },
     { tytul: 'Ogłoszenie', wiedza: ['Podaj **nagłówek, sprawę, potrzebne szczegóły, kontakt i podpis**. Przy wydarzeniu potrzebne są data, godzina i miejsce.'], zadania: [
