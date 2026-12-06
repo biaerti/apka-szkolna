@@ -50,6 +50,8 @@ body { font-size: 10pt; line-height: 1.3; }
 .tab:not(:has(thead)) td { min-width: 28mm; }
 .tab:not(:has(thead)) tr:first-child td { background: var(--k12); }
 .tab td .luka { border-bottom: none; }
+.tab td .luka.litera, .luka.litera { border-bottom: 1.5px solid #6b5a4b; margin: 0 .4mm; }
+.wiedza p.przyp { margin-top: .2mm; }
 .tab .wybor { flex-wrap: nowrap; }
 .tab .opc { font-size: 9pt; padding: 0 1.3mm; }
 .tab td:first-child { white-space: nowrap; }
@@ -228,18 +230,9 @@ body.ekran { background: #e9e3d8; }
         
       </div></div>
     </section><section class="temat" style="--k:#1FA58A;--k9:#ebf7f4;--k12:#e4f4f1;--k45:#9ad7ca">
-      <div class="wiedza"><h2><span>2</span>Przymiotnik i jego odmiana</h2><p><b>Jaki? jaka? jakie?</b> Dopasuj rodzaj, liczbę i przypadek do rzeczownika. <b>Ci silni</b>, <b>te silne</b>.</p><p><b>M - mianownik:</b> kto? co?; <b>D - dopełniacz:</b> kogo? czego?</p><p><b>C - celownik:</b> komu? czemu?; <b>B - biernik:</b> kogo? co?</p><p><b>N - narzędnik:</b> z kim? z czym?; <b>Ms - miejscownik:</b> o kim? o czym?; <b>W - wołacz:</b> o!</p></div>
+      <div class="wiedza"><h2><span>2</span>Przymiotnik i jego odmiana</h2><p><b>Jaki? jaka? jakie?</b> Przymiotnik dopasowuje się do rzeczownika: rodzaj, liczba i przypadek.</p><p>Rodzaj sprawdzisz słówkiem: <b>ten</b> - męski, <b>ta</b> - żeński, <b>to</b> - nijaki.</p><p>W liczbie mnogiej: <b>ci</b> - mężczyźni i chłopcy (ci mili chłopcy), <b>te</b> - cała reszta (te miłe dziewczynki, te miłe psy).</p><p><b>Przypadki:</b></p><p class="przyp"><b>M</b> - mianownik: kto? co?</p><p class="przyp"><b>D</b> - dopełniacz: kogo? czego?</p><p class="przyp"><b>C</b> - celownik: komu? czemu?</p><p class="przyp"><b>B</b> - biernik: kogo? co?</p><p class="przyp"><b>N</b> - narzędnik: z kim? z czym?</p><p class="przyp"><b>Ms</b> - miejscownik: o kim? o czym?</p><p class="przyp"><b>W</b> - wołacz: o!</p></div>
       <div class="zadania"><div class="zad">
-        <div class="pol"><button type="button" class="pokaz">Odpowiedź</button><button type="button" class="info-btn">Info</button><span class="nr">2.1</span> Podkreśl cztery przymiotniki.</div>
-        <div class="info" hidden>Pytaj od rzeczownika. „Szybko” odpowiada na pytanie jak? i nie jest przymiotnikiem.</div>
-        <template class="przyklad"><div class="krok">Puszysty kot cicho śpi.</div><div class="krok">Jaki kot? <mark>puszysty</mark>. Jak śpi? cicho - przysłówek.</div></template>
-        
-        <div class="linie"><div class="l"><span class="sl" data-ok="1">Zwinna</span> <span class="sl">wiewiórka</span> <span class="sl">szybko</span> <span class="sl">wspięła</span> <span class="sl">się</span> <span class="sl">na</span> <span class="sl" data-ok="1">wysokie</span> <span class="sl">drzewo</span>. <span class="sl">W</span> <span class="sl" data-ok="1">małych</span> <span class="sl">łapkach</span> <span class="sl">trzymała</span> <span class="sl" data-ok="1">twardy</span> <span class="sl">orzech</span>.</div></div>
-        
-        
-        
-      </div><div class="zad">
-        <div class="pol"><button type="button" class="pokaz">Odpowiedź</button><button type="button" class="info-btn">Info</button><span class="nr">2.2</span> Wpisz właściwą formę pary z nawiasu i skrót przypadku.</div>
+        <div class="pol"><button type="button" class="pokaz">Odpowiedź</button><button type="button" class="info-btn">Info</button><span class="nr">2.1</span> Wpisz właściwą formę pary z nawiasu i skrót przypadku.</div>
         <div class="info" hidden>Zapytaj: nie ma kogo? czego? (D); daję komu? czemu? (C); z kim? z czym? (N); o kim? o czym? (Ms).</div>
         
         
@@ -248,12 +241,23 @@ body.ekran { background: #e9e3d8; }
         
         
       </div><div class="zad">
-        <div class="pol"><button type="button" class="pokaz">Odpowiedź</button><button type="button" class="info-btn">Info</button><span class="nr">2.3</span> Zakreśl poprawną formę.</div>
-        <div class="info" hidden>Sprawdź: ci czy te? Zwierzęta łączymy z „te”, nawet jeśli są samcami.</div>
+        <div class="pol"><button type="button" class="pokaz">Odpowiedź</button><button type="button" class="info-btn">Info</button><span class="nr">2.2</span> Zakreśl ten, ta lub to. Nazwij rodzaj i dobierz przymiotnik.</div>
+        <div class="info" hidden>Powiedz w myślach: ten pies, ta sowa, to jabłko. Ten - męski, ta - żeński, to - nijaki. Przymiotnik ma ten sam rodzaj co rzeczownik.</div>
+        <template class="przyklad"><div class="krok">krzesło - <mark>to</mark> krzesło</div><div class="krok">to = rodzaj <mark>nijaki</mark></div><div class="krok">jakie krzesło? <mark>wygodne</mark></div></template>
         
         
-        <div class="linie k2"><div class="l"><span class="wybor"><span class="opc" data-ok="1">Silni</span><span class="opc">Silne</span></span> sportowcy</div><div class="l"><span class="wybor"><span class="opc">Dzielni</span><span class="opc" data-ok="1">Dzielne</span></span> lwice</div><div class="l"><span class="wybor"><span class="opc">Pilni</span><span class="opc" data-ok="1">Pilne</span></span> uczennice</div><div class="l"><span class="wybor"><span class="opc" data-ok="1">Mili</span><span class="opc">Miłe</span></span> chłopcy</div></div>
+        <table class="tab"><thead><tr><th>ten / ta / to</th><th>rodzaj</th><th>jaki? jaka? jakie?</th></tr></thead>
+  <tbody><tr><td><span class="wybor"><span class="opc" data-ok="1">ten</span><span class="opc">ta</span><span class="opc">to</span></span> pies</td><td><span class="wybor"><span class="opc" data-ok="1">męski</span><span class="opc">żeński</span><span class="opc">nijaki</span></span></td><td><span class="wybor"><span class="opc" data-ok="1">wierny</span><span class="opc">wierna</span><span class="opc">wierne</span></span> pies</td></tr><tr><td><span class="wybor"><span class="opc">ten</span><span class="opc" data-ok="1">ta</span><span class="opc">to</span></span> sowa</td><td><span class="wybor"><span class="opc">męski</span><span class="opc" data-ok="1">żeński</span><span class="opc">nijaki</span></span></td><td><span class="wybor"><span class="opc">mądry</span><span class="opc" data-ok="1">mądra</span><span class="opc">mądre</span></span> sowa</td></tr><tr><td><span class="wybor"><span class="opc">ten</span><span class="opc">ta</span><span class="opc" data-ok="1">to</span></span> jabłko</td><td><span class="wybor"><span class="opc">męski</span><span class="opc">żeński</span><span class="opc" data-ok="1">nijaki</span></span></td><td><span class="wybor"><span class="opc">soczysty</span><span class="opc">soczysta</span><span class="opc" data-ok="1">soczyste</span></span> jabłko</td></tr></tbody></table>
         
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Odpowiedź</button><button type="button" class="info-btn">Info</button><span class="nr">2.3</span> Ci czy te? Zakreśl, potem dobierz przymiotnik.</div>
+        <div class="info" hidden>Ci - tylko o mężczyznach i chłopcach. Te - o kobietach, dziewczynkach, zwierzętach i rzeczach. Zwierzęta łączymy z „te”, nawet jeśli są samcami.</div>
+        <template class="przyklad"><div class="krok">koty - <mark>te</mark> koty (zwierzęta)</div><div class="krok">jakie koty? <mark>czarne</mark></div></template>
+        
+        
+        <table class="tab"><thead><tr><th>ci / te</th><th>jacy? jakie?</th></tr></thead>
+  <tbody><tr><td><span class="wybor"><span class="opc" data-ok="1">ci</span><span class="opc">te</span></span> sportowcy</td><td><span class="wybor"><span class="opc" data-ok="1">silni</span><span class="opc">silne</span></span> sportowcy</td></tr><tr><td><span class="wybor"><span class="opc">ci</span><span class="opc" data-ok="1">te</span></span> uczennice</td><td><span class="wybor"><span class="opc">pilni</span><span class="opc" data-ok="1">pilne</span></span> uczennice</td></tr><tr><td><span class="wybor"><span class="opc">ci</span><span class="opc" data-ok="1">te</span></span> lwice</td><td><span class="wybor"><span class="opc">dzielni</span><span class="opc" data-ok="1">dzielne</span></span> lwice</td></tr><tr><td><span class="wybor"><span class="opc" data-ok="1">ci</span><span class="opc">te</span></span> chłopcy</td><td><span class="wybor"><span class="opc" data-ok="1">mili</span><span class="opc">miłe</span></span> chłopcy</td></tr></tbody></table>
         
         
       </div></div>
@@ -309,7 +313,7 @@ body.ekran { background: #e9e3d8; }
         
         
         <table class="tab"><thead><tr><th>wyraz</th><th>dlaczego tak?</th></tr></thead>
-  <tbody><tr><td>st<span class="luka" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="ó"></span>ł</td><td><span class="wybor"><span class="opc" data-ok="1">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr><tr><td>mal<span class="luka" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>je</td><td><span class="wybor"><span class="opc">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc" data-ok="1">-uj-</span><span class="opc">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr><tr><td>rat<span class="luka" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>nek</td><td><span class="wybor"><span class="opc">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc" data-ok="1">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr><tr><td>koleg<span class="luka" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="ó"></span>w</td><td><span class="wybor"><span class="opc">wymiana o, e, a</span><span class="opc" data-ok="1">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr><tr><td>kwiat<span class="luka" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>szek</td><td><span class="wybor"><span class="opc">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc">-unek</span><span class="opc" data-ok="1">-utki, -uszek</span></span></td></tr><tr><td>r<span class="luka" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="ó"></span>g</td><td><span class="wybor"><span class="opc" data-ok="1">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr></tbody></table>
+  <tbody><tr><td>st<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="ó"></span>ł</td><td><span class="wybor"><span class="opc" data-ok="1">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr><tr><td>mal<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>je</td><td><span class="wybor"><span class="opc">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc" data-ok="1">-uj-</span><span class="opc">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr><tr><td>rat<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>nek</td><td><span class="wybor"><span class="opc">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc" data-ok="1">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr><tr><td>koleg<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="ó"></span>w</td><td><span class="wybor"><span class="opc">wymiana o, e, a</span><span class="opc" data-ok="1">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr><tr><td>kwiat<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>szek</td><td><span class="wybor"><span class="opc">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc">-unek</span><span class="opc" data-ok="1">-utki, -uszek</span></span></td></tr><tr><td>r<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="ó"></span>g</td><td><span class="wybor"><span class="opc" data-ok="1">wymiana o, e, a</span><span class="opc">-ów, -ówka</span><span class="opc">-uj-</span><span class="opc">-unek</span><span class="opc">-utki, -uszek</span></span></td></tr></tbody></table>
         
         
       </div></div>
@@ -345,7 +349,7 @@ body.ekran { background: #e9e3d8; }
 <div class="okno-dol"><button type="button" class="okno-znowu">Jeszcze raz</button><button type="button" class="okno-zamknij">Rozumiem</button></div>
 </div></div>
 <script>
-var karta = document.getElementById('karta'), KLUCZ_ZAPISU = 'karta:klasa4-rozdzial3-powtorka-karta:3465775';
+var karta = document.getElementById('karta'), KLUCZ_ZAPISU = 'karta:klasa4-rozdzial3-powtorka-karta:3467961';
 // Kartka A4 (210 mm = 794 px) + marginesy rozciągnięta na szerokość ekranu.
 function dopasuj() { document.body.style.zoom = Math.max(1, Math.min(2.6, document.documentElement.clientWidth / 840)); }
 window.addEventListener('resize', dopasuj); dopasuj();

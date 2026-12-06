@@ -69,9 +69,11 @@ function linia(tekst, rozw, wLinii = false) {
     if (m[1] !== undefined) {
       const szer = m[2] ? `${m[2]}mm` : '20mm';
       const dluga = !wLinii && m[2] && Number(m[2]) >= 60;
+      // Krótka luka na literę (np. ó/u) - zawsze z widoczną kreską, także w tabeli.
+      const litera = m[2] && Number(m[2]) <= 8 ? ' litera' : '';
       czesci.push(ekran && !rozw
-        ? `<span class="luka${dluga ? ' dluga' : ''}" style="min-width:${szer}" contenteditable="true" spellcheck="false" data-odp="${attr(m[1])}"></span>`
-        : `<span class="luka${dluga ? ' dluga' : ''}" style="min-width:${szer}">${rozw ? `<span class="pis">${z(m[1])}</span>` : ''}</span>`);
+        ? `<span class="luka${dluga ? ' dluga' : ''}${litera}" style="min-width:${szer}" contenteditable="true" spellcheck="false" data-odp="${attr(m[1])}"></span>`
+        : `<span class="luka${dluga ? ' dluga' : ''}${litera}" style="min-width:${szer}">${rozw ? `<span class="pis">${z(m[1])}</span>` : ''}</span>`);
     } else if (m[3] !== undefined) {
       czesci.push(`<span class="wybor">${m[3].split('|').map((o) => {
         const dobra = o.startsWith('*');
@@ -148,7 +150,7 @@ function arkusz(tematyDanych, rozw, grupa, duza = KARTA.duza) {
     </section>`;
     }
     return `<section class="temat" style="${kolor}">
-      <div class="wiedza"><h2><span>${i + 1}</span>${z(t.tytul)}</h2>${t.wiedza.map((w) => `<p>${z(w)}</p>`).join('')}${t.ilustracja ? `<img class="przedmiot" src="data:image/png;base64,${readFileSync(join(ROOT, 'public', t.ilustracja.replace(/^\//, ''))).toString('base64')}" alt="${attr(t.alt ?? 'Przedmiot do opisania')}">` : ''}</div>
+      <div class="wiedza"><h2><span>${i + 1}</span>${z(t.tytul)}</h2>${t.wiedza.map((w) => `<p${/^\*\*(M|D|C|B|N|Ms|W)\*\* - /.test(w) ? ' class="przyp"' : ''}>${z(w)}</p>`).join('')}${t.ilustracja ? `<img class="przedmiot" src="data:image/png;base64,${readFileSync(join(ROOT, 'public', t.ilustracja.replace(/^\//, ''))).toString('base64')}" alt="${attr(t.alt ?? 'Przedmiot do opisania')}">` : ''}</div>
       <div class="zadania">${zadania}</div>
     </section>`;
   }).reduce((html, sekcja, i) => {
@@ -215,6 +217,8 @@ body { font-size: 10pt; line-height: 1.3; }
 .tab:not(:has(thead)) td { min-width: 28mm; }
 .tab:not(:has(thead)) tr:first-child td { background: var(--k12); }
 .tab td .luka { border-bottom: none; }
+.tab td .luka.litera, .luka.litera { border-bottom: 1.5px solid #6b5a4b; margin: 0 .4mm; }
+.wiedza p.przyp { margin-top: .2mm; }
 .tab .wybor { flex-wrap: nowrap; }
 .tab .opc { font-size: 9pt; padding: 0 1.3mm; }
 .tab td:first-child { white-space: nowrap; }

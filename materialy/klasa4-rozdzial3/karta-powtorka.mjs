@@ -14,21 +14,35 @@ const BAZA = {
       ] },
     ] },
     { tytul: 'Przymiotnik i jego odmiana', wiedza: [
-      '**Jaki? jaka? jakie?** Dopasuj rodzaj, liczbę i przypadek do rzeczownika. **Ci silni**, **te silne**.',
-      '**M - mianownik:** kto? co?; **D - dopełniacz:** kogo? czego?',
-      '**C - celownik:** komu? czemu?; **B - biernik:** kogo? co?',
-      '**N - narzędnik:** z kim? z czym?; **Ms - miejscownik:** o kim? o czym?; **W - wołacz:** o!',
+      '**Jaki? jaka? jakie?** Przymiotnik dopasowuje się do rzeczownika: rodzaj, liczba i przypadek.',
+      'Rodzaj sprawdzisz słówkiem: **ten** - męski, **ta** - żeński, **to** - nijaki.',
+      'W liczbie mnogiej: **ci** - mężczyźni i chłopcy (ci mili chłopcy), **te** - cała reszta (te miłe dziewczynki, te miłe psy).',
+      '**Przypadki:**',
+      '**M** - mianownik: kto? co?',
+      '**D** - dopełniacz: kogo? czego?',
+      '**C** - celownik: komu? czemu?',
+      '**B** - biernik: kogo? co?',
+      '**N** - narzędnik: z kim? z czym?',
+      '**Ms** - miejscownik: o kim? o czym?',
+      '**W** - wołacz: o!',
     ], zadania: [
-      { polecenie: 'Podkreśl cztery przymiotniki.', info: 'Pytaj od rzeczownika. „Szybko” odpowiada na pytanie jak? i nie jest przymiotnikiem.', przyklad: ['Puszysty kot cicho śpi.', 'Jaki kot? ==puszysty==. Jak śpi? cicho - przysłówek.'], linie: ['((Zwinna)) wiewiórka szybko wspięła się na ((wysokie)) drzewo. W ((małych)) łapkach trzymała ((twardy)) orzech.'] },
       { polecenie: 'Wpisz właściwą formę pary z nawiasu i skrót przypadku.', info: 'Zapytaj: nie ma kogo? czego? (D); daję komu? czemu? (C); z kim? z czym? (N); o kim? o czym? (Ms).', linie: [
         'Nie widzę [[białej łódki|38]] (biała łódka). Przypadek: [[D|12]].',
         'Pomagam [[młodszemu koledze|43]] (młodszy kolega). Przypadek: [[C|12]].',
         'Idę z [[wesołym sąsiadem|42]] (wesoły sąsiad). Przypadek: [[N|12]].',
         'Myślę o [[dalekiej podróży|42]] (daleka podróż). Przypadek: [[Ms|12]].',
       ] },
-      { polecenie: 'Zakreśl poprawną formę.', info: 'Sprawdź: ci czy te? Zwierzęta łączymy z „te”, nawet jeśli są samcami.', kolumny: 2, linie: [
-        '{{*Silni|Silne}} sportowcy', '{{Dzielni|*Dzielne}} lwice', '{{Pilni|*Pilne}} uczennice', '{{*Mili|Miłe}} chłopcy',
-      ] },
+      { polecenie: 'Zakreśl ten, ta lub to. Nazwij rodzaj i dobierz przymiotnik.', info: 'Powiedz w myślach: ten pies, ta sowa, to jabłko. Ten - męski, ta - żeński, to - nijaki. Przymiotnik ma ten sam rodzaj co rzeczownik.', przyklad: ['krzesło - ==to== krzesło', 'to = rodzaj ==nijaki==', 'jakie krzesło? ==wygodne=='], tabela: { naglowki: ['ten / ta / to', 'rodzaj', 'jaki? jaka? jakie?'], wiersze: [
+        ['{{*ten|ta|to}} pies', '{{*męski|żeński|nijaki}}', '{{*wierny|wierna|wierne}} pies'],
+        ['{{ten|*ta|to}} sowa', '{{męski|*żeński|nijaki}}', '{{mądry|*mądra|mądre}} sowa'],
+        ['{{ten|ta|*to}} jabłko', '{{męski|żeński|*nijaki}}', '{{soczysty|soczysta|*soczyste}} jabłko'],
+      ] } },
+      { polecenie: 'Ci czy te? Zakreśl, potem dobierz przymiotnik.', info: 'Ci - tylko o mężczyznach i chłopcach. Te - o kobietach, dziewczynkach, zwierzętach i rzeczach. Zwierzęta łączymy z „te”, nawet jeśli są samcami.', przyklad: ['koty - ==te== koty (zwierzęta)', 'jakie koty? ==czarne=='], tabela: { naglowki: ['ci / te', 'jacy? jakie?'], wiersze: [
+        ['{{*ci|te}} sportowcy', '{{*silni|silne}} sportowcy'],
+        ['{{ci|*te}} uczennice', '{{pilni|*pilne}} uczennice'],
+        ['{{ci|*te}} lwice', '{{dzielni|*dzielne}} lwice'],
+        ['{{*ci|te}} chłopcy', '{{*mili|miłe}} chłopcy'],
+      ] } },
     ] },
     { tytul: 'Stopniowanie i pisownia „nie”', wiedza: ['Regularnie: miły - milszy - najmilszy. Nieregularnie: mały - mniejszy - najmniejszy. Opisowo: bardziej, najbardziej. **Nie** z przymiotnikiem **razem**, z czasownikiem **osobno**.'], zadania: [
       { polecenie: 'Uzupełnij stopniowanie. Nazwij sposób: regularny, nieregularny lub opisowy.', info: '„Zły” zmienia temat na „gorszy”. W ostatnim wierszu użyj „bardziej” i „najbardziej”.', tabela: { naglowki: ['równy', 'wyższy', 'najwyższy', 'sposób'], wiersze: [
