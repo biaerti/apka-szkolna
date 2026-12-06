@@ -28,7 +28,7 @@ export function DzialMaterialsBar({ grade, dzial }: { grade: string; dzial?: str
     try {
       const url = rodzaj === 'sprawdzian-projektor'
         ? await sprawdzianNaProjektorUrl(materialy.folder)
-        : await prywatnyUrl(materialy.folder, rodzaj);
+        : await prywatnyUrl(rodzaj === 'karta' || rodzaj === 'karta-rozwiazania' ? (materialy.kartaFolder ?? materialy.folder) : materialy.folder, rodzaj);
       if (okno) okno.location.href = url;
       else window.location.href = url;
       setInfo(null);
@@ -62,7 +62,7 @@ export function DzialMaterialsBar({ grade, dzial }: { grade: string; dzial?: str
           )}
           {materialy.karta && (
             <>
-              <a href={kartaNaProjektorUrl(materialy.folder)} target="_blank" rel="noreferrer" className={btn}>Karta na projektor</a>
+              <a href={kartaNaProjektorUrl(materialy.kartaFolder ?? materialy.folder)} target="_blank" rel="noreferrer" className={btn}>Karta na projektor</a>
           <button type="button" onClick={() => otworz('karta')} className={btn}>Karta pracy</button>
               <button type="button" onClick={() => otworz('karta-rozwiazania')} className={btn}>Karta - rozwiązania</button>
               <span className="mx-1 h-4 w-px bg-gray-300" aria-hidden="true" />

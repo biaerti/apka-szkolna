@@ -12,7 +12,7 @@
 // (<plik>-projektor.html -> prywatny bucket przez wyslij.py), z przełącznikiem grup.
 // Ćwiczenia do domu (KARTA.domowa, np. domowe.mjs): ta sama wersja HTML jest linkiem dla uczniów
 // do VULCANA - „Sprawdź” zamiast „Odpowiedź”, układ na telefon, a PDF do druku też w public/materialy/.
-import { writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, copyFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { drukujPdf, znaczniki as z, STYL_BAZOWY, ROOT } from './pdf.mjs';
@@ -148,7 +148,7 @@ function arkusz(tematyDanych, rozw, grupa, duza = KARTA.duza) {
     </section>`;
     }
     return `<section class="temat" style="${kolor}">
-      <div class="wiedza"><h2><span>${i + 1}</span>${z(t.tytul)}</h2>${t.wiedza.map((w) => `<p>${z(w)}</p>`).join('')}</div>
+      <div class="wiedza"><h2><span>${i + 1}</span>${z(t.tytul)}</h2>${t.wiedza.map((w) => `<p>${z(w)}</p>`).join('')}${t.ilustracja ? `<img class="przedmiot" src="data:image/png;base64,${readFileSync(join(ROOT, 'public', t.ilustracja.replace(/^\//, ''))).toString('base64')}" alt="${attr(t.alt ?? 'Przedmiot do opisania')}">` : ''}</div>
       <div class="zadania">${zadania}</div>
     </section>`;
   }).reduce((html, sekcja, i) => {
@@ -187,6 +187,7 @@ body { font-size: 10pt; line-height: 1.3; }
 .wiedza h2 { font-size: 12.5pt; color: var(--k); margin-bottom: 1mm; display: flex; align-items: center; gap: 1.8mm; }
 .wiedza h2 span { background: var(--k); color: #fff; border-radius: 99px; min-width: 5.5mm; height: 5.5mm; font-size: 10pt; display: inline-flex; align-items: center; justify-content: center; }
 .wiedza p + p { margin-top: 1mm; }
+.wiedza .przedmiot { display: block; width: 100%; max-height: 38mm; object-fit: contain; margin-top: 2mm; background: #fff; }
 .zad + .zad { margin-top: 1.8mm; }
 .pol { font-weight: 800; }
 .pol .nr { display: inline-block; background: var(--k); color: #fff; border-radius: 99px; padding: 0 1.8mm; font-size: 8.5pt; margin-right: .5mm; }
@@ -242,6 +243,11 @@ body { font-size: 10pt; line-height: 1.3; }
 :root { --czerw: #D62828; }
 ${STYL_DUZA}
 ${ekran ? STYL_EKRAN : ''}
+${KARTA.gesta ? `@media print {
+.sprawdzian:not(.duza) .temat.bez-wiedzy { padding: 1mm 0; break-inside: avoid; }
+.sprawdzian:not(.duza) .linie { line-height: 1.65; }
+.sprawdzian:not(.duza) .lin { height: 7mm; }
+}` : ''}
 </style></head><body${ekran ? ' class="ekran"' : ''}>
 ${ekran ? `<div class="pasek">${(KARTA.wersje ?? []).map((w) => `<button type="button" class="grupa-btn" data-grupa="${w.grupa}">Grupa ${w.grupa}</button>`).join('')}<span class="odstep"></span>${KARTA.domowa
     ? `<a class="druk" href="../${KARTA.plik}.pdf" target="_blank" rel="noreferrer">Wersja do druku (PDF)</a>`

@@ -1,5 +1,19 @@
 # Klasa 4 - rozdział III "Od pomysłu do działania" (GWO "Między nami 4", s. 93-124)
 
+## Materiały przygotowane 6 grudnia 2026
+
+- Domowe: `node materialy/karta.mjs klasa4-rozdzial3 domowe.mjs` - 4 strony PDF oraz interaktywne `public/materialy/karty/klasa4-rozdzial3-domowe.html`. 25 zadań z regułami, Info i sprawdzaniem. W domu pozostaje szerszy zakres: przedsiębiorczość, przysłowia i dwa opisy.
+- Karta powtórkowa: `node materialy/karta.mjs klasa4-rozdzial3 karta-powtorka.mjs` - 2 strony, 17 zadań, rozwiązania i HTML na projektor. Nazwa pliku: `klasa4-rozdzial3-powtorka-karta`. Jedna krótka ramka dla czterech części mowy, nazwy przypadków i pytania, uzasadnienia ó/u. Bez przedsiębiorczości i przysłów. Na końcu opis skrzynki z ilustracji i plan: wstęp, rozwinięcie, zakończenie.
+- Dodatkowa karta opisów: `node materialy/karta.mjs klasa4-rozdzial3 karta-opisy.mjs` - `klasa4-rozdzial3-opisy-karta.pdf` oraz rozwiązania i HTML.
+- Sprawdzian na dwie lekcje: `node materialy/karta.mjs klasa4-rozdzial3 sprawdzian-karta.mjs`. Grupy A-C po 90 pkt; krótsza grupa D, z większą czcionką, 40 pkt. Każda grupa ma 2 strony. Bez przysłów. D to punkt wyjścia do indywidualnych dostosowań, nie gotowa realizacja każdego orzeczenia.
+- Cztery części mowy: rzeczownik, czasownik, przymiotnik i przysłówek (jak?). 15 pojedynczych wyrazów, 10 podpisów w zdaniach, po sześć wyszukań każdej części mowy. Osobne przykłady w domu, na karcie i w każdej grupie sprawdzianu. Dane egzaminu są wyłącznie w ignorowanym pliku `sprawdzian-karta.mjs`.
+- PDF-y i klucze: `output/materialy/`. Sprawdziany, ich treść i klucze pozostają poza `public/`; źródło sprawdzianu obejmuje istniejąca reguła `.gitignore`.
+- Docelowa publikacja, zgodnie z korektą Bartka: https://szkola.klippi.pl/materialy/karty/klasa4-rozdzial3-domowe.html - główny projekt `biaertis-projects/apka-szkolna`. Wcześniejszy projekt `szkolne-cwiczenia` służy wyłącznie do przekierowania na właściwą domenę.
+- W pasku materiałów rozdziału III włączono link do ćwiczeń domowych, nową kartę powtórkową i sprawdziany z kluczem. Prywatne PDF-y i HTML sprawdzianu wysłano do bucketu `materialy`.
+- Ilustracja do opisu: `public/materialy/ilustracje/klasa4-skrzynka-na-skarby.png`, wygenerowana wbudowanym imagegen. Prompt: pojedyncza prostokątna skrzynka z jasnego drewna, zamknięte turkusowe wieczko ze złotą gwiazdką, mosiężne zapięcie i zawiasy, ujęcie trzy czwarte, białe tło, ilustracja kredką i tuszem, bez tekstu. Generator osadza obraz w HTML, więc działa także w lokalnym PDF-ie i na projektorze.
+
+Poniższy opis rozdziału i stan z października stanowią wcześniejszą dokumentację planu lekcji.
+
 Podtytuł rozdziału: „Słowa w służbie przedsiębiorczości”. Treść stron wzięta z warstwy
 tekstowej multibooka GWO (API `textual-pages`, lokalnie `tmp/gwo/rozdzial3.txt`, poza repo).
 Streszczenia poniżej własnymi słowami. Ramka z zasadami ó i u (s. 115) jest w warstwie
