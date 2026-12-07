@@ -513,4 +513,57 @@ export const ROZDZIAL3_TOPICS: Topic[] = [
       slideNote('Od pomysłu do działania - podsumowanie', ''),
     ],
   },
+  {
+    // Bartek (2026-12-07): ciekawa lekcja przed sprawdzianem, "cos biznesowego".
+    // Gra w firmy (5 grup po 5 osob) - cala powtorka rozdzialu w jednej
+    // prezentacji public/prezentacje/agencja-reklamowa.html. Bez filmu, kola
+    // i notatki. Druk (skrypt + teczki firm): materialy/klasa4-rozdzial3/agencja.mjs.
+    title: '40. Agencja reklamowa - gra przed sprawdzianem',
+    dzial: ROZDZIAL_3,
+    topic: 'Agencja reklamowa - słowa, które sprzedają',
+    textbookPage: 124,
+    teacherPlan: plan(
+      ['Co dziś', 'Gra w agencje reklamowe - powtórka całego rozdziału przed sprawdzianem, tylko nikt tak o niej nie myśli. Klasa to 5 firm po 5 osób (szef, korektor, copywriter, księgowy, prezenter), każda zaczyna ze 100 zł. **Zlecenie 1:** ulotka piekarni z 10 błędami (ó/u, przymiotnik z rzeczownikiem, ci/te, nie razem, stopniowanie). **Zlecenie 2:** nudny opis produktu przerobiony na reklamę (przymiotniki, przysłówki, od ogółu do szczegółu). **Pitch** 3 minuty ze stoperem, a na koniec klasa inwestuje w najlepsze firmy.'],
+      ['Do druku', [
+        '- **Skrypt dla Ciebie** (co mówić, odpowiedzi, ile płacić): https://szkola.klippi.pl/materialy/klasa4-agencja-skrypt.pdf',
+        '- **Teczki 5 firm** (po 3 kartki na firmę: identyfikatory do wycięcia, ulotka, karta produktu): https://szkola.klippi.pl/materialy/klasa4-agencja-teczki.pdf',
+        '- Ławki zsunięte w 5 stanowisk przed lekcją. Każda firma potrzebuje 2 kolorów długopisu.',
+      ].join('\n')],
+      ['Przebieg (45 min)', [
+        '1. **Temat** (1 min).',
+        '2. **Start** (4 min) - jak zarabia agencja, role w firmie, nazwy firm wpisujesz w tabelę na slajdzie.',
+        '3. **Zlecenie 1 - ulotka** (5 min pracy + 4 min sprawdzania) - strzałką odkrywasz błąd po błędzie z „dlaczego”, potem pułapki. Wpisujesz zarobek w tabelę.',
+        '4. **Zlecenie 2 - opis i przygotowanie pitchu** (9 min).',
+        '5. **Pitche** (5 × 3 min) - na slajdzie każdej firmy kliknij Start. Po 3 minutach sygnał, firma kończy zdanie.',
+        '6. **Inwestorzy i wyniki** (5 min) - każdy ma 2 głosy po 10 zł, nie na swoją firmę. Podium, a na koniec slajd „To samo będzie na sprawdzianie”.',
+        'Jeśli zabraknie czasu: ostatnie pitche i głosowanie na początku kolejnej lekcji - kapitał firm zostaje zapisany w przeglądarce.',
+      ].join('\n')],
+      ['Odpowiedzi - ulotka', [
+        '1. Ówaga → **Uwaga** (u na początku wyrazu)',
+        '2. bardziej lepszy → **lepszy** (dobry - lepszy - najlepszy)',
+        '3. pączkuw → **pączków** (końcówka -ów)',
+        '4. z różanym konfiturą → **z różaną konfiturą** (ta konfitura)',
+        '5. Ktury → **Który** (ó do zapamiętania)',
+        '6. piekarze są bardzo miłe → **mili** (ci piekarze)',
+        '7. nie wysokie → **niewysokie** (nie z przymiotnikiem razem)',
+        '8. stuł → **stół** (stoły)',
+        '9. kupóją → **kupują** (-ują)',
+        '10. czerwonej daszku → **czerwonego daszku** (ten daszek)',
+        'Pułapki (dobrze napisane, -10 zł za „poprawienie”): najsmaczniejsze, ogródku, którym, chrupiącą.',
+      ].join('\n')],
+    ),
+    questions: [
+      { text: 'Popraw: Nasz sklep jest bardziej lepszy niż inne.', answer: 'Nasz sklep jest lepszy niż inne. (dobry - lepszy - najlepszy)' },
+      { text: 'Ci czy te: Sprzedawcy są bardzo (uprzejme / uprzejmi).', answer: 'uprzejmi - ci sprzedawcy' },
+      { text: 'Ó czy u: kup_je? Dlaczego?', answer: 'kupuje - końcówka -uje zawsze przez u' },
+      { text: 'Razem czy osobno: (nie)drogi rower?', answer: 'niedrogi - nie z przymiotnikiem piszemy razem' },
+      { text: 'Popraw: Kup lody z truskawkowym polewą.', answer: 'z truskawkową polewą - ta polewa, rodzaj żeński' },
+      { text: 'Ó czy u: d_ł? Dlaczego?', answer: 'dół - ó wymienia się na o: doły' },
+      { text: 'Podaj dwa przysłówki, którymi zachwalisz rower.', answer: 'np. szybko, cicho, lekko, wygodnie (odpowiadają na pytanie jak?)' },
+    ],
+    makeSlides: () => [
+      slideTopic('Agencja reklamowa - słowa, które sprzedają'),
+      { id: newId(), kind: 'embed', url: '/prezentacje/agencja-reklamowa.html', title: 'Agencja reklamowa' },
+    ],
+  },
 ];

@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agencja reklamowa</title>
+<!--
+  Gra na projektor - kl. 4, lekcja 40 „Agencja reklamowa” po rozdziale III
+  (src/data/textbook4rozdzial3.ts). 5 firm po 5 osob: korekta ulotki (ó/u,
+  przymiotnik z rzeczownikiem, ci/te, nie razem, stopniowanie), opis produktu
+  (przymiotniki, przysłówki, od ogolu do szczegolu), pitch 3 min ze stoperem,
+  glosowanie inwestorow. Druk: materialy/klasa4-rozdzial3/agencja.mjs.
+  Strzalki = kroki, S albo Enter = stoper start/pauza, R = stoper od nowa.
+  Pasek na dole przeskakuje do czesci lekcji. Kapital firm w localStorage.
+  Bez emoji - szkolne komputery z Win7 ich nie maja.
+-->
+<style>
+  :root { --krem: #fbf6ec; --ciemny: #1f1b16; --szary: #7d725f; --ramka: #e3d8c4; --zloto: #d89a1a; --ziel: #2e8a46; --czer: #c8302c; --nieb: #2f6fc4; --fiol: #7a45c2; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--krem); color: var(--ciemny); font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif; }
+  * { box-sizing: border-box; }
+  #ekran { position: absolute; inset: 0 0 5.2vh 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2vh 5vw; }
+  #pasek { position: absolute; left: 0; right: 0; bottom: 0; height: 5.2vh; display: flex; gap: .4vw; align-items: center; justify-content: center; background: #efe6d4; border-top: .15vw solid var(--ramka); }
+  #pasek button { font: inherit; font-size: 1.15vw; font-weight: 800; border: 0; background: transparent; color: var(--szary); padding: .5vh 1vw; border-radius: 99px; cursor: pointer; }
+  #pasek button.tu { background: var(--ciemny); color: #fff; }
+  .naglowek { font-size: 1.7vw; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--szary); }
+  h1 { font-size: 6vw; line-height: 1.02; margin: 1vh 0 0; font-weight: 900; text-align: center; }
+  h2 { font-size: 3.6vw; line-height: 1.1; margin: .6vh 0 2.4vh; font-weight: 900; text-align: center; }
+  .pod { font-size: 2.4vw; color: #4d453a; text-align: center; margin-top: 2vh; line-height: 1.35; }
+  .zloto { color: var(--zloto); }
+  .lista { font-size: 2.3vw; line-height: 1.35; width: 100%; max-width: 78vw; }
+  .lista li { margin: .9vh 0; }
+  .kafle { display: grid; gap: 1.4vw; width: 100%; }
+  .kafel { background: #fff; border: .2vw solid var(--ramka); border-radius: 1.4vw; padding: 2vh 1.4vw; }
+  .kafel b.t { display: block; font-size: 2.1vw; font-weight: 900; margin-bottom: .6vh; }
+  .kafel span { font-size: 1.55vw; line-height: 1.3; color: #4d453a; display: block; }
+  .kafel .nr { display: inline-block; width: 2.6vw; height: 2.6vw; line-height: 2.6vw; text-align: center; border-radius: 50%; color: #fff; font-weight: 900; font-size: 1.5vw; margin-bottom: .8vh; }
+  .pieniadze { display: flex; gap: 2vw; margin-top: 2.4vh; font-size: 2.2vw; font-weight: 800; }
+  .pieniadze .plus { color: var(--ziel); } .pieniadze .minus { color: var(--czer); }
+  .ramka { background: #fff; border: .2vw solid var(--ramka); border-radius: 1.6vw; padding: 2.4vh 2.6vw; }
+
+  /* ulotka */
+  .uklad { display: flex; gap: 2.4vw; width: 100%; align-items: stretch; }
+  .ulotka { flex: 1.35; background: #fffdf7; border: .35vw dashed var(--zloto); border-radius: 1.6vw; padding: 2.2vh 2.4vw; font-size: 1.95vw; line-height: 1.5; }
+  .ulotka .firma { font-size: 3vw; font-weight: 900; color: #8a4b12; text-align: center; margin-bottom: .8vh; }
+  .ulotka p { margin: .7vh 0; }
+  .bl.odkryty, .bl.teraz { border-radius: .4vw; padding: 0 .2vw; }
+  .bl.odkryty s { color: var(--czer); text-decoration-thickness: .2vw; }
+  .bl.odkryty ins { text-decoration: none; color: var(--ziel); font-weight: 900; margin-left: .3vw; }
+  .bl.teraz { background: #ffe680; box-shadow: 0 0 0 .25vw #ffd23a; }
+  .pul.pokaz { background: #d8e8ff; border-radius: .4vw; padding: 0 .2vw; color: var(--nieb); font-weight: 800; }
+  .bok { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.6vh; justify-content: center; }
+  .dlaczego { background: #fff; border: .2vw solid var(--ramka); border-left: .8vw solid var(--ziel); border-radius: 1.2vw; padding: 2vh 1.6vw; font-size: 2vw; line-height: 1.35; }
+  .dlaczego .licz { font-size: 1.4vw; font-weight: 800; color: var(--szary); text-transform: uppercase; letter-spacing: .1em; display: block; margin-bottom: .8vh; }
+  .dlaczego .para { font-size: 2.5vw; font-weight: 900; display: block; margin-bottom: .8vh; }
+  .dlaczego .para s { color: var(--czer); } .dlaczego .para ins { color: var(--ziel); text-decoration: none; }
+
+  /* stoper */
+  .stoper { display: flex; flex-direction: column; align-items: center; gap: 1.2vh; width: 100%; }
+  .czas { font-size: 15vw; font-weight: 900; font-variant-numeric: tabular-nums; line-height: .95; letter-spacing: -.02em; }
+  .stoper.maly .czas { font-size: 7.5vw; }
+  .czas.koncowka { color: #d46a0c; }
+  .czas.koniec { color: var(--czer); animation: mig .6s steps(2) 4; }
+  @keyframes mig { 50% { opacity: .25; } }
+  .przyciski { display: flex; gap: 1vw; }
+  .przyciski button, .tablica button { font: inherit; font-weight: 900; border: 0; border-radius: 99px; cursor: pointer; }
+  .przyciski button { font-size: 1.6vw; padding: 1vh 2vw; background: var(--ciemny); color: #fff; }
+  .przyciski button.jasny { background: #e7dcc7; color: var(--ciemny); }
+  .podpowiedz { font-size: 1.2vw; color: var(--szary); }
+  .pasek-czasu { width: 100%; max-width: 60vw; height: 1.2vh; background: #e7dcc7; border-radius: 99px; overflow: hidden; }
+  .pasek-czasu i { display: block; height: 100%; background: var(--ziel); width: 100%; transition: width .25s linear; }
+
+  /* tablica kapitalu */
+  .tablica { width: 100%; max-width: 84vw; border-collapse: separate; border-spacing: 0 .9vh; font-size: 2vw; }
+  .tablica td { background: #fff; padding: 1.1vh 1.2vw; border-top: .15vw solid var(--ramka); border-bottom: .15vw solid var(--ramka); }
+  .tablica td:first-child { border-left: .15vw solid var(--ramka); border-radius: 1vw 0 0 1vw; width: 4vw; text-align: center; font-weight: 900; color: #fff; }
+  .tablica td:last-child { border-right: .15vw solid var(--ramka); border-radius: 0 1vw 1vw 0; }
+  .tablica input::placeholder { color: #b5a990; font-weight: 600; }
+  .tablica input { font: inherit; font-weight: 800; border: 0; border-bottom: .15vw dashed var(--ramka); width: 100%; background: transparent; outline: none; color: var(--ciemny); }
+  .tablica .kwota { font-weight: 900; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; width: 12vw; }
+  .tablica button { font-size: 1.4vw; padding: .6vh 1.1vw; background: #e7dcc7; color: var(--ciemny); margin-left: .3vw; }
+  .tablica button.plus { background: var(--ziel); color: #fff; }
+  .tablica button.minus { background: var(--czer); color: #fff; }
+  .tablica .glosy { font-variant-numeric: tabular-nums; font-weight: 900; display: inline-block; min-width: 3vw; text-align: center; }
+  .uwaga-mala { font-size: 1.3vw; color: var(--szary); margin-top: 1vh; }
+
+  /* produkty */
+  .produkt-nazwa { font-size: 1.95vw; font-weight: 900; }
+  .problem { font-size: 1.45vw; color: #4d453a; margin-top: .5vh; line-height: 1.3; }
+  .nudny { font-size: 1.4vw; margin-top: 1vh; padding: .8vh .8vw; background: #f4efe4; border-radius: .7vw; color: #6d6455; font-style: italic; line-height: 1.3; }
+
+  /* wyniki */
+  .podium { display: flex; align-items: flex-end; gap: 2vw; height: 52vh; }
+  .slupek { width: 15vw; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .slupek .n { font-size: 1.9vw; font-weight: 900; text-align: center; line-height: 1.15; margin-bottom: 1vh; }
+  .slupek .k { font-size: 2.2vw; font-weight: 900; color: var(--szary); margin-bottom: .6vh; }
+  .slupek .s { width: 100%; border-radius: 1.2vw 1.2vw 0 0; display: flex; align-items: flex-start; justify-content: center; color: #fff; font-size: 4vw; font-weight: 900; padding-top: 1vh; transform-origin: bottom; animation: rosnij .9s ease-out both; }
+  @keyframes rosnij { from { transform: scaleY(0); } }
+  .pitch-plan { display: flex; gap: 1vw; margin-top: 2vh; }
+  .pitch-plan div { background: #fff; border: .15vw solid var(--ramka); border-radius: 1vw; padding: 1vh 1vw; font-size: 1.35vw; font-weight: 800; text-align: center; width: 14vw; line-height: 1.25; }
+  .pitch-plan div b { display: block; font-size: 1.1vw; color: var(--szary); }
+</style>
+</head>
+<body>
+<div id="ekran"></div>
+<div id="pasek"></div>
+<script>
+// ===== TRESC =====
+const KOLORY = ['#d1495b', '#2f6fc4', '#2e8a46', '#d89a1a', '#7a45c2'];
+
+// Ulotka: [n] = blad nr n, {slowo} = pulapka (napisane dobrze - kto poprawi, traci).
+const ULOTKA = [
+  '[0], łasuchy! Mamy {najsmaczniejsze} rogale w mieście, a nasz chleb jest [1] niż w markecie.',
+  'Spróbuj naszych [2] z [3]. [4] wybierzesz: z lukrem czy z cukrem?',
+  'Nasi piekarze są bardzo [5], a ceny są [6].',
+  'W {ogródku} przed piekarnią stoi duży [7], przy {którym} zjesz {chrupiącą} bułkę.',
+  'Klienci codziennie [8] u nas świeży chleb.',
+  'Szukaj [9] obok szkoły!',
+];
+const BLEDY = [
+  { zle: 'Ówaga', dobrze: 'Uwaga', d: 'Na <b>początku wyrazu</b> piszemy u: uwaga, ucho, ulica.' },
+  { zle: 'bardziej lepszy', dobrze: 'lepszy', d: '<b>Lepszy</b> to już stopień wyższy. Dobry - lepszy - najlepszy. „Bardziej” mówiłoby drugi raz to samo.' },
+  { zle: 'pączkuw', dobrze: 'pączków', d: 'Końcówka <b>-ów</b> zawsze przez ó: pączków, chlebów, sklepów.' },
+  { zle: 'różanym konfiturą', dobrze: 'różaną konfiturą', d: '<b>Ta</b> konfitura - rodzaj żeński. Przymiotnik zgadza się z rzeczownikiem: z jaką? z różaną.' },
+  { zle: 'Ktury', dobrze: 'Który', d: 'Tu <b>ó jest do zapamiętania</b> - nie wymienia się na o. Który, która, które.' },
+  { zle: 'miłe', dobrze: 'mili', d: '<b>Ci</b> piekarze - więc <b>mili</b>. „Miłe” pasuje do: te panie, te psy.' },
+  { zle: 'nie wysokie', dobrze: 'niewysokie', d: '<b>Nie</b> z przymiotnikiem piszemy razem: niewysokie, niedrogie, niesmaczne.' },
+  { zle: 'stuł', dobrze: 'stół', d: 'Ó <b>wymienia się na o</b>: stół - stoły. Dlatego ó.' },
+  { zle: 'kupóją', dobrze: 'kupują', d: 'Końcówki <b>-uje, -ują</b> zawsze przez u: kupuje, kupują, maluje.' },
+  { zle: 'czerwonej daszku', dobrze: 'czerwonego daszku', d: '<b>Ten</b> daszek - rodzaj męski. Szukaj czego? czerwonego daszku.' },
+];
+const PULAPKI = [
+  ['najsmaczniejsze', 'stopień najwyższy - dobrze'],
+  ['ogródku', 'ó, bo ogrody'],
+  ['którym', 'ó do zapamiętania'],
+  ['chrupiącą', 'ta bułka - zgadza się'],
+];
+
+const PRODUKTY = [
+  { n: 'Budzik Uciekinier', p: 'Rano wyłączamy budzik i śpimy dalej.', nud: 'To jest budzik. Ma kółka. Dzwoni i jeździ. Jest okrągły.' },
+  { n: 'Plecak Świetlik', p: 'Zimą po szkole jest ciemno i kierowcy słabo widzą dzieci.', nud: 'To jest plecak. Ma dwie kieszenie. Świeci w ciemności.' },
+  { n: 'Bidon Przypominajka', p: 'Zapominamy pić wodę, a potem boli nas głowa.', nud: 'To jest bidon. Ma pokrywkę. Piszczy. Mieści pół litra.' },
+  { n: 'Piórnik Strażnik', p: 'Z piórnika ciągle znikają długopisy i gumki.', nud: 'To jest piórnik. Ma zamek na szyfr. Jest zielony.' },
+  { n: 'Kapcie Grzejki', p: 'Zimą po przyjściu do szkoły marzną nam stopy.', nud: 'To są kapcie. Grzeją. Są szare. Mają podeszwę.' },
+];
+
+// ===== STAN FIRM (localStorage) =====
+const KLUCZ = 'agencja-reklamowa-firmy';
+function nowyStan() { return { firmy: [1, 2, 3, 4, 5].map((i) => ({ nazwa: '', kapital: 100, glosy: 0 })) }; }
+let stan;
+try { stan = JSON.parse(localStorage.getItem(KLUCZ)) || nowyStan(); } catch { stan = nowyStan(); }
+if (!stan.firmy || stan.firmy.length !== 5) stan = nowyStan();
+function zapisz() { try { localStorage.setItem(KLUCZ, JSON.stringify(stan)); } catch {} }
+const nazwa = (i) => (stan.firmy[i].nazwa || '').trim() || `Firma ${i + 1}`;
+const suma = (i) => stan.firmy[i].kapital + stan.firmy[i].glosy * 10;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// ===== STOPER =====
+let stoper = null; // { sek, zostalo, start, biegnie, id }
+function nowyStoper(sek) { zatrzymajTik(); stoper = { sek, zostalo: sek * 1000, start: 0, biegnie: false, id: 0, skonczyl: false }; }
+function zatrzymajTik() { if (stoper && stoper.id) { clearInterval(stoper.id); stoper.id = 0; } }
+function przelacz() {
+  if (!stoper) return;
+  if (stoper.skonczyl) { odNowa(); return; }
+  if (stoper.biegnie) { stoper.zostalo -= Date.now() - stoper.start; stoper.biegnie = false; zatrzymajTik(); }
+  else { stoper.start = Date.now(); stoper.biegnie = true; stoper.id = setInterval(tik, 200); }
+  rysujStoper();
+}
+function odNowa() { if (!stoper) return; const s = stoper.sek; nowyStoper(s); rysujStoper(); }
+function zostaloMs() { return stoper.biegnie ? stoper.zostalo - (Date.now() - stoper.start) : stoper.zostalo; }
+function tik() {
+  if (zostaloMs() <= 0) { stoper.zostalo = 0; stoper.biegnie = false; stoper.skonczyl = true; zatrzymajTik(); gong(); }
+  rysujStoper();
+}
+function rysujStoper() {
+  const el = document.getElementById('czas'); if (!el || !stoper) return;
+  const ms = Math.max(0, zostaloMs()), s = Math.ceil(ms / 1000);
+  el.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  el.className = 'czas' + (stoper.skonczyl ? ' koniec' : s <= 30 ? ' koncowka' : '');
+  const p = document.getElementById('postep'); if (p) p.style.width = `${(ms / (stoper.sek * 1000)) * 100}%`;
+  const b = document.getElementById('btn-start');
+  if (b) b.textContent = stoper.skonczyl ? 'Od nowa' : stoper.biegnie ? 'Pauza' : stoper.zostalo < stoper.sek * 1000 ? 'Wznów' : 'Start';
+}
+let audio;
+function gong() {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.35, 0.7].forEach((t) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.frequency.value = 880; o.type = 'sine';
+      g.gain.setValueAtTime(0.0001, audio.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.4, audio.currentTime + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + t + 0.3);
+      o.connect(g); g.connect(audio.destination); o.start(audio.currentTime + t); o.stop(audio.currentTime + t + 0.32);
+    });
+  } catch {}
+}
+function htmlStoper(maly) {
+  return `<div class="stoper${maly ? ' maly' : ''}"><div id="czas" class="czas">0:00</div>
+    <div class="pasek-czasu"><i id="postep"></i></div>
+    <div class="przyciski"><button id="btn-start" onclick="przelacz()">Start</button><button class="jasny" onclick="odNowa()">Od nowa</button></div>
+    <div class="podpowiedz">klawisz S albo Enter - start / pauza</div></div>`;
+}
+
+// ===== ULOTKA =====
+// pokazane: ile bledow odkrytych; teraz: indeks podswietlonego; pulapki: czy pokazac pulapki
+function htmlUlotka(pokazane, teraz, pulapki) {
+  const akap = ULOTKA.map((t) => '<p>' + t
+    .replace(/\[(\d)\]/g, (_, n) => {
+      const i = +n, b = BLEDY[i];
+      if (i < pokazane) return `<span class="bl odkryty${i === teraz ? ' teraz' : ''}"><s>${b.zle}</s><ins>${b.dobrze}</ins></span>`;
+      return `<span class="bl">${b.zle}</span>`;
+    })
+    .replace(/\{([^}]+)\}/g, (_, w) => `<span class="pul${pulapki ? ' pokaz' : ''}">${w}</span>`) + '</p>').join('');
+  return `<div class="ulotka"><div class="firma">Piekarnia „Złoty Rogal”</div>${akap}</div>`;
+}
+
+// ===== TABLICA =====
+function htmlTablica(tryb) {
+  // tryb: 'nazwy' | 'kapital' | 'glosy'
+  const wiersze = stan.firmy.map((f, i) => {
+    const kol = `<td style="background:${KOLORY[i]}">${i + 1}</td>`;
+    const nazwaTd = tryb === 'nazwy'
+      ? `<td><input data-i="${i}" value="${esc(f.nazwa)}" placeholder="Firma ${i + 1} - wpisz nazwę" maxlength="28"></td>`
+      : `<td style="font-weight:900">${esc(nazwa(i))}</td>`;
+    let reszta;
+    if (tryb === 'glosy') {
+      reszta = `<td class="kwota">${f.kapital} zł</td>
+        <td style="white-space:nowrap"><button class="minus" data-g="${i}" data-d="-1">-</button><span class="glosy">${f.glosy}</span><button class="plus" data-g="${i}" data-d="1">+</button> &times; 10 zł</td>
+        <td class="kwota">= ${suma(i)} zł</td>`;
+    } else if (tryb === 'kapital') {
+      reszta = `<td class="kwota">${f.kapital} zł</td>
+        <td style="white-space:nowrap;text-align:right"><button class="minus" data-k="${i}" data-d="-10">-10</button><button class="plus" data-k="${i}" data-d="10">+10</button><button class="plus" data-k="${i}" data-d="50">+50</button></td>`;
+    } else {
+      reszta = `<td class="kwota">${f.kapital} zł</td>`;
+    }
+    return `<tr>${kol}${nazwaTd}${reszta}</tr>`;
+  }).join('');
+  return `<table class="tablica">${wiersze}</table>`;
+}
+function podepnijTablice() {
+  const nowa = document.getElementById('nowa-gra');
+  if (nowa) nowa.addEventListener('click', () => { if (confirm('Wyczyścić nazwy firm i pieniądze?')) { stan = nowyStan(); zapisz(); pokaz(); } });
+  ekran.querySelectorAll('input[data-i]').forEach((inp) => {
+    inp.addEventListener('input', () => { stan.firmy[+inp.dataset.i].nazwa = inp.value; zapisz(); });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const n = ekran.querySelector(`input[data-i="${+inp.dataset.i + 1}"]`); n ? n.focus() : inp.blur(); } e.stopPropagation(); });
+  });
+  ekran.querySelectorAll('button[data-k]').forEach((b) => b.addEventListener('click', () => {
+    const f = stan.firmy[+b.dataset.k]; f.kapital = Math.max(0, f.kapital + +b.dataset.d); zapisz(); pokaz();
+  }));
+  ekran.querySelectorAll('button[data-g]').forEach((b) => b.addEventListener('click', () => {
+    const f = stan.firmy[+b.dataset.g]; f.glosy = Math.max(0, f.glosy + +b.dataset.d); zapisz(); pokaz();
+  }));
+}
+
+// ===== KROKI =====
+// czesc: nazwa w pasku na dole; html(): tresc; stoper: sekundy (nowy stoper przy wejsciu)
+const KROKI = [];
+const krok_ = (czesc, html, opts = {}) => KROKI.push({ czesc, html, ...opts });
+
+krok_('Start', () => `
+  <div class="naglowek">Lekcja po rozdziale III</div>
+  <h1>Agencja <span class="zloto">reklamowa</span></h1>
+  <div class="pod">Dziś nie jesteście klasą 4.<br><b>Jesteście firmą, która zarabia na słowach.</b></div>`);
+
+krok_('Start', () => `
+  <div class="naglowek">Jak zarabia agencja reklamowa?</div>
+  <h2>Klient płaci za słowa, które sprzedają</h2>
+  <div class="kafle" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kafel"><b class="t">Ulotki</b><span>Piekarnia drukuje 1000 ulotek. Jeden błąd - i wszystkie idą do kosza. Kto za to zapłaci?</span></div>
+    <div class="kafel"><b class="t">Opisy</b><span>„To jest plecak” - nikt go nie kupi. „Lekki, wodoodporny plecak, który świeci po zmroku” - to co innego.</span></div>
+    <div class="kafel"><b class="t">Pitch</b><span>Kilka minut, żeby przekonać inwestorów, że wasz pomysł jest wart ich pieniędzy.</span></div>
+  </div>
+  <div class="pod">Pomysł + działanie = <b>przedsiębiorczość</b>. Dziś działacie.</div>`);
+
+krok_('Start', () => `
+  <div class="naglowek">Wasza firma - 5 wspólników</div>
+  <h2>Każdy ma swoje stanowisko</h2>
+  <div class="kafle" style="grid-template-columns:repeat(5,1fr)">
+    ${[
+      ['Szef', 'pilnuje czasu, decyduje, gdy się kłócicie'],
+      ['Korektor', 'łapie błędy: ó czy u, razem czy osobno'],
+      ['Copywriter', 'pisze opis i hasło reklamowe'],
+      ['Księgowy', 'liczy przymiotniki, przysłówki i pieniądze'],
+      ['Prezenter', 'prowadzi pitch przed inwestorami'],
+    ].map(([t, s], i) => `<div class="kafel"><span class="nr" style="background:${KOLORY[i]}">${i + 1}</span><b class="t">${t}</b><span>${s}</span></div>`).join('')}
+  </div>
+  <div class="pieniadze"><span>Każda firma zaczyna z kapitałem <span class="zloto">100 zł</span>.</span></div>`);
+
+krok_('Start', () => `
+  <div class="naglowek">1 minuta</div>
+  <h2>Jak nazywa się wasza firma?</h2>
+  ${htmlTablica('nazwy')}
+  <div class="uwaga-mala">Wpiszcie nazwy (Enter = następna firma). Najlepiej z przymiotnikiem: „Sprytne Słowa”, „Złota Reklama”...
+    <button id="nowa-gra" style="font:inherit;font-weight:800;border:0;border-radius:99px;background:#e7dcc7;padding:.4vh 1vw;margin-left:1vw;cursor:pointer">Nowa gra - wyczyść nazwy i pieniądze</button></div>`, { tablica: true });
+
+krok_('Zlecenie 1', () => `
+  <div class="naglowek">Zlecenie nr 1 - od piekarni „Złoty Rogal”</div>
+  <h2>Ulotka idzie jutro do druku. Są w niej błędy!</h2>
+  <ul class="lista">
+    <li>W ulotce jest <b>10 błędów</b>: ó czy u, przymiotnik nie pasuje do rzeczownika, ci czy te, nie razem czy osobno, stopniowanie.</li>
+    <li>Zakreślcie błąd i napiszcie nad nim poprawnie.</li>
+    <li>Uwaga na pułapki - <b>niektóre słowa są dobrze</b>. Kto „poprawi” dobre słowo, psuje ulotkę.</li>
+  </ul>
+  <div class="pieniadze"><span class="plus">+10 zł za każdy znaleziony błąd</span><span class="minus">-10 zł za zepsute dobre słowo</span></div>`);
+
+krok_('Zlecenie 1', () => `
+  <div class="uklad">
+    ${htmlUlotka(0, -1, false)}
+    <div class="bok">${htmlStoper(true)}<div class="pod" style="font-size:1.7vw;margin:0">10 błędów. Korektor zakreśla, reszta szuka.</div></div>
+  </div>`, { stoper: 300 });
+
+BLEDY.forEach((b, i) => krok_('Sprawdzamy', () => `
+  <div class="uklad">
+    ${htmlUlotka(i + 1, i, false)}
+    <div class="bok"><div class="dlaczego"><span class="licz">Błąd ${i + 1} z 10</span>
+      <span class="para"><s>${b.zle}</s> &rarr; <ins>${b.dobrze}</ins></span>${b.d}</div>
+      <div class="podpowiedz">Kto ma? Księgowi liczą: +10 zł za błąd.</div></div>
+  </div>`));
+
+krok_('Sprawdzamy', () => `
+  <div class="uklad">
+    ${htmlUlotka(10, -1, true)}
+    <div class="bok"><div class="dlaczego" style="border-left-color:var(--nieb)"><span class="licz">Pułapki - te słowa są dobrze!</span>
+      ${PULAPKI.map(([w, d]) => `<div style="margin:.5vh 0"><b style="color:var(--nieb)">${w}</b> - ${d}</div>`).join('')}</div>
+      <div class="podpowiedz">Kto poprawił któreś z nich: -10 zł.</div></div>
+  </div>`);
+
+krok_('Sprawdzamy', () => `
+  <div class="naglowek">Księgowi podają wynik</div>
+  <h2>Ile zarobiła wasza firma?</h2>
+  ${htmlTablica('kapital')}
+  <div class="uwaga-mala">Błąd = +10 zł, zepsute dobre słowo = -10 zł. Wszystkie 10 bez pomyłki? Premia +50 zł od piekarni.</div>`, { tablica: true });
+
+krok_('Zlecenie 2', () => `
+  <div class="naglowek">Zlecenie nr 2 - każda firma ma innego klienta</div>
+  <h2>Nudny opis. Nikt tego nie kupi.</h2>
+  <div class="kafle" style="grid-template-columns:repeat(5,1fr)">
+    ${PRODUKTY.map((p, i) => `<div class="kafel"><span class="nr" style="background:${KOLORY[i]}">${i + 1}</span>
+      <div class="produkt-nazwa">${p.n}</div><div class="problem"><b>Problem:</b> ${p.p}</div><div class="nudny">${p.nud}</div></div>`).join('')}
+  </div>
+  <div class="pod" style="font-size:2vw">Napiszcie opis, który sprzedaje. Firma 1 dostaje produkt 1, firma 2 - produkt 2...</div>`);
+
+krok_('Zlecenie 2', () => `
+  <div class="naglowek">Za co płaci klient? 10 zł za każdy punkt</div>
+  <h2>Opis, który sprzedaje</h2>
+  <div class="kafle" style="grid-template-columns:repeat(2,1fr);max-width:84vw">
+    ${[
+      ['Problem', '„Czy znasz to...?” - zacznijcie od kłopotu klienta.'],
+      ['6 przymiotników', 'jaki? jaka? jakie? - podkreślcie je jedną linią.'],
+      ['2 przysłówki', 'jak? - szybko, cicho, wygodnie. Podkreślcie falką.'],
+      ['Stopień najwyższy', 'najlżejszy, najsprytniejszy, najcieplejszy...'],
+      ['Od ogółu do szczegółu', 'najpierw cały produkt, potem jego części.'],
+      ['Cena i hasło', 'ile kosztuje + krótkie hasło do zapamiętania.'],
+    ].map(([t, s]) => `<div class="kafel" style="padding:1.4vh 1.4vw"><b class="t">${t}</b><span>${s}</span></div>`).join('')}
+  </div>`);
+
+krok_('Zlecenie 2', () => `
+  <div class="uklad" style="align-items:center">
+    <div class="bok" style="flex:1.2">
+      <div class="naglowek">Piszecie opis i ćwiczycie pitch</div>
+      <ul class="lista" style="font-size:1.9vw;max-width:none">
+        <li><b>Copywriter</b> pisze, reszta podsuwa przymiotniki.</li>
+        <li><b>Korektor</b> sprawdza ó, u i końcówki.</li>
+        <li><b>Księgowy</b> liczy punkty z listy.</li>
+        <li><b>Szef</b> dzieli pitch: każdy mówi co najmniej jedno zdanie.</li>
+        <li><b>Prezenter</b> zaczyna i kończy.</li>
+      </ul>
+    </div>
+    <div class="bok">${htmlStoper(false)}</div>
+  </div>`, { stoper: 540 });
+
+krok_('Zlecenie 2', () => `
+  <div class="naglowek">Księgowi podają: ile punktów z listy?</div>
+  <h2>Klient płaci 10 zł za punkt</h2>
+  ${htmlTablica('kapital')}
+  <div class="uwaga-mala">Problem, 6 przymiotników, 2 przysłówki, stopień najwyższy, od ogółu do szczegółu, cena i hasło - najwyżej 60 zł.</div>`, { tablica: true });
+
+krok_('Pitche', () => `
+  <div class="naglowek">Pitch - 3 minuty przed inwestorami</div>
+  <h2>Cała firma wychodzi na środek</h2>
+  <div class="pitch-plan" style="margin-top:0">
+    ${[['1', 'Problem', '„Czy znasz to...?”'], ['2', 'Produkt', 'nazwa i hasło'], ['3', 'Opis', 'od ogółu do szczegółu'], ['4', 'Dlaczego my?', 'najlepszy w...'], ['5', 'Cena', 'i hasło na koniec']]
+      .map(([n, t, s]) => `<div><b>${n}</b>${t}<br><span style="font-weight:600;color:#6d6455">${s}</span></div>`).join('')}
+  </div>
+  <div class="pod">Pozostali to <b>inwestorzy</b>: słuchacie uważnie, bo na końcu<br>każdy z was zainwestuje pieniądze w dwie firmy.</div>`);
+
+[0, 1, 2, 3, 4].forEach((i) => krok_('Pitche', () => `
+  <div class="naglowek" style="color:${KOLORY[i]}">Pitch ${i + 1} z 5 · ${esc(PRODUKTY[i].n)}</div>
+  <h2 style="margin-bottom:1.4vh">${esc(nazwa(i))}</h2>
+  ${htmlStoper(false)}
+  <div class="pitch-plan">
+    ${['Problem', 'Produkt', 'Opis', 'Dlaczego my?', 'Cena i hasło'].map((t, n) => `<div><b>${n + 1}</b>${t}</div>`).join('')}
+  </div>`, { stoper: 180 }));
+
+krok_('Inwestorzy', () => `
+  <div class="naglowek">Głosowanie inwestorów</div>
+  <h2>Każdy ma 2 głosy po 10 zł</h2>
+  <ul class="lista" style="max-width:70vw">
+    <li>Pytam po kolei o każdą firmę. Kto w nią inwestuje - <b>podnosi rękę</b>.</li>
+    <li>Ręka w górę <b>najwyżej 2 razy</b>, za każdym razem przy innej firmie.</li>
+    <li><b>Na swoją firmę nie głosujemy</b> - prawdziwy inwestor wybiera cudzy pomysł.</li>
+    <li>Głosujcie na najlepszy pitch i opis, nie na kolegów.</li>
+  </ul>`);
+
+krok_('Inwestorzy', () => `
+  <div class="naglowek">Kto inwestuje w tę firmę? Liczymy ręce</div>
+  ${htmlTablica('glosy')}
+  <div class="uwaga-mala">Każdy głos = 10 zł.</div>`, { tablica: true });
+
+krok_('Wyniki', () => {
+  const kolej = [0, 1, 2, 3, 4].sort((a, b) => suma(b) - suma(a));
+  const max = Math.max(...kolej.map(suma), 1);
+  const slupki = [kolej[3], kolej[1], kolej[0], kolej[2], kolej[4]].map((i) => {
+    const miejsce = 1 + kolej.filter((j) => suma(j) > suma(i)).length; // remis = to samo miejsce
+    return `<div class="slupek"><div class="n">${esc(nazwa(i))}</div><div class="k">${suma(i)} zł</div>
+      <div class="s" style="background:${KOLORY[i]};height:${Math.max(8, (suma(i) / max) * 38)}vh;animation-delay:${(5 - miejsce) * 0.25}s">${miejsce}</div></div>`;
+  }).join('');
+  return `<div class="naglowek">Wyniki</div><h2 style="margin-bottom:2vh">Najbogatsza agencja w klasie</h2><div class="podium">${slupki}</div>`;
+});
+
+krok_('Wyniki', () => `
+  <div class="naglowek">Co dziś sprzedawało?</div>
+  <h2>To samo będzie na sprawdzianie</h2>
+  <div class="kafle" style="grid-template-columns:repeat(3,1fr);max-width:86vw">
+    <div class="kafel"><b class="t">Przymiotnik</b><span>jaki? - zgadza się z rzeczownikiem: <b>ta</b> konfitura - z różan<b>ą</b> konfiturą</span></div>
+    <div class="kafel"><b class="t">Ci czy te</b><span><b>ci</b> piekarze - mili,<br><b>te</b> panie - miłe</span></div>
+    <div class="kafel"><b class="t">Stopniowanie</b><span>dobry - lepszy - najlepszy<br>(nigdy „bardziej lepszy”)</span></div>
+    <div class="kafel"><b class="t">Ó</b><span>wymienia się na o (stół - stoły), końcówka -ów, ó do zapamiętania (który)</span></div>
+    <div class="kafel"><b class="t">U</b><span>na początku wyrazu (uwaga), końcówki -uje, -ują (kupują)</span></div>
+    <div class="kafel"><b class="t">Opis i przysłówek</b><span>od ogółu do szczegółu; przysłówek odpowiada na pytanie jak?</span></div>
+  </div>`);
+
+// ===== NAWIGACJA =====
+const ILE = KROKI.length;
+const ekran = document.getElementById('ekran');
+const pasek = document.getElementById('pasek');
+let krok = 0;
+try { const k = +sessionStorage.getItem('agencja-krok'); if (k > 0 && k < ILE) krok = k; } catch {}
+const CZESCI = [...new Set(KROKI.map((k) => k.czesc))];
+
+function pokaz(nowy) {
+  const k = KROKI[krok];
+  ekran.innerHTML = k.html();
+  if (k.tablica) podepnijTablice();
+  if (k.stoper) { if (nowy || !stoper || stoper.sek !== k.stoper) nowyStoper(k.stoper); rysujStoper(); }
+  pasek.innerHTML = CZESCI.map((c) => `<button class="${c === k.czesc ? 'tu' : ''}" data-c="${c}">${c}</button>`).join('');
+  pasek.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    ustaw(KROKI.findIndex((x) => x.czesc === b.dataset.c));
+  }));
+  try { sessionStorage.setItem('agencja-krok', String(krok)); } catch {}
+  if (window.parent !== window) window.parent.postMessage({ typ: 'slajd-stan', krok, ile: ILE }, '*');
+}
+function ustaw(k) {
+  const nowy = Math.max(0, Math.min(ILE - 1, k));
+  if (nowy !== krok) { zatrzymajTik(); stoper = null; }
+  krok = nowy; pokaz(true);
+}
+
+// W slajdzie apki (ramka): apka przysyla kroki, a strzalka poza pierwszy/ostatni
+// krok wraca do apki i zmienia slajd (EmbedSlideView).
+const wRamce = window.parent !== window;
+window.addEventListener('message', (e) => {
+  if (e.source !== window.parent || !e.data || e.data.typ !== 'slajd-krok') return;
+  ustaw(krok + (e.data.kierunek > 0 ? 1 : -1));
+});
+const doApki = (key) => { if (wRamce) window.parent.postMessage({ typ: 'slajd-klawisz', key }, '*'); };
+window.addEventListener('keydown', (e) => {
+  if (e.target instanceof HTMLInputElement) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || (e.key === ' ' && !stoper)) { e.preventDefault(); krok === ILE - 1 ? doApki(e.key) : ustaw(krok + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); krok === 0 ? doApki(e.key) : ustaw(krok - 1); }
+  else if ((e.key === 's' || e.key === 'S' || e.key === 'Enter' || e.key === ' ') && stoper) { e.preventDefault(); przelacz(); }
+  else if ((e.key === 'r' || e.key === 'R') && stoper) { e.preventDefault(); odNowa(); }
+});
+// Klik w przycisk zostawia na nim focus - Enter/spacja kliknelyby go drugi raz.
+document.addEventListener('click', (e) => { if (e.target instanceof HTMLButtonElement) e.target.blur(); });
+pokaz(true);
+</script>
+</body>
+</html>

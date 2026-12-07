@@ -266,7 +266,10 @@ describe('buildTextbook4', () => {
 
   it('rozdzial III: kolo 3 pytan, film, 2-3 karty Ćwiczymy razem i notatka na koniec', () => {
     const bundle = buildTextbook4('IV', ['4a']);
-    const r3 = bundle.lessons.filter((l) => l.dzial === ROZDZIAL_3);
+    const wszystkie = bundle.lessons.filter((l) => l.dzial === ROZDZIAL_3);
+    // Lekcja 40 to gra przed sprawdzianem (bez filmu i kola) - osobny test nizej.
+    const r3 = wszystkie.filter((l) => !l.title.startsWith('40.'));
+    expect(wszystkie[wszystkie.length - 1].title.slice(0, 3)).toBe('40.');
     expect(r3).toHaveLength(10);
     expect(r3.map((l) => l.title.slice(0, 3))).toEqual(['30.', '31.', '32.', '33.', '34.', '35.', '36.', '37.', '38.', '39.']);
     for (const lesson of r3) {
@@ -291,6 +294,15 @@ describe('buildTextbook4', () => {
     }
     // Dwa teksty na rozdzial: Grabarczyk i Vestly.
     expect(r3.flatMap((l) => l.slides.filter((s) => s.kind === 'czytanka'))).toHaveLength(2);
+  });
+
+  it('rozdzial III, lekcja 40: gra Agencja reklamowa (temat + prezentacja, plan z odpowiedziami)', () => {
+    const bundle = buildTextbook4('IV', ['4a']);
+    const gra = bundle.lessons.find((l) => l.dzial === ROZDZIAL_3 && l.title.startsWith('40.'));
+    expect(gra?.slides.map((s) => s.kind)).toEqual(['topic', 'embed']);
+    expect(gra?.slides[1]).toMatchObject({ url: '/prezentacje/agencja-reklamowa.html' });
+    expect(gra?.teacherPlan).toContain('klasa4-agencja-skrypt.pdf');
+    expect(bundle.questions.filter((q) => q.setId === gra?.questionSetId).length).toBeGreaterThanOrEqual(6);
   });
 
   it('wychowawcze: osobna zakladka bez kola i notatki, nie psuje kola kolejnych lekcji', () => {
