@@ -4,7 +4,7 @@ Zadanie domowe co poniedziałek pod `https://szkola.klippi.pl/dyktando`. Dla ucz
 
 ## Jedna lekcja (ok. 20 minut)
 
-0. **Powtórka** (od lekcji 2) - 5 słów z wcześniejszych lekcji, z podpowiedzią po błędzie.
+0. **Test z poprzedniej lekcji** (od lekcji 2) - 3 luki z jej ćwiczenia, 4 słowa (3 z poprzedniej, 1 ze starszych) i jedno zdanie, z podpowiedzią po błędzie, za każdym razem inne (`testZPoprzedniej`).
 1. **Wstęp jak prezentacja** - slajd powitalny z literami lekcji, potem slajd na każdą regułę: litery składają się na ekranie (`s + z → sz = [ш]`), lektorka czyta krótki tekst, dwa przykłady z obrazkiem i nagraniem.
 2. **Ćwiczenie z luką** (6 słów) - słucha słowa i wybiera brakujące litery (`?afa` → sz / cz / ch). Bez punktów, to nauka: po złym wyborze słyszy słowo jeszcze raz i dostaje podpowiedź.
 3. **Słowa** (8) - słucha i pisze, od razu widzi złą literę i podpowiedź w swoim języku. Po błędzie przepisuje słowo poprawnie.
