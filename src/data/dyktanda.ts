@@ -121,7 +121,9 @@ export function dostepneLekcje(dzis: string): { dostepne: DyktandoLekcja[]; nast
 }
 
 /** Ile slow na powtorke z poprzednich lekcji na poczatku lekcji (od lekcji 2). */
-export const ILE_POWTORKI = 5;
+export const ILE_POWTORKI = 4;
+/** Ile zadan z luka z poprzedniej lekcji w tescie na start. */
+export const ILE_LUK_POWTORKI = 3;
 
 function losowe<T>(lista: T[], ile: number, los: () => number): T[] {
   const kopia = [...lista];
@@ -142,9 +144,41 @@ export function powtorkaDla(lekcja: DyktandoLekcja, los: () => number = Math.ran
   const slowaLekcji = (l: DyktandoLekcja) => [...l.slowa, ...l.test.slowa];
   const poprzednia = wczesniejsze[wczesniejsze.length - 1];
   const starsze = wczesniejsze.slice(0, -1).flatMap(slowaLekcji);
-  const zPoprzedniej = losowe(slowaLekcji(poprzednia), starsze.length ? 3 : ILE_POWTORKI, los);
+  const zPoprzedniej = losowe(slowaLekcji(poprzednia), starsze.length ? ILE_POWTORKI - 1 : ILE_POWTORKI, los);
   const zeStarszych = losowe(starsze, ILE_POWTORKI - zPoprzedniej.length, los);
   return losowe([...zPoprzedniej, ...zeStarszych], ILE_POWTORKI, los);
+}
+
+export type PytaniePowtorki =
+  | { typ: 'luka'; lekcja: DyktandoLekcja; idx: number }
+  | { typ: 'slowo'; przyklad: DyktandoPrzyklad }
+  | { typ: 'zdanie'; przyklad: DyktandoPrzyklad };
+
+export interface TestPowtorki {
+  poprzednia: DyktandoLekcja;
+  pytania: PytaniePowtorki[];
+  /** Punkty: luka trafiona za pierwszym razem, dobre slowo, dobre slowa w zdaniu. */
+  maks: number;
+}
+
+/**
+ * Test z poprzedniej lekcji na start (Bartek, 2026-12-09): zadania jak w tamtej
+ * lekcji - 3 luki (wybierz litery), slowa do napisania (3 z poprzedniej, 1 ze
+ * starszych) i jedno zdanie do dyktanda. Za kazdym razem inne. Lekcja 1 nie ma testu.
+ */
+export function testZPoprzedniej(lekcja: DyktandoLekcja, los: () => number = Math.random): TestPowtorki | null {
+  const wczesniejsze = DYKTANDA.filter((l) => l.nr < lekcja.nr);
+  if (wczesniejsze.length === 0) return null;
+  const poprzednia = wczesniejsze[wczesniejsze.length - 1];
+  const luki: PytaniePowtorki[] = losowe(poprzednia.cwiczenie.map((_, i) => i), ILE_LUK_POWTORKI, los).map((idx) => ({
+    typ: 'luka',
+    lekcja: poprzednia,
+    idx,
+  }));
+  const slowa: PytaniePowtorki[] = powtorkaDla(lekcja, los).map((przyklad) => ({ typ: 'slowo', przyklad }));
+  const zdanie = losowe(poprzednia.zdania, 1, los)[0];
+  const pytania = [...luki, ...slowa, ...(zdanie ? [{ typ: 'zdanie' as const, przyklad: zdanie }] : [])];
+  return { poprzednia, pytania, maks: luki.length + slowa.length + (zdanie ? slowaZdan([zdanie]) : 0) };
 }
 
 const slowaZdan = (zdania: DyktandoPrzyklad[]) =>
@@ -153,7 +187,7 @@ const slowaZdan = (zdania: DyktandoPrzyklad[]) =>
 /** Punkty za powtorke, cwiczenia (slowa + slowa w zdaniach) i test. */
 export function punktyLekcji(lekcja: DyktandoLekcja): { powtorka: number; cwiczenia: number; test: number } {
   return {
-    powtorka: DYKTANDA.some((l) => l.nr < lekcja.nr) ? ILE_POWTORKI : 0,
+    powtorka: DYKTANDA.some((l) => l.nr < lekcja.nr) ? ILE_LUK_POWTORKI + ILE_POWTORKI + 4 : 0,
     cwiczenia: lekcja.slowa.length + slowaZdan(lekcja.zdania),
     test: lekcja.test.slowa.length + slowaZdan(lekcja.test.zdania),
   };

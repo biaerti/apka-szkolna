@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cegielki, porownajSlowo, porownajZdanie, punktyZdania } from './dyktando';
-import { DYKTANDA, ILE_POWTORKI, maksPunktow, polski, powtorkaDla, slugAudio } from '../data/dyktanda';
+import { DYKTANDA, ILE_LUK_POWTORKI, ILE_POWTORKI, maksPunktow, polski, powtorkaDla, slugAudio, testZPoprzedniej } from '../data/dyktanda';
 
 const litery = (s: string) => cegielki(s).map((c) => c.litery);
 
@@ -171,6 +171,22 @@ describe('dane dyktand', () => {
       expect(p).toHaveLength(ILE_POWTORKI);
       const wczesniejsze = new Set(DYKTANDA.filter((x) => x.nr < l.nr).flatMap((x) => [...x.slowa, ...x.test.slowa].map((s) => s.pl)));
       for (const s of p) expect(wczesniejsze.has(s.pl), s.pl).toBe(true);
+    }
+  });
+
+  it('test na start: luki, slowa i zdanie z poprzedniej lekcji', () => {
+    expect(testZPoprzedniej(DYKTANDA[0])).toBeNull();
+    for (const l of DYKTANDA.slice(1)) {
+      const t = testZPoprzedniej(l)!;
+      const poprzednia = DYKTANDA[l.nr - 2];
+      expect(t.poprzednia.id).toBe(poprzednia.id);
+      const luki = t.pytania.filter((p) => p.typ === 'luka');
+      expect(luki).toHaveLength(ILE_LUK_POWTORKI);
+      for (const p of luki) if (p.typ === 'luka') expect(p.lekcja.cwiczenie[p.idx]).toBeTruthy();
+      expect(t.pytania.filter((p) => p.typ === 'slowo')).toHaveLength(ILE_POWTORKI);
+      const zdanie = t.pytania.find((p) => p.typ === 'zdanie');
+      expect(zdanie && poprzednia.zdania.map((z) => z.pl)).toContain(zdanie!.typ === 'zdanie' ? zdanie!.przyklad.pl : '');
+      expect(t.maks).toBeGreaterThan(ILE_LUK_POWTORKI + ILE_POWTORKI);
     }
   });
 });

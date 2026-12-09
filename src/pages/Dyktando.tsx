@@ -14,9 +14,8 @@ import {
   audioUrl,
   dostepneLekcje,
   lektorUrl,
-  maksPunktow,
   polski,
-  powtorkaDla,
+  testZPoprzedniej,
   przeklad,
   punktyLekcji,
   tematLekcji,
@@ -105,12 +104,7 @@ const N = {
   czescCwiczenie: { pl: 'ćwiczenie', ua: 'вправа', es: 'ejercicio' },
   zaczynamy: { pl: 'Zaczynamy', ua: 'Почнімо', es: 'Empezamos' },
   lekcja: { pl: 'Lekcja', ua: 'Урок', es: 'Lección' },
-  powtorka: { pl: 'Powtórka', ua: 'Повторення', es: 'Repaso' },
-  powtorkaOpis: {
-    pl: 'Zanim zaczniemy: 5 słów z poprzednich lekcji.',
-    ua: 'Перед початком: 5 слів з попередніх уроків.',
-    es: 'Antes de empezar: 5 palabras de las lecciones anteriores.',
-  },
+  powtorka: { pl: 'Test z poprzedniej lekcji', ua: 'Тест з попереднього уроку', es: 'Prueba de la lección anterior' },
   dlaczego: { pl: 'Dlaczego?', ua: 'Чому?', es: '¿Por qué?' },
   kurs: { pl: 'Polski krok po kroku', ua: 'Польська крок за кроком', es: 'Polaco paso a paso' },
   zablokowana: { pl: 'od', ua: 'з', es: 'desde' },
@@ -899,7 +893,20 @@ function Prezentacja({ lekcja, onDalej }: { lekcja: DyktandoLekcja; onDalej: () 
 
 // ---------- 2. cwiczenie: wybierz litery do luki ----------
 
-function KrokLuka({ lekcja, idx, onDalej }: { lekcja: DyktandoLekcja; idx: number; onDalej: (dobrzeOdRazu: boolean) => void }) {
+function KrokLuka({
+  lekcja,
+  idx,
+  onDalej,
+  nr = idx + 1,
+  ile = lekcja.cwiczenie.length,
+}: {
+  lekcja: DyktandoLekcja;
+  idx: number;
+  onDalej: (dobrzeOdRazu: boolean) => void;
+  /** Numeracja na ekranie (w tescie na start inna niz w cwiczeniu lekcji). */
+  nr?: number;
+  ile?: number;
+}) {
   const j = useJezyk();
   const napis = useNapis();
   const zadanie = lekcja.cwiczenie[idx];
@@ -924,7 +931,7 @@ function KrokLuka({ lekcja, idx, onDalej }: { lekcja: DyktandoLekcja; idx: numbe
 
   return (
     <Karta>
-      <p className="text-sm font-medium text-gray-500">{napis(licznik('Zadanie', 'Завдання', 'Ejercicio', idx + 1, lekcja.cwiczenie.length))}</p>
+      <p className="text-sm font-medium text-gray-500">{napis(licznik('Zadanie', 'Завдання', 'Ejercicio', nr, ile))}</p>
       <h2 className="mt-1 text-xl font-semibold text-gray-900">
         <Dwujezycznie t={N.wybierzLitery} />
       </h2>
@@ -1271,6 +1278,8 @@ function Podsumowanie({
   lekcja,
   uczen,
   powtorka,
+  lukiPowtorki,
+  maksPowtorki,
   slowa,
   zdania,
   test,
@@ -1280,7 +1289,11 @@ function Podsumowanie({
 }: {
   lekcja: DyktandoLekcja;
   uczen: Uczen;
+  /** Slowa i slowa zdania z testu na start (WynikSlowa jak w dyktandzie). */
   powtorka: WynikSlowa[];
+  /** Luki z testu na start trafione za pierwszym razem. */
+  lukiPowtorki: number;
+  maksPowtorki: number;
   slowa: WynikSlowa[];
   zdania: WynikSlowa[][];
   test: WynikSlowa[][];
@@ -1289,12 +1302,12 @@ function Podsumowanie({
   onWroc: () => void;
 }) {
   const napis = useNapis();
-  const maksy = punktyLekcji(lekcja);
-  const zaPowtorke = powtorka.filter((w) => w.ok).length;
+  const maksy = { ...punktyLekcji(lekcja), powtorka: maksPowtorki };
+  const zaPowtorke = lukiPowtorki + powtorka.filter((w) => w.wzor && w.ok).length;
   const zaCwiczenia = slowa.filter((w) => w.ok).length + zdania.reduce((s, z) => s + punktyZdania(z), 0);
   const zaTest = test.reduce((s, z) => s + punktyZdania(z), 0);
   const punkty = zaPowtorke + zaCwiczenia + zaTest;
-  const maks = maksPunktow(lekcja);
+  const maks = maksy.powtorka + maksy.cwiczenia + maksy.test;
   const bledne = [...powtorka, ...slowa, ...zdania.flat(), ...test.flat()].filter((w) => w.wzor && !w.ok);
   const doPowtorki = [...new Set(bledne.map((w) => w.wzor.replace(/[^\p{L}\p{N}]+$/u, '')))];
   const [zapis, setZapis] = useState<'trwa' | 'ok' | 'blad'>('trwa');
@@ -1382,11 +1395,13 @@ type Etap = 'powtorka' | 'wstep' | 'cwiczenie' | 'slowa' | 'zdania' | 'zapamieta
 function Lekcja({ lekcja, uczen, onKoniec }: { lekcja: DyktandoLekcja; uczen: Uczen; onKoniec: () => void }) {
   const napis = useNapis();
   const [proba, setProba] = useState(0);
-  const slowaPowtorki = useMemo(() => powtorkaDla(lekcja), [lekcja, proba]); // eslint-disable-line react-hooks/exhaustive-deps
-  const pierwszy: Etap = slowaPowtorki.length ? 'powtorka' : 'wstep';
+  const testStart = useMemo(() => testZPoprzedniej(lekcja), [lekcja, proba]); // eslint-disable-line react-hooks/exhaustive-deps
+  const pytaniaStart = testStart?.pytania ?? [];
+  const pierwszy: Etap = pytaniaStart.length ? 'powtorka' : 'wstep';
   const [etap, setEtap] = useState<Etap>(pierwszy);
   const [idx, setIdx] = useState(0);
   const [powtorka, setPowtorka] = useState<WynikSlowa[]>([]);
+  const [lukiPowtorki, setLukiPowtorki] = useState(0);
   const [slowa, setSlowa] = useState<WynikSlowa[]>([]);
   const [zdania, setZdania] = useState<WynikSlowa[][]>([]);
   const [test, setTest] = useState<WynikSlowa[][]>([]);
@@ -1413,6 +1428,7 @@ function Lekcja({ lekcja, uczen, onKoniec }: { lekcja: DyktandoLekcja; uczen: Uc
 
   function odNowa() {
     setPowtorka([]);
+    setLukiPowtorki(0);
     setSlowa([]);
     setZdania([]);
     setTest([]);
@@ -1422,7 +1438,7 @@ function Lekcja({ lekcja, uczen, onKoniec }: { lekcja: DyktandoLekcja; uczen: Uc
   }
 
   const kolejnosc: Array<[Etap, number]> = [
-    ['powtorka', slowaPowtorki.length],
+    ['powtorka', pytaniaStart.length],
     ['wstep', 1],
     ['cwiczenie', lekcja.cwiczenie.length],
     ['slowa', lekcja.slowa.length],
@@ -1461,25 +1477,69 @@ function Lekcja({ lekcja, uczen, onKoniec }: { lekcja: DyktandoLekcja; uczen: Uc
         </p>
         <h1 className="mt-1 text-[1.6rem] font-extrabold leading-tight">{lekcja.temat}</h1>
       </div>
-      {etap === 'powtorka' && (
-        <>
-          {idx === 0 && (
-            <p className="mb-3 rounded-2xl bg-[#f1ebff] px-4 py-3 font-semibold text-[#4b2aa8]">
-              <Dwujezycznie t={N.powtorkaOpis} />
-            </p>
-          )}
-          <KrokSlowo
-            key={`p${idx}`}
-            slowo={slowaPowtorki[idx]}
-            nr={idx + 1}
-            ile={slowaPowtorki.length}
-            onWynik={(w) => {
-              setPowtorka((s) => [...s, w]);
-              nastepny(slowaPowtorki.length, 'wstep');
-            }}
-          />
-        </>
-      )}
+      {etap === 'powtorka' && testStart && (() => {
+        const pyt = pytaniaStart[idx];
+        const dalej = () => nastepny(pytaniaStart.length, 'wstep');
+        return (
+          <>
+            {idx === 0 && (
+              <div className="mb-3 rounded-2xl bg-[#f1ebff] px-4 py-3 text-[#4b2aa8]">
+                <p className="font-extrabold">
+                  {napis({
+                    pl: `Najpierw krótki test z lekcji ${testStart.poprzednia.nr}: ${testStart.poprzednia.temat}`,
+                    ua: `Спочатку короткий тест з уроку ${testStart.poprzednia.nr}: ${testStart.poprzednia.temat}`,
+                    es: `Primero una prueba corta de la lección ${testStart.poprzednia.nr}: ${testStart.poprzednia.temat}`,
+                  })}
+                </p>
+                <p className="mt-0.5 text-sm font-medium">
+                  {napis({
+                    pl: `${pytaniaStart.length} zadań - przypomnij sobie, co już umiesz.`,
+                    ua: `${pytaniaStart.length} завдань - пригадай, що ти вже вмієш.`,
+                    es: `${pytaniaStart.length} ejercicios: recuerda lo que ya sabes.`,
+                  })}
+                </p>
+              </div>
+            )}
+            {pyt.typ === 'luka' && (
+              <KrokLuka
+                key={`p${idx}`}
+                lekcja={pyt.lekcja}
+                idx={pyt.idx}
+                nr={idx + 1}
+                ile={pytaniaStart.length}
+                onDalej={(dobrzeOdRazu) => {
+                  if (dobrzeOdRazu) setLukiPowtorki((n) => n + 1);
+                  dalej();
+                }}
+              />
+            )}
+            {pyt.typ === 'slowo' && (
+              <KrokSlowo
+                key={`p${idx}`}
+                slowo={pyt.przyklad}
+                nr={idx + 1}
+                ile={pytaniaStart.length}
+                onWynik={(w) => {
+                  setPowtorka((s) => [...s, w]);
+                  dalej();
+                }}
+              />
+            )}
+            {pyt.typ === 'zdanie' && (
+              <KrokZdanie
+                key={`p${idx}`}
+                zdanie={pyt.przyklad}
+                nr={idx + 1}
+                ile={pytaniaStart.length}
+                onWynik={(w) => {
+                  setPowtorka((s) => [...s, ...w]);
+                  dalej();
+                }}
+              />
+            )}
+          </>
+        );
+      })()}
       {etap === 'wstep' && <Prezentacja lekcja={lekcja} onDalej={() => przejdz('cwiczenie')} />}
       {etap === 'cwiczenie' && (
         <KrokLuka key={idx} lekcja={lekcja} idx={idx} onDalej={() => nastepny(lekcja.cwiczenie.length, 'slowa')} />
@@ -1528,6 +1588,8 @@ function Lekcja({ lekcja, uczen, onKoniec }: { lekcja: DyktandoLekcja; uczen: Uc
           lekcja={lekcja}
           uczen={uczen}
           powtorka={powtorka}
+          lukiPowtorki={lukiPowtorki}
+          maksPowtorki={testStart?.maks ?? 0}
           slowa={slowa}
           zdania={zdania}
           test={test}
