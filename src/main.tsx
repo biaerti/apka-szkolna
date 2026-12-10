@@ -46,9 +46,19 @@ if (!rootEl) {
 const jestPortal = /^\/(uczen|dyktando)(\/|$)/.test(window.location.pathname);
 // Kurs "Polski od zera" (/od-zera) - tak samo osobno, to samo konto co w portalu.
 const jestOdZera = /^\/od-zera(\/|$)/.test(window.location.pathname);
+// Quiz na zywo (/gra) - telefon ucznia: PIN z tablicy i nick, bez konta.
+const jestGra = /^\/gra(\/|$)/.test(window.location.pathname);
 const root = ReactDOM.createRoot(rootEl);
 
-if (jestOdZera) {
+if (jestGra) {
+  void import('./pages/gra/Gra').then(({ Gra }) => {
+    root.render(
+      <React.StrictMode>
+        <Gra />
+      </React.StrictMode>,
+    );
+  });
+} else if (jestOdZera) {
   void import('./pages/odzera/OdZera').then(({ OdZera }) => {
     root.render(
       <React.StrictMode>

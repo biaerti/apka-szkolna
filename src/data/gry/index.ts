@@ -1,0 +1,11 @@
+// Zestawy do quizu na zywo, po jednym na dzial (klucz = folder z materialyDzialow.ts).
+// Przycisk "Quiz na żywo" pojawia sie na pasku "Po dziale", gdy dzial ma tu zestaw.
+
+import type { PytanieGry } from '../../lib/gra';
+import { PYTANIA as KLASA4_R3 } from './klasa4-rozdzial3';
+
+export type ZestawGry = { tytul: string; pytania: PytanieGry[] };
+
+export const ZESTAWY_GIER: Record<string, ZestawGry> = {
+  'klasa4-rozdzial3': { tytul: 'Rozdział III. Od pomysłu do działania', pytania: KLASA4_R3 },
+};

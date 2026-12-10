@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest';
+import { ocenZamkniete, normalizuj, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
+import { ZESTAWY_GIER } from '../data/gry';
+
+const jeden: PytanieGry = { typ: 'jeden', t: 'x', o: ['a', 'b', 'c', 'd'], ok: 2 };
+const wiele: PytanieGry = { typ: 'wiele', t: 'x', o: ['a', 'b', 'c', 'd'], ok: [0, 2] };
+const krotka: PytanieGry = { typ: 'krotka', t: 'x', ok: ['król'] };
+
+describe('punkty', () => {
+  it('jednokrotny: dobrze z premią za czas, źle = 0', () => {
+    expect(ocenZamkniete(jeden, { wybor: 2 }, 0).punkty).toBe(1000);
+    expect(ocenZamkniete(jeden, { wybor: 2 }, 20000).punkty).toBe(500);
+    expect(ocenZamkniete(jeden, { wybor: 2 }, 10000).punkty).toBe(750);
+    expect(ocenZamkniete(jeden, { wybor: 1 }, 0)).toEqual({ punkty: 0, ocena: { stan: 'zle' } });
+  });
+
+  it('wielokrotny: części za trafienia, minus za błędne', () => {
+    expect(ocenZamkniete(wiele, { wybor: [0, 2] }, 0)).toEqual({ punkty: 1000, ocena: { stan: 'dobrze' } });
+    expect(ocenZamkniete(wiele, { wybor: [0] }, 0)).toEqual({ punkty: 500, ocena: { stan: 'czesciowo' } });
+    expect(ocenZamkniete(wiele, { wybor: [0, 1] }, 0).ocena.stan).toBe('zle');
+    expect(ocenZamkniete(wiele, { wybor: [0, 1, 2, 3] }, 0).punkty).toBe(0);
+  });
+
+  it('krótka: wielkość liter i kropka bez znaczenia, ogonki tak', () => {
+    expect(ocenZamkniete(krotka, { tekst: ' Król. ' }, 0).ocena.stan).toBe('dobrze');
+    expect(ocenZamkniete(krotka, { tekst: 'krul' }, 0).ocena.stan).toBe('zle');
+    expect(ocenZamkniete(krotka, { tekst: 'krol' }, 0).ocena.stan).toBe('zle');
+    expect(normalizuj('„Najlepszy”!')).toBe('najlepszy');
+  });
+
+  it('otwarta: punkty AI na punkty gry', () => {
+    expect(punktyZaOtwarta(2, 2).punkty).toBe(1000);
+    expect(punktyZaOtwarta(1, 2)).toMatchObject({ punkty: 500, ocena: { stan: 'czesciowo', ai: 1 } });
+    expect(punktyZaOtwarta(5, 2).punkty).toBe(1000);
+    expect(punktyZaOtwarta(-1, 2).ocena.stan).toBe('zle');
+  });
+});
+
+describe('telefon nie dostaje odpowiedzi', () => {
+  it('pytania zamknięte: tylko liczba kafelków', () => {
+    expect(publiczne(jeden)).toEqual({ typ: 'jeden', czas: 20, n: 4 });
+    expect(JSON.stringify(publiczne(krotka))).not.toContain('król');
+  });
+});
+
+describe('gra', () => {
+  it('wybór pytań zachowuje kolejność zestawu', () => {
+    const lista = Array.from({ length: 20 }, (_, i) => i);
+    const w = wybierzPytania(lista, 8);
+    expect(w).toHaveLength(8);
+    expect([...w].sort((a, b) => a - b)).toEqual(w);
+    expect(wybierzPytania(lista, 50)).toEqual(lista);
+  });
+
+  it('ranking: suma punktów, remis po kolejności dołączenia', () => {
+    const r = ranking(
+      [{ id: 'a', nick: 'A' }, { id: 'b', nick: 'B' }, { id: 'c', nick: 'C' }],
+      [{ gracz: 'b', punkty: 500 }, { gracz: 'c', punkty: 300 }, { gracz: 'c', punkty: 200 }, { gracz: 'a', punkty: null }],
+    );
+    expect(r.map((g) => `${g.nick}${g.punkty}`)).toEqual(['B500', 'C500', 'A0']);
+  });
+
+  it('PIN ma 6 cyfr', () => {
+    expect(nowyKod(() => 0)).toBe('100000');
+    expect(nowyKod(() => 0.9999999)).toMatch(/^\d{6}$/);
+  });
+});
+
+describe('zestawy', () => {
+  for (const [folder, z] of Object.entries(ZESTAWY_GIER)) {
+    it(`${folder}: poprawne pytania`, () => {
+      for (const p of z.pytania) {
+        expect(p.t.length, p.t).toBeLessThanOrEqual(140);
+        if (p.typ === 'jeden') {
+          expect(p.o.length).toBeGreaterThanOrEqual(2);
+          expect(p.o.length).toBeLessThanOrEqual(4);
+          expect(p.ok).toBeLessThan(p.o.length);
+        }
+        if (p.typ === 'wiele') {
+          expect(p.o.length).toBeLessThanOrEqual(4);
+          expect(p.ok.length).toBeGreaterThan(0);
+          expect(p.ok.every((i) => i < p.o.length)).toBe(true);
+        }
+        if (p.typ === 'krotka') expect(p.ok.length).toBeGreaterThan(0);
+        if (p.typ === 'otwarta') expect(p.maks).toBeGreaterThan(0);
+      }
+    });
+  }
+});

@@ -14,6 +14,7 @@ import { MeetingDetail } from './pages/MeetingDetail';
 import { Quizzes } from './pages/Quizzes';
 import { QuizDetail } from './pages/QuizDetail';
 import { QuizPresent } from './pages/QuizPresent';
+import { QuizNaZywo } from './pages/QuizNaZywo';
 import { QuizPrint } from './pages/QuizPrint';
 import { PracePrint } from './pages/PracePrint';
 import { Mikolajki } from './pages/Mikolajki';
@@ -59,6 +60,8 @@ export default function App() {
       <Route path="/lekcje/:id/pokaz/:classId" element={<LessonPresent />} />
       <Route path="/lekcje/:id/pokaz" element={<LessonPresent />} />
       <Route path="/kartkowki/:id/pokaz" element={<QuizPresent />} />
+      {/* Quiz na zywo jak Kahoot (uczniowie na telefonach pod /gra) */}
+      <Route path="/quiz/:zestaw" element={<QuizNaZywo />} />
       <Route path="/kartkowki/:id/druk" element={<QuizPrint />} />
       <Route path="/klasy/:id/pisanie/druk" element={<PracePrint />} />
       <Route path="/klasy/:id/mikolajki" element={<Mikolajki />} />

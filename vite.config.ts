@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { askPodstawaChat, parseChatMessages } from './src/lib/podstawaChat';
 import { handlePullRequest, type PullHttpEnv } from './src/lib/wazneInfoMail';
+import { handleOcenaRequest, type OcenaEnv } from './src/lib/graOcena';
 
 // Dev-owy odpowiednik funkcji serverless api/podstawa-chat.ts - dzieki temu
 // czat z podstawa programowa dziala tez na npm run dev. Klucz z .env.local
@@ -74,10 +75,41 @@ function wazneInfoDevPlugin(env: PullHttpEnv): Plugin {
   };
 }
 
+// Dev-owy odpowiednik api/gra-ocen.ts - AI ocenia odpowiedzi otwarte w quizie
+// na zywo (OPENROUTER_API_KEY i VITE_SUPABASE_* z .env.local).
+function graOcenDevPlugin(env: OcenaEnv): Plugin {
+  return {
+    name: 'gra-ocen-dev',
+    configureServer(server) {
+      server.middlewares.use('/api/gra-ocen', (req, res) => {
+        void (async () => {
+          res.setHeader('Content-Type', 'application/json');
+          if (req.method !== 'POST') {
+            res.statusCode = 405;
+            res.end(JSON.stringify({ error: 'Tylko POST' }));
+            return;
+          }
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) chunks.push(chunk as Buffer);
+          let body: unknown = null;
+          try {
+            body = JSON.parse(Buffer.concat(chunks).toString('utf-8'));
+          } catch {
+            body = null;
+          }
+          const { status, body: wynik } = await handleOcenaRequest(req.headers.authorization, body, env);
+          res.statusCode = status;
+          res.end(JSON.stringify(wynik));
+        })();
+      });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
-    plugins: [react(), podstawaChatDevPlugin(env.OPENROUTER_API_KEY), wazneInfoDevPlugin(env)],
+    plugins: [react(), podstawaChatDevPlugin(env.OPENROUTER_API_KEY), wazneInfoDevPlugin(env), graOcenDevPlugin(env)],
     build: {
       target: 'es2020',
     },

@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ZESTAWY_GIER } from '../../data/gry';
 import { domoweUrl, kartaNaProjektorUrl, materialyDzialu, prywatnyUrl, sprawdzianNaProjektorUrl, zeszytUrl, type PrywatnyPlik } from '../../data/materialyDzialow';
 
 export function DzialMaterialsBar({ grade, dzial }: { grade: string; dzial?: string }) {
@@ -42,6 +43,9 @@ export function DzialMaterialsBar({ grade, dzial }: { grade: string; dzial?: str
   return (
     <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm">
       <Link to={tablica} className={btn}>Tablica działu</Link>
+      {materialy && ZESTAWY_GIER[materialy.folder] && (
+        <Link to={`/quiz/${materialy.folder}`} className={btn}>Quiz na żywo</Link>
+      )}
       {materialy && (
         <>
           <span className="mx-1 h-4 w-px bg-gray-300" aria-hidden="true" />

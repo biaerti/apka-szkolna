@@ -1,0 +1,137 @@
+// Quiz na zywo (jak Kahoot): typy pytan, wersja publiczna dla telefonu i punkty.
+// Punkty liczy apka nauczyciela po zamknieciu pytania - poprawne odpowiedzi nie
+// trafiaja do bazy (telefon ucznia dostaje tylko liczbe kafelkow albo pole do pisania).
+// Odpowiedzi otwarte ocenia AI (api/gra-ocen.ts), nauczyciel moze to poprawic.
+
+export type PytanieGry =
+  /** Jednokrotny wybor: `ok` = indeks poprawnej odpowiedzi (od 0). */
+  | { typ: 'jeden'; t: string; o: string[]; ok: number; czas?: number }
+  /** Wielokrotny wybor: `ok` = indeksy wszystkich poprawnych. */
+  | { typ: 'wiele'; t: string; o: string[]; ok: number[]; czas?: number }
+  /** Krotka odpowiedz wpisywana: musi pasowac do jednej z wersji (wielkosc liter i kropka bez znaczenia, ogonki tak). */
+  | { typ: 'krotka'; t: string; ok: string[]; czas?: number }
+  /** Odpowiedz wlasnymi slowami, ocenia AI wg wzoru i kryteriow. */
+  | { typ: 'otwarta'; t: string; wzor: string; kryteria: string; maks: number; czas?: number };
+
+export type TypPytania = PytanieGry['typ'];
+
+/** To, co widzi telefon ucznia (zapisane w gra_sesje.pytania). */
+export type PytaniePubliczne = { typ: TypPytania; czas: number; n?: number; t?: string };
+
+/** Odpowiedz ucznia (gra_odpowiedzi.odpowiedz). */
+export type OdpowiedzGry = { wybor: number } | { wybor: number[] } | { tekst: string };
+
+export type StanOceny = 'dobrze' | 'czesciowo' | 'zle';
+export type Ocena = { stan: StanOceny; dlaczego?: string; ai?: number };
+
+export const MAKS_PUNKTOW = 1000;
+export const KOLORY_KAFLI = ['#e5484d', '#3e7bfa', '#e8a317', '#2f9e5b'] as const;
+export const LITERY = ['A', 'B', 'C', 'D'] as const;
+
+export const NAZWY_TYPOW: Record<TypPytania, string> = {
+  jeden: 'jednokrotny wybór',
+  wiele: 'wielokrotny wybór',
+  krotka: 'wpisz odpowiedź',
+  otwarta: 'odpowiedź własnymi słowami',
+};
+
+export function czasPytania(p: PytanieGry): number {
+  if (p.czas) return p.czas;
+  if (p.typ === 'otwarta') return 90;
+  if (p.typ === 'jeden') return 20;
+  return 30;
+}
+
+export function publiczne(p: PytanieGry): PytaniePubliczne {
+  const czas = czasPytania(p);
+  if (p.typ === 'jeden' || p.typ === 'wiele') return { typ: p.typ, czas, n: p.o.length };
+  return { typ: p.typ, czas, t: p.t };
+}
+
+/** Porownanie krotkich odpowiedzi: bez wielkosci liter, spacji na brzegach i kropki na koncu. Ogonki sie licza (ó/u!). */
+export function normalizuj(tekst: string): string {
+  return tekst
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[„”"'«»]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/[.!?,;:]+$/, '')
+    .trim();
+}
+
+/** Premia za szybkosc jak w Kahoocie: od 1000 (od razu) do 500 (na ostatnia sekunde). */
+function zaCzas(ms: number, czasS: number): number {
+  const ulamek = Math.min(1, Math.max(0, ms / (czasS * 1000)));
+  return 1 - ulamek / 2;
+}
+
+/** Punkty za pytanie zamkniete albo krotka odpowiedz. Otwarte - patrz punktyZaOtwarta. */
+export function ocenZamkniete(p: PytanieGry, odp: OdpowiedzGry, ms: number): { punkty: number; ocena: Ocena } {
+  const czas = czasPytania(p);
+  const zle = { punkty: 0, ocena: { stan: 'zle' as const } };
+  if (p.typ === 'jeden') {
+    if (!('wybor' in odp) || odp.wybor !== p.ok) return zle;
+    return { punkty: Math.round(MAKS_PUNKTOW * zaCzas(ms, czas)), ocena: { stan: 'dobrze' } };
+  }
+  if (p.typ === 'wiele') {
+    if (!('wybor' in odp) || !Array.isArray(odp.wybor)) return zle;
+    const wybrane = new Set(odp.wybor);
+    const trafione = p.ok.filter((i) => wybrane.has(i)).length;
+    const bledne = [...wybrane].filter((i) => !p.ok.includes(i)).length;
+    const ulamek = Math.max(0, (trafione - bledne) / p.ok.length);
+    if (ulamek === 0) return zle;
+    return {
+      punkty: Math.round(MAKS_PUNKTOW * ulamek * zaCzas(ms, czas)),
+      ocena: { stan: ulamek === 1 ? 'dobrze' : 'czesciowo' },
+    };
+  }
+  if (p.typ === 'krotka') {
+    if (!('tekst' in odp)) return zle;
+    const n = normalizuj(odp.tekst);
+    if (!p.ok.some((w) => normalizuj(w) === n)) return zle;
+    return { punkty: Math.round(MAKS_PUNKTOW * zaCzas(ms, czas)), ocena: { stan: 'dobrze' } };
+  }
+  throw new Error('Pytanie otwarte ocenia AI');
+}
+
+/** Punkty AI (0..maks) na punkty gry. Bez premii za czas - pisanie trwa. */
+export function punktyZaOtwarta(ai: number, maks: number, dlaczego?: string): { punkty: number; ocena: Ocena } {
+  const a = Math.max(0, Math.min(maks, Math.round(ai)));
+  return {
+    punkty: Math.round((MAKS_PUNKTOW * a) / maks),
+    ocena: { stan: a === maks ? 'dobrze' : a === 0 ? 'zle' : 'czesciowo', dlaczego, ai: a },
+  };
+}
+
+/** Wybor pytan do gry: `ile` losowych, ale w kolejnosci z zestawu (tematy ida po kolei). */
+export function wybierzPytania<T>(pytania: T[], ile: number, los: () => number = Math.random): T[] {
+  if (ile >= pytania.length) return [...pytania];
+  const indeksy = pytania.map((_, i) => i);
+  for (let i = indeksy.length - 1; i > 0; i--) {
+    const j = Math.floor(los() * (i + 1));
+    [indeksy[i], indeksy[j]] = [indeksy[j], indeksy[i]];
+  }
+  return indeksy
+    .slice(0, ile)
+    .sort((a, b) => a - b)
+    .map((i) => pytania[i]);
+}
+
+export type GraczWyniku = { id: string; nick: string };
+export type OdpowiedzWyniku = { gracz: string; punkty: number | null };
+
+/** Ranking: suma punktow, przy remisie kolejnosc dolaczenia. */
+export function ranking(gracze: GraczWyniku[], odpowiedzi: OdpowiedzWyniku[]) {
+  const suma = new Map<string, number>();
+  for (const o of odpowiedzi) suma.set(o.gracz, (suma.get(o.gracz) ?? 0) + (o.punkty ?? 0));
+  return gracze
+    .map((g, i) => ({ ...g, punkty: suma.get(g.id) ?? 0, i }))
+    .sort((a, b) => b.punkty - a.punkty || a.i - b.i)
+    .map(({ i: _i, ...g }) => g);
+}
+
+/** 6-cyfrowy PIN gry (bez zera na poczatku, zeby nikt go nie zgubil). */
+export function nowyKod(los: () => number = Math.random): string {
+  return String(100000 + Math.floor(los() * 900000));
+}
