@@ -27,6 +27,7 @@ import { useDarkMode } from '../../lib/theme';
 // plan rozwoju dla dyrektora - jedna zakladka zamiast osobnej na kazdy papier.
 // "Zadania domowe" to prace robione w domu pod linkiem (na razie dyktanda dla
 // uczniow z innym jezykiem ojczystym), z wynikami wracajacymi do apki.
+// "Gra" to lista zestawow quizu na zywo (pod /gry, bo /gra to telefon ucznia).
 const NAV_ITEMS = [
   { to: '/', label: 'Pulpit', end: true },
   { to: '/sala', label: 'Sala' },
@@ -35,6 +36,7 @@ const NAV_ITEMS = [
   { to: '/zadania', label: 'Zadania domowe' },
   { to: '/uwagi', label: 'Uwagi' },
   { to: '/kartkowki', label: 'Kartkówki' },
+  { to: '/gry', label: 'Gra' },
   { to: '/stoper', label: 'Stoper' },
   { to: '/plan', label: 'Plan' },
   { to: '/zebrania', label: 'Zebrania' },
