@@ -391,7 +391,7 @@ export function QuizNaZywo() {
     navigate(-1);
   }
 
-  const tlo = 'min-h-screen bg-[#1e2140] text-white';
+  const tlo = 'min-h-screen overflow-x-hidden bg-[#1e2140] text-white';
 
   if (!z) {
     return (
@@ -768,7 +768,10 @@ export function QuizNaZywo() {
                 return (
                   <li key={r.id} className={clsx('rounded-2xl p-4 text-[#1d1d1f]', bezAI ? 'bg-[#eef0f7]' : r.ocena?.stan === 'dobrze' ? 'bg-[#dff5e7]' : r.ocena?.stan === 'czesciowo' ? 'bg-[#fff1d6]' : 'bg-[#fde3e2]')}>
                     <div className="flex items-start gap-3">
-                      <p className="flex-1 text-xl font-bold leading-snug">{'tekst' in r.odpowiedz ? r.odpowiedz.tekst : ''}</p>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xl font-bold leading-snug break-words">{'tekst' in r.odpowiedz ? r.odpowiedz.tekst : ''}</p>
+                        <p className="mt-0.5 truncate text-sm text-[#6b6b75]">{gracze.find((g) => g.id === r.gracz)?.nick ?? ''}</p>
+                      </div>
                       <span className="shrink-0 rounded-xl bg-[#1e2140] px-3 py-1 text-center text-white">
                         <span className="block text-xl font-black leading-tight">{bezAI ? '?' : k} / {p.maks} pkt</span>
                         <span className="block text-xs text-white/70">{bezAI ? 'do oceny' : `+${r.punkty ?? 0}`}</span>
