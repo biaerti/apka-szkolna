@@ -135,6 +135,7 @@ export function QuizNaZywo() {
   const [ust, setUst] = useState<Ustawienia>(wczytajUstawienia);
   const [pauza, setPauza] = useState(false);
   const [poprawiam, setPoprawiam] = useState(false);
+  const [ktoCo, setKtoCo] = useState(false);
   const [autoKoniec, setAutoKoniec] = useState<number | null>(null);
   const [gra, setGra] = useState<Gra | null>(() => wczytaj(zestaw));
   const [gracze, setGracze] = useState<Gracz[]>([]);
@@ -671,6 +672,10 @@ export function QuizNaZywo() {
     ? p.o.map((_, i) => odp.filter((r) => 'wybor' in r.odpowiedz && (Array.isArray(r.odpowiedz.wybor) ? r.odpowiedz.wybor.includes(i) : r.odpowiedz.wybor === i)).length)
     : [];
   const poprawne = p.typ === 'jeden' ? [p.ok] : p.typ === 'wiele' ? p.ok : [];
+  const nickOf = (id: string) => gracze.find((g) => g.id === id)?.nick ?? '?';
+  const bezOdpowiedzi = gracze.filter((g) => !odp.some((r) => r.gracz === g.id)).map((g) => g.nick);
+  const nicki = (lista: string[]) =>
+    lista.length > 0 && <p className="mt-1.5 px-1 text-xl font-semibold leading-snug text-white/85">{lista.join(' · ')}</p>;
 
   return (
     <div className={clsx(tlo, 'flex flex-col')}>
@@ -702,15 +707,23 @@ export function QuizNaZywo() {
         {zamkniete && (
           <div className="grid gap-4 md:grid-cols-2">
             {p.o.map((o, i) => (
-              <Kafel
-                key={i}
-                i={i}
-                tekst={o}
-                wygaszony={wyniki && !poprawne.includes(i)}
-                dobry={wyniki && poprawne.includes(i)}
-                licznik={wyniki ? liczniki[i] : undefined}
-                maks={odp.length}
-              />
+              <div key={i}>
+                <Kafel
+                  i={i}
+                  tekst={o}
+                  wygaszony={wyniki && !poprawne.includes(i)}
+                  dobry={wyniki && poprawne.includes(i)}
+                  licznik={wyniki ? liczniki[i] : undefined}
+                  maks={odp.length}
+                />
+                {wyniki &&
+                  ktoCo &&
+                  nicki(
+                    odp
+                      .filter((r) => 'wybor' in r.odpowiedz && (Array.isArray(r.odpowiedz.wybor) ? r.odpowiedz.wybor.includes(i) : r.odpowiedz.wybor === i))
+                      .map((r) => nickOf(r.gracz)),
+                  )}
+              </div>
             ))}
           </div>
         )}
@@ -723,9 +736,9 @@ export function QuizNaZywo() {
             </p>
             <ul className="mt-4 flex flex-wrap gap-3">
               {Object.entries(
-                odp.reduce<Record<string, { n: number; ok: boolean }>>((a, r) => {
+                odp.reduce<Record<string, { n: number; ok: boolean; kto: string[] }>>((a, r) => {
                   const t = 'tekst' in r.odpowiedz ? r.odpowiedz.tekst.trim().toLowerCase() : '';
-                  a[t] = { n: (a[t]?.n ?? 0) + 1, ok: r.ocena?.stan === 'dobrze' };
+                  a[t] = { n: (a[t]?.n ?? 0) + 1, ok: r.ocena?.stan === 'dobrze', kto: [...(a[t]?.kto ?? []), nickOf(r.gracz)] };
                   return a;
                 }, {}),
               )
@@ -733,6 +746,7 @@ export function QuizNaZywo() {
                 .map(([t, v]) => (
                   <li key={t} className={clsx('rounded-xl px-4 py-2 text-2xl font-bold', v.ok ? 'bg-[#2f9e5b]' : 'bg-[#e5484d]/80')}>
                     {t || '(pusto)'} <span className="text-white/70">× {v.n}</span>
+                    {ktoCo && <span className="block text-lg font-normal text-white/85">{v.kto.join(' · ')}</span>}
                   </li>
                 ))}
             </ul>
@@ -815,7 +829,22 @@ export function QuizNaZywo() {
               </button>
             </>
           )}
+          {wyniki && (ktoCo || p.typ === 'otwarta') && bezOdpowiedzi.length > 0 && (
+            <p className="mr-auto text-xl text-white/75">Bez odpowiedzi: {bezOdpowiedzi.join(' · ')}</p>
+          )}
           {wyniki && autoLicznik}
+          {wyniki && p.typ !== 'otwarta' && (
+            <button
+              type="button"
+              className={clsx(btn, ktoCo ? 'bg-white text-[#1e2140]' : 'bg-white/10 text-white hover:bg-white/20')}
+              onClick={() => {
+                setPauza(true);
+                setKtoCo((x) => !x);
+              }}
+            >
+              {ktoCo ? 'Ukryj nicki' : 'Kto co odpowiedział'}
+            </button>
+          )}
           {wyniki && !gra.ranking && (
             <button type="button" className={clsx(btn, 'bg-white/10 text-white hover:bg-white/20')} onClick={() => void pokazRanking()}>
               Ranking
