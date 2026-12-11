@@ -18,6 +18,7 @@ import {
   MAKS_PUNKTOW,
   LITERY,
   NAZWY_TYPOW,
+  bezWyjasnien,
   czasPytania,
   nowyKod,
   ocenZamkniete,
@@ -25,7 +26,7 @@ import {
   punktyZaOtwarta,
   ranking,
   wybierzPytania,
-  poprawnaOdpowiedz,
+  poWynikach,
   zCzasem,
   type Ocena,
   type OdpowiedzGry,
@@ -37,7 +38,7 @@ type Faza = 'lobby' | 'pytanie' | 'ocena' | 'wyniki' | 'koniec';
 type Gra = { id: string; kod: string; pytania: PytanieGry[]; nr: number; faza: Faza; koniec?: number; auto?: boolean; ranking?: boolean; stopTekst?: boolean };
 
 /** Ustawienia startu gry (pamietane w przegladarce). 0 = czas jak w zestawie. */
-type Ustawienia = { czasZamkniete: number; czasOtwarte: number; auto: boolean; ranking: boolean; stopTekst: boolean };
+type Ustawienia = { czasZamkniete: number; czasOtwarte: number; auto: boolean; ranking: boolean; stopTekst: boolean; wyjasnienia: boolean };
 const USTAWIENIA = 'quiz-na-zywo-ustawienia';
 const CZASY_ZAMKNIETE = [0, 10, 20, 30, 45, 60];
 const CZASY_OTWARTE = [0, 45, 60, 90, 120, 180];
@@ -47,7 +48,7 @@ const AUTO_WYNIKI_OTWARTE_MS = 20000;
 const AUTO_RANKING_MS = 5000;
 
 function wczytajUstawienia(): Ustawienia {
-  const domyslne: Ustawienia = { czasZamkniete: 0, czasOtwarte: 0, auto: false, ranking: false, stopTekst: true };
+  const domyslne: Ustawienia = { czasZamkniete: 0, czasOtwarte: 0, auto: false, ranking: false, stopTekst: true, wyjasnienia: true };
   try {
     return { ...domyslne, ...(JSON.parse(localStorage.getItem(USTAWIENIA) ?? '{}') as Partial<Ustawienia>) };
   } catch {
@@ -210,7 +211,7 @@ export function QuizNaZywo() {
     const sb = getSupabase();
     // Gry zyja jeden dzien - stare kasujemy przy kazdej nowej.
     await sb.from('gra_sesje').delete().lt('utworzona', new Date(Date.now() - 86400000).toISOString());
-    const pytania = wybierzPytania(z.pytania, ile).map((q) => zCzasem(q, ust));
+    const pytania = wybierzPytania(z.pytania, ile).map((q) => zCzasem(ust.wyjasnienia ? q : bezWyjasnien(q), ust));
     for (let proba = 0; proba < 5; proba++) {
       const kod = nowyKod();
       const { data, error } = await sb
@@ -284,9 +285,9 @@ export function QuizNaZywo() {
           if (error) setBlad(`Nie udało się zapisać punktów: ${error.message}`);
         }
         setOdp(rows);
-        // Telefony pokazuja po pytaniu poprawna odpowiedz (przy otwartych - wzor).
+        // Telefony pokazuja po pytaniu poprawna odpowiedz (przy otwartych - wzor) i wyjasnienie, jesli jest.
         const pub = gra.pytania.map(publiczne);
-        pub[gra.nr] = { ...pub[gra.nr], poprawna: poprawnaOdpowiedz(p) };
+        pub[gra.nr] = poWynikach(p);
         await sb.from('gra_sesje').update({ pytania: pub }).eq('id', gra.id);
         setWidok('wyniki');
         setPoprawiam(false);
@@ -551,6 +552,23 @@ export function QuizNaZywo() {
               <span className="block text-white/60">Wyłączone: po wynikach od razu następne pytanie, ranking tylko na końcu (albo przyciskiem „Ranking”).</span>
             </span>
           </button>
+
+          {z.pytania.some((q) => q.typ !== 'otwarta' && q.dlaczego) && (
+            <button
+              type="button"
+              aria-pressed={ust.wyjasnienia}
+              onClick={() => setUst((u) => ({ ...u, wyjasnienia: !u.wyjasnienia }))}
+              className="mt-5 flex items-center gap-4 text-left"
+            >
+              <span className={clsx('flex h-8 w-14 shrink-0 items-center rounded-full p-1 transition-colors', ust.wyjasnienia ? 'bg-[#2f9e5b]' : 'bg-white/20')}>
+                <span className={clsx('h-6 w-6 rounded-full bg-white transition-transform', ust.wyjasnienia && 'translate-x-6')} />
+              </span>
+              <span>
+                <span className="block text-lg font-bold">Wyjaśnienia na telefonach</span>
+                <span className="block text-white/60">Kto odpowie źle, widzi po pytaniu krótko, dlaczego dobra odpowiedź jest dobra.</span>
+              </span>
+            </button>
+          )}
 
           <button type="button" className={clsx(btnGlowny, 'mt-10 mb-10 min-h-16 px-10 text-2xl')} onClick={() => void otworz()}>
             Otwórz grę

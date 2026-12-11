@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { poprawnaOdpowiedz, zCzasem, czasPytania, ocenZamkniete, normalizuj, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
+import { bezWyjasnien, poWynikach, poprawnaOdpowiedz, zCzasem, czasPytania, ocenZamkniete, normalizuj, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
 import { ZESTAWY_GIER } from '../data/gry';
 
 const jeden: PytanieGry = { typ: 'jeden', t: 'x', o: ['a', 'b', 'c', 'd'], ok: 2 };
@@ -52,6 +52,16 @@ describe('poprawna odpowiedź po pytaniu', () => {
   });
 });
 
+describe('wyjaśnienie po pytaniu', () => {
+  it('idzie na telefon razem z poprawną odpowiedzią, chyba że nauczyciel je wyłączył', () => {
+    const zW: PytanieGry = { ...jeden, dlaczego: 'Bo tak.' };
+    expect(publiczne(zW)).not.toHaveProperty('dlaczego');
+    expect(poWynikach(zW)).toEqual({ typ: 'jeden', czas: 20, n: 4, poprawna: 'C: c', dlaczego: 'Bo tak.' });
+    expect(poWynikach(bezWyjasnien(zW))).not.toHaveProperty('dlaczego');
+    expect(poWynikach(jeden)).not.toHaveProperty('dlaczego');
+  });
+});
+
 describe('gra', () => {
   it('wybór pytań zachowuje kolejność zestawu', () => {
     const lista = Array.from({ length: 20 }, (_, i) => i);
@@ -100,6 +110,7 @@ describe('zestawy', () => {
         }
         if (p.typ === 'krotka') expect(p.ok.length).toBeGreaterThan(0);
         if (p.typ === 'otwarta') expect(p.maks).toBeGreaterThan(0);
+        else if (p.dlaczego) expect(p.dlaczego.length, p.dlaczego).toBeLessThanOrEqual(160);
       }
     });
   }

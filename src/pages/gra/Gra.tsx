@@ -225,6 +225,7 @@ export function Gra() {
             <div className="mt-4 rounded-2xl bg-white px-4 py-3 text-left text-[#1d1d1f]">
               <p className="text-xs font-bold uppercase tracking-wide text-[#2f9e5b]">{p.typ === 'otwarta' ? 'Wzorowa odpowiedź' : 'Poprawna odpowiedź'}</p>
               <p className="mt-0.5 text-lg font-bold leading-snug">{p.poprawna}</p>
+              {p.dlaczego && s !== 'dobrze' && <p className="mt-2 border-t border-[#e5e5ea] pt-2 text-base leading-snug">{p.dlaczego}</p>}
             </div>
           )}
           <p className="mt-4">{stan.miejsce}. miejsce z {stan.graczy}</p>

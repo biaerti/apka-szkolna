@@ -5,19 +5,20 @@
 
 export type PytanieGry =
   /** Jednokrotny wybor: `ok` = indeks poprawnej odpowiedzi (od 0). */
-  | { typ: 'jeden'; t: string; o: string[]; ok: number; czas?: number }
+  | { typ: 'jeden'; t: string; o: string[]; ok: number; czas?: number; dlaczego?: string }
   /** Wielokrotny wybor: `ok` = indeksy wszystkich poprawnych. */
-  | { typ: 'wiele'; t: string; o: string[]; ok: number[]; czas?: number }
+  | { typ: 'wiele'; t: string; o: string[]; ok: number[]; czas?: number; dlaczego?: string }
   /** Krotka odpowiedz wpisywana: musi pasowac do jednej z wersji (wielkosc liter i kropka bez znaczenia, ogonki tak). */
-  | { typ: 'krotka'; t: string; ok: string[]; czas?: number }
+  | { typ: 'krotka'; t: string; ok: string[]; czas?: number; dlaczego?: string }
   /** Odpowiedz wlasnymi slowami, ocenia AI wg wzoru i kryteriow. */
   | { typ: 'otwarta'; t: string; wzor: string; kryteria: string; maks: number; czas?: number };
 
 export type TypPytania = PytanieGry['typ'];
 
 /** To, co widzi telefon ucznia (zapisane w gra_sesje.pytania). */
-/** Po zamknieciu pytania dochodzi `poprawna` (tekst dla telefonu ucznia: dobra odpowiedz albo wzor). */
-export type PytaniePubliczne = { typ: TypPytania; czas: number; n?: number; t?: string; poprawna?: string };
+/** Po zamknieciu pytania dochodzi `poprawna` (tekst dla telefonu ucznia: dobra odpowiedz albo wzor)
+ *  i `dlaczego` - krotkie wyjasnienie, gdy zestaw je ma, a nauczyciel ich nie wylaczyl. */
+export type PytaniePubliczne = { typ: TypPytania; czas: number; n?: number; t?: string; poprawna?: string; dlaczego?: string };
 
 /** Odpowiedz ucznia (gra_odpowiedzi.odpowiedz). */
 export type OdpowiedzGry = { wybor: number } | { wybor: number[] } | { tekst: string };
@@ -55,6 +56,20 @@ export function poprawnaOdpowiedz(p: PytanieGry): string {
   if (p.typ === 'wiele') return p.ok.map((i) => `${LITERY[i]}: ${p.o[i]}`).join(' · ');
   if (p.typ === 'krotka') return p.ok[0];
   return p.wzor;
+}
+
+/** Gra bez wyjasnien na telefonach (ustawienie na starcie). */
+export function bezWyjasnien(p: PytanieGry): PytanieGry {
+  if (p.typ === 'otwarta' || !p.dlaczego) return p;
+  const { dlaczego: _, ...reszta } = p;
+  return reszta as PytanieGry;
+}
+
+/** Wersja publiczna po zamknieciu pytania: poprawna odpowiedz i wyjasnienie (jesli jest). */
+export function poWynikach(p: PytanieGry): PytaniePubliczne {
+  const pub: PytaniePubliczne = { ...publiczne(p), poprawna: poprawnaOdpowiedz(p) };
+  if (p.typ !== 'otwarta' && p.dlaczego) pub.dlaczego = p.dlaczego;
+  return pub;
 }
 
 export function publiczne(p: PytanieGry): PytaniePubliczne {
