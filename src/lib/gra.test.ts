@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ocenZamkniete, normalizuj, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
+import { poprawnaOdpowiedz, zCzasem, czasPytania, ocenZamkniete, normalizuj, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
 import { ZESTAWY_GIER } from '../data/gry';
 
 const jeden: PytanieGry = { typ: 'jeden', t: 'x', o: ['a', 'b', 'c', 'd'], ok: 2 };
@@ -43,6 +43,15 @@ describe('telefon nie dostaje odpowiedzi', () => {
   });
 });
 
+describe('poprawna odpowiedź po pytaniu', () => {
+  it('litera i tekst, przy wielu wszystkie, przy otwartej wzór', () => {
+    expect(poprawnaOdpowiedz(jeden)).toBe('C: c');
+    expect(poprawnaOdpowiedz(wiele)).toBe('A: a · C: c');
+    expect(poprawnaOdpowiedz(krotka)).toBe('król');
+    expect(poprawnaOdpowiedz({ typ: 'otwarta', t: 'x', wzor: 'Wzór.', kryteria: 'k', maks: 2 })).toBe('Wzór.');
+  });
+});
+
 describe('gra', () => {
   it('wybór pytań zachowuje kolejność zestawu', () => {
     const lista = Array.from({ length: 20 }, (_, i) => i);
@@ -58,6 +67,14 @@ describe('gra', () => {
       [{ gracz: 'b', punkty: 500 }, { gracz: 'c', punkty: 300 }, { gracz: 'c', punkty: 200 }, { gracz: 'a', punkty: null }],
     );
     expect(r.map((g) => `${g.nick}${g.punkty}`)).toEqual(['B500', 'C500', 'A0']);
+  });
+
+  it('czas z ustawień: osobno zamknięte i otwarte, 0 = jak w zestawie', () => {
+    const otw: PytanieGry = { typ: 'otwarta', t: 'x', wzor: 'w', kryteria: 'k', maks: 2 };
+    expect(czasPytania(zCzasem(jeden, { czasZamkniete: 10, czasOtwarte: 0 }))).toBe(10);
+    expect(czasPytania(zCzasem(otw, { czasZamkniete: 10, czasOtwarte: 0 }))).toBe(90);
+    expect(czasPytania(zCzasem(otw, { czasZamkniete: 0, czasOtwarte: 120 }))).toBe(120);
+    expect(publiczne(zCzasem(wiele, { czasZamkniete: 45, czasOtwarte: 0 })).czas).toBe(45);
   });
 
   it('PIN ma 6 cyfr', () => {

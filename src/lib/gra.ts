@@ -16,7 +16,8 @@ export type PytanieGry =
 export type TypPytania = PytanieGry['typ'];
 
 /** To, co widzi telefon ucznia (zapisane w gra_sesje.pytania). */
-export type PytaniePubliczne = { typ: TypPytania; czas: number; n?: number; t?: string };
+/** Po zamknieciu pytania dochodzi `poprawna` (tekst dla telefonu ucznia: dobra odpowiedz albo wzor). */
+export type PytaniePubliczne = { typ: TypPytania; czas: number; n?: number; t?: string; poprawna?: string };
 
 /** Odpowiedz ucznia (gra_odpowiedzi.odpowiedz). */
 export type OdpowiedzGry = { wybor: number } | { wybor: number[] } | { tekst: string };
@@ -40,6 +41,20 @@ export function czasPytania(p: PytanieGry): number {
   if (p.typ === 'otwarta') return 90;
   if (p.typ === 'jeden') return 20;
   return 30;
+}
+
+/** Czas wybrany przy starcie gry nadpisuje czas z zestawu (0 = jak w zestawie). Otwarte maja osobny czas. */
+export function zCzasem(p: PytanieGry, u: { czasZamkniete: number; czasOtwarte: number }): PytanieGry {
+  const czas = p.typ === 'otwarta' ? u.czasOtwarte : u.czasZamkniete;
+  return czas > 0 ? { ...p, czas } : p;
+}
+
+/** Poprawna odpowiedz do pokazania po pytaniu (tablica i telefon). Otwarte - wzor. */
+export function poprawnaOdpowiedz(p: PytanieGry): string {
+  if (p.typ === 'jeden') return `${LITERY[p.ok]}: ${p.o[p.ok]}`;
+  if (p.typ === 'wiele') return p.ok.map((i) => `${LITERY[i]}: ${p.o[i]}`).join(' · ');
+  if (p.typ === 'krotka') return p.ok[0];
+  return p.wzor;
 }
 
 export function publiczne(p: PytanieGry): PytaniePubliczne {

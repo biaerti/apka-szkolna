@@ -221,6 +221,12 @@ export function Gra() {
         <Srodek ikona={!w ? '🙈' : s === 'dobrze' ? '🎉' : s === 'czesciowo' ? '👍' : '😕'} tytul={!w ? 'Brak odpowiedzi' : s === 'dobrze' ? 'Dobrze!' : s === 'czesciowo' ? 'Częściowo dobrze' : 'Nie tym razem'}>
           {w && <p className="text-3xl font-black text-white">+{w.punkty ?? 0}</p>}
           {w?.ocena?.dlaczego && <p className="mt-3 rounded-2xl bg-black/15 px-4 py-3 text-white">{w.ocena.dlaczego}</p>}
+          {p.poprawna && (
+            <div className="mt-4 rounded-2xl bg-white px-4 py-3 text-left text-[#1d1d1f]">
+              <p className="text-xs font-bold uppercase tracking-wide text-[#2f9e5b]">{p.typ === 'otwarta' ? 'Wzorowa odpowiedź' : 'Poprawna odpowiedź'}</p>
+              <p className="mt-0.5 text-lg font-bold leading-snug">{p.poprawna}</p>
+            </div>
+          )}
           <p className="mt-4">{stan.miejsce}. miejsce z {stan.graczy}</p>
         </Srodek>
       </div>

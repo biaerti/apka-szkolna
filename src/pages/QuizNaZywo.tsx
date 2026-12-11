@@ -4,6 +4,8 @@
 // (punkty liczy ta strona, otwarte ocenia AI, nauczyciel moze poprawic) -> ranking.
 // Stan gry jest w sessionStorage, wiec odswiezenie projektora nie psuje gry.
 // Klawisze: spacja / strzalka w prawo = glowny przycisk.
+// Przy starcie: czas na pytanie (osobno zamkniete i otwarte), autoodtwarzanie (Pauza w trakcie)
+// i ranking po kazdym pytaniu albo tylko na koncu; w trakcie pytania "+10 s".
 
 import clsx from 'clsx';
 import qrcode from 'qrcode-generator';
@@ -13,6 +15,7 @@ import { ZESTAWY_GIER } from '../data/gry';
 import { getSupabase, isSupabaseConfigured } from '../data/supabase';
 import {
   KOLORY_KAFLI,
+  MAKS_PUNKTOW,
   LITERY,
   NAZWY_TYPOW,
   czasPytania,
@@ -22,6 +25,8 @@ import {
   punktyZaOtwarta,
   ranking,
   wybierzPytania,
+  poprawnaOdpowiedz,
+  zCzasem,
   type Ocena,
   type OdpowiedzGry,
   type PytanieGry,
@@ -29,7 +34,27 @@ import {
 import type { OcenaAI } from '../lib/graOcena';
 
 type Faza = 'lobby' | 'pytanie' | 'ocena' | 'wyniki' | 'koniec';
-type Gra = { id: string; kod: string; pytania: PytanieGry[]; nr: number; faza: Faza; koniec?: number };
+type Gra = { id: string; kod: string; pytania: PytanieGry[]; nr: number; faza: Faza; koniec?: number; auto?: boolean; ranking?: boolean };
+
+/** Ustawienia startu gry (pamietane w przegladarce). 0 = czas jak w zestawie. */
+type Ustawienia = { czasZamkniete: number; czasOtwarte: number; auto: boolean; ranking: boolean };
+const USTAWIENIA = 'quiz-na-zywo-ustawienia';
+const CZASY_ZAMKNIETE = [0, 10, 20, 30, 45, 60];
+const CZASY_OTWARTE = [0, 45, 60, 90, 120, 180];
+/** Autoodtwarzanie: ile pokazujemy wyniki pytania (otwarte dluzej - do omowienia) i ranking. */
+const AUTO_WYNIKI_MS = 7000;
+const AUTO_WYNIKI_OTWARTE_MS = 20000;
+const AUTO_RANKING_MS = 5000;
+
+function wczytajUstawienia(): Ustawienia {
+  const domyslne: Ustawienia = { czasZamkniete: 0, czasOtwarte: 0, auto: false, ranking: false };
+  try {
+    return { ...domyslne, ...(JSON.parse(localStorage.getItem(USTAWIENIA) ?? '{}') as Partial<Ustawienia>) };
+  } catch {
+    return domyslne;
+  }
+}
+
 type Gracz = { id: string; nick: string };
 type Odp = {
   id: string;
@@ -107,6 +132,10 @@ export function QuizNaZywo() {
   const z = ZESTAWY_GIER[zestaw];
   const navigate = useNavigate();
   const [ile, setIle] = useState(20);
+  const [ust, setUst] = useState<Ustawienia>(wczytajUstawienia);
+  const [pauza, setPauza] = useState(false);
+  const [poprawiam, setPoprawiam] = useState(false);
+  const [autoKoniec, setAutoKoniec] = useState<number | null>(null);
   const [gra, setGra] = useState<Gra | null>(() => wczytaj(zestaw));
   const [gracze, setGracze] = useState<Gracz[]>([]);
   const [odp, setOdp] = useState<Odp[]>([]);
@@ -145,10 +174,14 @@ export function QuizNaZywo() {
   }, [gra?.id, gra?.faza, gra?.nr]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (gra?.faza !== 'pytanie') return;
+    localStorage.setItem(USTAWIENIA, JSON.stringify(ust));
+  }, [ust]);
+
+  useEffect(() => {
+    if (gra?.faza !== 'pytanie' && autoKoniec === null) return;
     const t = setInterval(() => setTeraz(Date.now()), 250);
     return () => clearInterval(t);
-  }, [gra?.faza]);
+  }, [gra?.faza, autoKoniec]);
 
   const ustaw = useCallback(
     async (zmiana: Partial<Pick<Gra, 'nr' | 'faza'>>) => {
@@ -176,7 +209,7 @@ export function QuizNaZywo() {
     const sb = getSupabase();
     // Gry zyja jeden dzien - stare kasujemy przy kazdej nowej.
     await sb.from('gra_sesje').delete().lt('utworzona', new Date(Date.now() - 86400000).toISOString());
-    const pytania = wybierzPytania(z.pytania, ile);
+    const pytania = wybierzPytania(z.pytania, ile).map((q) => zCzasem(q, ust));
     for (let proba = 0; proba < 5; proba++) {
       const kod = nowyKod();
       const { data, error } = await sb
@@ -187,7 +220,7 @@ export function QuizNaZywo() {
       if (!error && data) {
         setGracze([]);
         setOdp([]);
-        setGra({ id: (data as { id: string }).id, kod, pytania, nr: -1, faza: 'lobby' });
+        setGra({ id: (data as { id: string }).id, kod, pytania, nr: -1, faza: 'lobby', auto: ust.auto, ranking: ust.ranking });
         return;
       }
       if (error && error.code !== '23505') {
@@ -250,7 +283,12 @@ export function QuizNaZywo() {
           if (error) setBlad(`Nie udało się zapisać punktów: ${error.message}`);
         }
         setOdp(rows);
+        // Telefony pokazuja po pytaniu poprawna odpowiedz (przy otwartych - wzor).
+        const pub = gra.pytania.map(publiczne);
+        pub[gra.nr] = { ...pub[gra.nr], poprawna: poprawnaOdpowiedz(p) };
+        await sb.from('gra_sesje').update({ pytania: pub }).eq('id', gra.id);
         setWidok('wyniki');
+        setPoprawiam(false);
         await ustaw({ faza: 'wyniki' });
       } finally {
         zajety.current = false;
@@ -276,17 +314,34 @@ export function QuizNaZywo() {
     else setOdp((lista) => lista.map((x) => (x.id === r.id ? { ...x, punkty: w.punkty, ocena } : x)));
   }
 
+  async function pokazRanking() {
+    await pobierzWszystkie();
+    setWidok('ranking');
+  }
+
+  /** +10 s do biezacego pytania: zmieniamy czas w bazie (telefony licza od niego), a u nas koniec. */
+  async function dodajCzas() {
+    if (!gra || gra.faza !== 'pytanie') return;
+    const pytania = gra.pytania.map((q, i) => (i === gra.nr ? { ...q, czas: czasPytania(q) + 10 } : q));
+    const { error } = await getSupabase().from('gra_sesje').update({ pytania: pytania.map(publiczne) }).eq('id', gra.id);
+    if (error) {
+      setBlad(`Nie udało się dodać czasu: ${error.message}`);
+      return;
+    }
+    setGra((g) => (g ? { ...g, pytania, koniec: (g.koniec ?? Date.now()) + 10000 } : g));
+  }
+
   const dalej = useCallback(async () => {
     if (!gra || zajety.current) return;
+    setPauza(false);
     if (gra.faza === 'lobby') {
       if (gracze.length === 0) return;
       setOdp([]);
       await ustaw({ nr: 0, faza: 'pytanie' });
     } else if (gra.faza === 'pytanie') {
       await ustaw({ faza: 'ocena' });
-    } else if (gra.faza === 'wyniki' && widok === 'wyniki') {
-      await pobierzWszystkie();
-      setWidok('ranking');
+    } else if (gra.faza === 'wyniki' && widok === 'wyniki' && gra.ranking) {
+      await pokazRanking();
     } else if (gra.faza === 'wyniki') {
       if (gra.nr + 1 < gra.pytania.length) {
         setOdp([]);
@@ -309,6 +364,21 @@ export function QuizNaZywo() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [dalej]);
+
+  // Autoodtwarzanie: wyniki -> ranking -> nastepne pytanie bez klikania (Pauza zatrzymuje).
+  const dalejRef = useRef(dalej);
+  dalejRef.current = dalej;
+  useEffect(() => {
+    if (!gra?.auto || pauza || gra.faza !== 'wyniki') {
+      setAutoKoniec(null);
+      return;
+    }
+    const otwarte = gra.pytania[gra.nr]?.typ === 'otwarta';
+    const ms = widok === 'ranking' ? AUTO_RANKING_MS : otwarte ? AUTO_WYNIKI_OTWARTE_MS : AUTO_WYNIKI_MS;
+    setAutoKoniec(Date.now() + ms);
+    const t = setTimeout(() => void dalejRef.current(), ms);
+    return () => clearTimeout(t);
+  }, [gra?.auto, gra?.faza, gra?.nr, widok, pauza]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (gra?.faza === 'koniec') void pobierzWszystkie();
@@ -343,10 +413,32 @@ export function QuizNaZywo() {
       )}
       <span className="flex-1" />
       {gra && gra.faza !== 'lobby' && <p className="font-bold text-white/70">PIN {gra.kod}</p>}
+      {gra && gra.faza !== 'koniec' && (
+        <button
+          type="button"
+          className={clsx(btn, 'min-h-10 px-3 text-base', gra.auto ? 'bg-white/20 text-white' : 'text-white/60 hover:bg-white/10')}
+          aria-pressed={!!gra.auto}
+          title="Autoodtwarzanie: po wynikach gra sama przechodzi dalej"
+          onClick={() => {
+            setPauza(false);
+            setGra((g) => (g ? { ...g, auto: !g.auto } : g));
+          }}
+        >
+          Auto: {gra.auto ? 'wł.' : 'wył.'}
+        </button>
+      )}
       <button type="button" className={btnCichy} onClick={wyjdz}>
         Wyjdź
       </button>
     </header>
+  );
+  const autoLicznik = gra?.auto && gra.faza === 'wyniki' && (
+    <span className="mr-3 flex items-center gap-2 text-lg text-white/70">
+      {autoKoniec !== null && !pauza && <span className="tabular-nums">dalej za {Math.max(0, Math.ceil((autoKoniec - teraz) / 1000))} s</span>}
+      <button type="button" className={clsx(btn, 'min-h-10 bg-white/10 px-4 text-base text-white hover:bg-white/20')} onClick={() => setPauza((x) => !x)}>
+        {pauza ? 'Wznów' : 'Pauza'}
+      </button>
+    </span>
   );
   const komunikat = (blad || aiBlad) && (
     <p className="mx-6 mb-3 rounded-xl bg-[#e5484d] px-4 py-2 font-semibold">
@@ -362,7 +454,7 @@ export function QuizNaZywo() {
       <div className={tlo}>
         {pasek}
         {komunikat}
-        <main className="mx-auto max-w-3xl px-6 pt-10">
+        <main className="mx-auto max-w-4xl px-6 pt-6">
           <p className="text-xl font-bold text-white/60">Quiz na żywo</p>
           <h1 className="mt-2 text-5xl font-black leading-tight">{z.tytul}</h1>
           <p className="mt-4 text-lg text-white/70">
@@ -382,7 +474,59 @@ export function QuizNaZywo() {
             ))}
           </div>
           <p className="mt-2 text-white/60">Pytania losują się z całego zestawu, w kolejności tematów.</p>
-          <button type="button" className={clsx(btnGlowny, 'mt-10 min-h-16 px-10 text-2xl')} onClick={() => void otworz()}>
+
+          <p className="mt-8 text-lg font-bold">Czas na pytanie</p>
+          <div className="mt-2 grid gap-2 sm:grid-cols-[11rem_1fr] sm:items-center">
+            <span className="text-white/70">wybór i wpisywanie</span>
+            <div className="flex flex-wrap gap-2">
+              {CZASY_ZAMKNIETE.map((c) => (
+                <button key={c} type="button" onClick={() => setUst((u) => ({ ...u, czasZamkniete: c }))} className={clsx(btn, 'min-h-10 px-4 text-base', ust.czasZamkniete === c ? 'bg-white text-[#1e2140]' : 'bg-white/10 text-white hover:bg-white/20')}>
+                  {c === 0 ? 'jak w zestawie' : `${c} s`}
+                </button>
+              ))}
+            </div>
+            <span className="text-white/70">własnymi słowami</span>
+            <div className="flex flex-wrap gap-2">
+              {CZASY_OTWARTE.map((c) => (
+                <button key={c} type="button" onClick={() => setUst((u) => ({ ...u, czasOtwarte: c }))} className={clsx(btn, 'min-h-10 px-4 text-base', ust.czasOtwarte === c ? 'bg-white text-[#1e2140]' : 'bg-white/10 text-white hover:bg-white/20')}>
+                  {c === 0 ? 'jak w zestawie' : c >= 120 ? `${c / 60} min` : `${c} s`}
+                </button>
+              ))}
+            </div>
+          </div>
+          <p className="mt-2 text-white/60">Jak w zestawie: 20 s jednokrotny, 30 s wielokrotny i wpisywanie, 90 s własnymi słowami. W trakcie pytania możesz dodać „+10 s”.</p>
+
+          <button
+            type="button"
+            aria-pressed={ust.auto}
+            onClick={() => setUst((u) => ({ ...u, auto: !u.auto }))}
+            className="mt-8 flex items-center gap-4 text-left"
+          >
+            <span className={clsx('flex h-8 w-14 shrink-0 items-center rounded-full p-1 transition-colors', ust.auto ? 'bg-[#2f9e5b]' : 'bg-white/20')}>
+              <span className={clsx('h-6 w-6 rounded-full bg-white transition-transform', ust.auto && 'translate-x-6')} />
+            </span>
+            <span>
+              <span className="block text-lg font-bold">Autoodtwarzanie</span>
+              <span className="block text-white/60">Po wynikach gra sama przechodzi do następnego pytania (pytanie otwarte: 20 s na omówienie). Pauza w każdej chwili.</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={ust.ranking}
+            onClick={() => setUst((u) => ({ ...u, ranking: !u.ranking }))}
+            className="mt-5 flex items-center gap-4 text-left"
+          >
+            <span className={clsx('flex h-8 w-14 shrink-0 items-center rounded-full p-1 transition-colors', ust.ranking ? 'bg-[#2f9e5b]' : 'bg-white/20')}>
+              <span className={clsx('h-6 w-6 rounded-full bg-white transition-transform', ust.ranking && 'translate-x-6')} />
+            </span>
+            <span>
+              <span className="block text-lg font-bold">Ranking po każdym pytaniu</span>
+              <span className="block text-white/60">Wyłączone: po wynikach od razu następne pytanie, ranking tylko na końcu (albo przyciskiem „Ranking”).</span>
+            </span>
+          </button>
+
+          <button type="button" className={clsx(btnGlowny, 'mt-10 mb-10 min-h-16 px-10 text-2xl')} onClick={() => void otworz()}>
             Otwórz grę
           </button>
         </main>
@@ -508,7 +652,8 @@ export function QuizNaZywo() {
               </li>
             ))}
           </ol>
-          <div className="mt-8 flex justify-end">
+          <div className="mt-8 flex items-center justify-end">
+            {autoLicznik}
             <button type="button" className={clsx(btnGlowny, 'min-h-14 px-10 text-xl')} onClick={() => void dalej()}>
               {ostatnie ? 'Wyniki końcowe' : 'Następne pytanie'}
             </button>
@@ -597,30 +742,57 @@ export function QuizNaZywo() {
         {p.typ === 'otwarta' && !wyniki && <p className="py-10 text-center text-3xl font-bold text-white/80">✏️ Napisz odpowiedź na telefonie własnymi słowami</p>}
         {p.typ === 'otwarta' && wyniki && (
           <div>
-            <p className="text-lg text-white/70">
-              Wzór: <span className="font-bold text-white">{p.wzor}</span>
-            </p>
-            <ul className="mt-4 grid gap-3 md:grid-cols-2">
+            <div className="rounded-2xl border-l-8 border-[#2f9e5b] bg-white px-6 py-4 text-[#1d1d1f]">
+              <p className="text-sm font-bold uppercase tracking-wide text-[#2f9e5b]">Wzorowa odpowiedź</p>
+              <p className="mt-1 text-[clamp(1.3rem,2.2vw,2rem)] font-bold leading-snug">{p.wzor}</p>
+            </div>
+            <div className="mt-4 flex items-center justify-between">
+              <p className="text-lg text-white/70">Odpowiedzi klasy (ocenia AI, maks. {p.maks} pkt = {MAKS_PUNKTOW} punktów gry)</p>
+              {odp.length > 0 && (
+                <button
+                  type="button"
+                  className={clsx(btn, 'min-h-10 px-4 text-base', poprawiam ? 'bg-white text-[#1e2140]' : 'bg-white/10 text-white hover:bg-white/20')}
+                  onClick={() => {
+                    setPauza(true);
+                    setPoprawiam((x) => !x);
+                  }}
+                >
+                  {poprawiam ? 'Gotowe' : 'Popraw oceny'}
+                </button>
+              )}
+            </div>
+            <ul className="mt-3 grid gap-3 md:grid-cols-2">
               {odp.map((r) => {
                 const k = Math.round(((r.punkty ?? 0) * p.maks) / 1000);
+                const bezAI = r.ocena?.ai === undefined && r.ocena?.dlaczego !== 'Ocenił nauczyciel.';
                 return (
-                  <li key={r.id} className={clsx('rounded-2xl p-4 text-[#1d1d1f]', r.ocena?.stan === 'dobrze' ? 'bg-[#dff5e7]' : r.ocena?.stan === 'czesciowo' ? 'bg-[#fff1d6]' : 'bg-[#fde3e2]')}>
-                    <p className="text-xl font-bold leading-snug">{'tekst' in r.odpowiedz ? r.odpowiedz.tekst : ''}</p>
-                    {r.ocena?.dlaczego && <p className="mt-1 text-[#4a4a55]">{r.ocena.dlaczego}</p>}
-                    <div className="mt-2 flex gap-2">
-                      {Array.from({ length: p.maks + 1 }, (_, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          onClick={() => void zmienPunkty(r, i)}
-                          className={clsx('h-10 min-w-10 rounded-lg px-2 font-black', i === k ? 'bg-[#1e2140] text-white' : 'bg-white/70 text-[#1e2140] hover:bg-white')}
-                          title="Zmień punkty"
-                        >
-                          {i}
-                        </button>
-                      ))}
-                      <span className="self-center text-sm text-[#6b6b75]">/ {p.maks} pkt</span>
+                  <li key={r.id} className={clsx('rounded-2xl p-4 text-[#1d1d1f]', bezAI ? 'bg-[#eef0f7]' : r.ocena?.stan === 'dobrze' ? 'bg-[#dff5e7]' : r.ocena?.stan === 'czesciowo' ? 'bg-[#fff1d6]' : 'bg-[#fde3e2]')}>
+                    <div className="flex items-start gap-3">
+                      <p className="flex-1 text-xl font-bold leading-snug">{'tekst' in r.odpowiedz ? r.odpowiedz.tekst : ''}</p>
+                      <span className="shrink-0 rounded-xl bg-[#1e2140] px-3 py-1 text-center text-white">
+                        <span className="block text-xl font-black leading-tight">{bezAI ? '?' : k} / {p.maks} pkt</span>
+                        <span className="block text-xs text-white/70">{bezAI ? 'do oceny' : `+${r.punkty ?? 0}`}</span>
+                      </span>
                     </div>
+                    {r.ocena?.dlaczego && !bezAI && <p className="mt-1 text-[#4a4a55]">{r.ocena.dlaczego}</p>}
+                    {(poprawiam || bezAI) && (
+                      <div className="mt-2 flex gap-2">
+                        {Array.from({ length: p.maks + 1 }, (_, i) => (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => {
+                              setPauza(true);
+                              void zmienPunkty(r, i);
+                            }}
+                            className={clsx('h-10 min-w-10 rounded-lg px-2 font-black', !bezAI && i === k ? 'bg-[#1e2140] text-white' : 'bg-white text-[#1e2140] hover:bg-[#dcdff0]')}
+                            title={`${i} pkt = +${Math.round((MAKS_PUNKTOW * i) / p.maks)} punktów gry`}
+                          >
+                            {i}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </li>
                 );
               })}
@@ -629,15 +801,26 @@ export function QuizNaZywo() {
           </div>
         )}
 
-        <div className="mt-auto flex justify-end pt-6">
+        <div className="mt-auto flex items-center justify-end gap-2 pt-6">
           {gra.faza === 'pytanie' && (
-            <button type="button" className={btnCichy} onClick={() => void dalej()}>
-              Zakończ czas
+            <>
+              <button type="button" className={clsx(btn, 'bg-white/10 text-white hover:bg-white/20')} onClick={() => void dodajCzas()}>
+                +10 s
+              </button>
+              <button type="button" className={btnCichy} onClick={() => void dalej()}>
+                Zakończ czas
+              </button>
+            </>
+          )}
+          {wyniki && autoLicznik}
+          {wyniki && !gra.ranking && (
+            <button type="button" className={clsx(btn, 'bg-white/10 text-white hover:bg-white/20')} onClick={() => void pokazRanking()}>
+              Ranking
             </button>
           )}
           {wyniki && (
             <button type="button" className={clsx(btnGlowny, 'min-h-14 px-10 text-xl')} onClick={() => void dalej()}>
-              Ranking
+              {gra.ranking ? 'Ranking' : gra.nr + 1 >= gra.pytania.length ? 'Wyniki końcowe' : 'Następne pytanie'}
             </button>
           )}
         </div>
