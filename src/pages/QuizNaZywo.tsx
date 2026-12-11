@@ -34,10 +34,10 @@ import {
 import type { OcenaAI } from '../lib/graOcena';
 
 type Faza = 'lobby' | 'pytanie' | 'ocena' | 'wyniki' | 'koniec';
-type Gra = { id: string; kod: string; pytania: PytanieGry[]; nr: number; faza: Faza; koniec?: number; auto?: boolean; ranking?: boolean };
+type Gra = { id: string; kod: string; pytania: PytanieGry[]; nr: number; faza: Faza; koniec?: number; auto?: boolean; ranking?: boolean; stopTekst?: boolean };
 
 /** Ustawienia startu gry (pamietane w przegladarce). 0 = czas jak w zestawie. */
-type Ustawienia = { czasZamkniete: number; czasOtwarte: number; auto: boolean; ranking: boolean };
+type Ustawienia = { czasZamkniete: number; czasOtwarte: number; auto: boolean; ranking: boolean; stopTekst: boolean };
 const USTAWIENIA = 'quiz-na-zywo-ustawienia';
 const CZASY_ZAMKNIETE = [0, 10, 20, 30, 45, 60];
 const CZASY_OTWARTE = [0, 45, 60, 90, 120, 180];
@@ -47,7 +47,7 @@ const AUTO_WYNIKI_OTWARTE_MS = 20000;
 const AUTO_RANKING_MS = 5000;
 
 function wczytajUstawienia(): Ustawienia {
-  const domyslne: Ustawienia = { czasZamkniete: 0, czasOtwarte: 0, auto: false, ranking: false };
+  const domyslne: Ustawienia = { czasZamkniete: 0, czasOtwarte: 0, auto: false, ranking: false, stopTekst: true };
   try {
     return { ...domyslne, ...(JSON.parse(localStorage.getItem(USTAWIENIA) ?? '{}') as Partial<Ustawienia>) };
   } catch {
@@ -221,7 +221,7 @@ export function QuizNaZywo() {
       if (!error && data) {
         setGracze([]);
         setOdp([]);
-        setGra({ id: (data as { id: string }).id, kod, pytania, nr: -1, faza: 'lobby', auto: ust.auto, ranking: ust.ranking });
+        setGra({ id: (data as { id: string }).id, kod, pytania, nr: -1, faza: 'lobby', auto: ust.auto, ranking: ust.ranking, stopTekst: ust.stopTekst });
         return;
       }
       if (error && error.code !== '23505') {
@@ -367,11 +367,19 @@ export function QuizNaZywo() {
   }, [dalej]);
 
   // Autoodtwarzanie: wyniki -> ranking -> nastepne pytanie bez klikania (Pauza zatrzymuje).
+  // Po pytaniach pisanych (wpisz, wlasnymi slowami) gra domyslnie staje na wynikach - do omowienia; "Wznow" rusza dalej.
   const dalejRef = useRef(dalej);
   dalejRef.current = dalej;
+  const zatrzymanoNr = useRef(-1);
   useEffect(() => {
     if (!gra?.auto || pauza || gra.faza !== 'wyniki') {
       setAutoKoniec(null);
+      return;
+    }
+    const typ = gra.pytania[gra.nr]?.typ;
+    if (widok === 'wyniki' && gra.stopTekst !== false && (typ === 'otwarta' || typ === 'krotka') && zatrzymanoNr.current !== gra.nr) {
+      zatrzymanoNr.current = gra.nr;
+      setPauza(true);
       return;
     }
     const otwarte = gra.pytania[gra.nr]?.typ === 'otwarta';
@@ -508,9 +516,26 @@ export function QuizNaZywo() {
             </span>
             <span>
               <span className="block text-lg font-bold">Autoodtwarzanie</span>
-              <span className="block text-white/60">Po wynikach gra sama przechodzi do następnego pytania (pytanie otwarte: 20 s na omówienie). Pauza w każdej chwili.</span>
+              <span className="block text-white/60">Po wynikach gra sama przechodzi do następnego pytania. Pauza w każdej chwili.</span>
             </span>
           </button>
+
+          {ust.auto && (
+            <button
+              type="button"
+              aria-pressed={ust.stopTekst}
+              onClick={() => setUst((u) => ({ ...u, stopTekst: !u.stopTekst }))}
+              className="mt-4 ml-[4.5rem] flex items-center gap-4 text-left"
+            >
+              <span className={clsx('flex h-8 w-14 shrink-0 items-center rounded-full p-1 transition-colors', ust.stopTekst ? 'bg-[#2f9e5b]' : 'bg-white/20')}>
+                <span className={clsx('h-6 w-6 rounded-full bg-white transition-transform', ust.stopTekst && 'translate-x-6')} />
+              </span>
+              <span>
+                <span className="block text-lg font-bold">Stop po pytaniach pisanych</span>
+                <span className="block text-white/60">Po „wpisz” i „własnymi słowami” gra czeka na wynikach, aż klikniesz „Wznów” albo „Następne pytanie”.</span>
+              </span>
+            </button>
+          )}
 
           <button
             type="button"
