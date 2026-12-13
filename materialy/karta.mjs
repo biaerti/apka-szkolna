@@ -40,7 +40,7 @@ function klikalne(tekst) {
   const kawalki = [];
   let ostatni = 0;
   for (const m of tekst.matchAll(/\(\((.+?)\)\)/g)) {
-    kawalki.push({ t: tekst.slice(ostatni, m.index), ok: false }, { t: m[1], ok: true });
+    kawalki.push({ t: tekst.slice(ostatni, m.index), ok: false }, { t: m[1].replace(/^[~^]/, ''), ok: true });
     ostatni = m.index + m[0].length;
   }
   kawalki.push({ t: tekst.slice(ostatni), ok: false });
@@ -58,7 +58,7 @@ const KOLORY = ['#8A4FD0', '#1FA58A', '#E0679A', '#D98A1F', '#2A8C9E', '#B5562B'
 /** Luki [[...]], wybór {{a|*b}}, podkreślenia ((...)), kółka <<...>> + zwykłe znaczniki. */
 function linia(tekst, rozw, wLinii = false) {
   // Na ekranie słowa są klikane, a luki [[...]] w tej samej linii zostają polami do wpisania.
-  if (ekran && !rozw && tekst.includes('((')) {
+  if (ekran && !rozw && tekst.includes('((') && !tekst.includes('((!')) {
     return tekst.split(/(\[\[.+?\]\])/).map((k, i) => (i % 2 ? linia(k, rozw, wLinii) : k ? klikalne(k) : '')).join('');
   }
   const czesci = [];
@@ -80,7 +80,10 @@ function linia(tekst, rozw, wLinii = false) {
         return `<span class="opc${rozw && dobra ? ' zakr' : ''}"${ekran && dobra ? ' data-ok="1"' : ''}>${z(dobra ? o.slice(1) : o)}</span>`;
       }).join('')}</span>`);
     } else if (m[4] !== undefined) {
-      czesci.push(`<span class="${rozw ? 'podkr' : ''}">${z(m[4])}</span>`);
+      // ((~x)) falista, ((^x)) zygzak, ((x)) prosta; ((!...)) widoczne zawsze (legenda w poleceniu).
+      const [, zawsze, rodzaj, slowo] = m[4].match(/^(!?)([~^]?)(.*)$/s);
+      const styl = rodzaj === '~' ? ' fal' : rodzaj === '^' ? ' zyg' : '';
+      czesci.push(`<span class="${rozw || zawsze ? `podkr${styl}` : ''}">${z(slowo)}</span>`);
     } else {
       czesci.push(`<span class="${rozw ? 'kolko' : ''}">${z(m[5])}</span>`);
     }
@@ -211,6 +214,9 @@ body { font-size: 10pt; line-height: 1.3; }
 .opc { white-space: nowrap; padding: 0 1.6mm; border: 1.5px solid transparent; border-radius: 99px; background: #f6efe4; line-height: 1.5; }
 .opc.zakr { border-color: var(--czerw); background: #fff; }
 .podkr { text-decoration: underline 2px var(--czerw); text-underline-offset: 2px; }
+.podkr.fal, .podkr.zyg { text-decoration: none; padding-bottom: 5px; background-repeat: repeat-x; background-position: left bottom; }
+.podkr.fal { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='%23D62828' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.podkr.zyg { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7'%3E%3Cpolyline points='0,6 4,1 8,6' fill='none' stroke='%23D62828' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E"); }
 .tab { margin: 1mm 0 0 2mm; border-collapse: collapse; }
 .tab th { background: var(--k); color: #fff; font-family: 'Baloo 2'; font-size: 9.5pt; padding: .4mm 2.5mm; text-align: left; }
 .tab td { border: 1px solid var(--ramka); padding: .3mm 1.5mm; height: 7mm; }
