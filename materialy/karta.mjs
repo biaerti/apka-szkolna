@@ -169,7 +169,7 @@ function arkusz(tematyDanych, rozw, grupa, duza = KARTA.duza) {
   const prawa = rozw
     ? '<div class="rozw">Rozwiązania</div>'
     : grupa || ekran ? '' : `<div class="imie">Imię i nazwisko: ..........................................</div>`;
-  return `<section class="arkusz${grupa ? ' sprawdzian' : ''}${duza ? ' duza' : ''}"${grupa && ekran ? ` data-grupa="${grupa}"` : ''}>
+  return `<section class="arkusz${grupa ? ' sprawdzian' : ''}${duza ? ' duza' : ''}${rozw ? ' rozwiazania' : ''}"${grupa && ekran ? ` data-grupa="${grupa}"` : ''}>
 <div class="gora"><h1>${z(KARTA.tytul)}</h1><div class="pod">${z(KARTA.klasa)} · ${z(KARTA.podtytul)}</div>
 ${prawa}${grupa ? `<div class="grupa">Grupa ${grupa}</div>` : ''}</div>
 ${ekran && KARTA.wstep ? `<p class="wstep">${z(KARTA.wstep)}</p>` : ''}
@@ -250,6 +250,7 @@ body { font-size: 10pt; line-height: 1.3; }
 .lin { border-bottom: 1px solid #b9a894; height: 8mm; margin-left: 2mm; }
 .pisanie-ilustracja { display: grid; grid-template-columns: minmax(0, 1fr) 50mm; gap: 4mm; align-items: start; }
 .pisanie-ilustracja img { display: block; width: 100%; height: 58mm; object-fit: contain; }
+.rozwiazania .pisanie-ilustracja img { height: 45mm; }
 .pisanie-ilustracja.mala { grid-template-columns: minmax(0, 1fr) 40mm; }
 .pisanie-ilustracja.mala img { height: 35mm; }
 .sprawdzian .tab td { height: 6.5mm; }
