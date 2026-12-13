@@ -129,6 +129,9 @@ function arkusz(tematyDanych, rozw, grupa, duza = KARTA.duza) {
           ? `<div class="wzor">${linia(zad.wzor ?? '', rozw).replace(/\n/g, '<br>')}</div>`
           : '<div class="lin"></div>'.repeat(zad.pisanie))
         : '';
+      const pisanieZIlustracja = zad.ilustracja
+        ? `<div class="pisanie-ilustracja"><div>${pisanie}</div><img src="data:image/png;base64,${readFileSync(join(ROOT, zad.ilustracja.replace(/^\//, ''))).toString('base64')}" alt="${attr(zad.alt ?? 'Przedmiot do opisania')}"></div>`
+        : pisanie;
       // Na sprawdzianie dla ucznia kratka na zdobyte punkty: [  ] / 3 pkt.
       const pkt = !zad.punkty ? ''
         : grupa && !rozw && !ekran ? `<span class="pkt ocena"><span class="kratka"></span>/ ${zad.punkty} pkt</span>`
@@ -140,7 +143,7 @@ function arkusz(tematyDanych, rozw, grupa, duza = KARTA.duza) {
         ${wiersz}${pytania}
         ${linie ? `<div class="linie${zad.kolumny ? ` k${zad.kolumny}` : ''}">${linie}</div>` : ''}
         ${zad.tabela ? tabela(zad.tabela, rozw) : ''}
-        ${pisanie}
+        ${pisanieZIlustracja}
         ${rozw && zad.kryteria ? `<div class="kryt">${z(zad.kryteria)}</div>` : ''}
       </div>`;
     }).join('');
@@ -245,6 +248,8 @@ body { font-size: 10pt; line-height: 1.3; }
 .pol .pkt .kratka { display: inline-block; width: 8mm; height: 4.4mm; border: 1.3px solid var(--ciemny); border-radius: 1mm; background: #fff; }
 .pol .pkt { float: right; font-weight: 700; font-size: 8.5pt; color: var(--szary); border: 1px solid var(--ramka); border-radius: 2mm; padding: 0 1.5mm; margin-left: 2mm; }
 .lin { border-bottom: 1px solid #b9a894; height: 8mm; margin-left: 2mm; }
+.pisanie-ilustracja { display: grid; grid-template-columns: minmax(0, 1fr) 50mm; gap: 4mm; align-items: start; }
+.pisanie-ilustracja img { display: block; width: 100%; height: 58mm; object-fit: contain; }
 .sprawdzian .tab td { height: 6.5mm; }
 .wzor { margin: 1mm 0 0 2mm; font-family: 'Caveat'; font-weight: 700; font-size: 15pt; color: var(--czerw); line-height: 1.35; }
 .kryt { margin: 1mm 0 0 2mm; font-size: 9pt; color: var(--szary); }

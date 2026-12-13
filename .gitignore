@@ -21,4 +21,5 @@ tmp/chrome-neon/
 # Pule pytan do sprawdzianow - nie do publicznego repo (uczniowie)
 materialy/*/sprawdzian-pula.mjs
 materialy/*/sprawdzian-karta.mjs
+materialy/*/sprawdzian-*.png
 tmp/chrome-gwo/
