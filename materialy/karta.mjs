@@ -130,7 +130,7 @@ function arkusz(tematyDanych, rozw, grupa, duza = KARTA.duza) {
           : '<div class="lin"></div>'.repeat(zad.pisanie))
         : '';
       const pisanieZIlustracja = zad.ilustracja
-        ? `<div class="pisanie-ilustracja"><div>${pisanie}</div><img src="data:image/png;base64,${readFileSync(join(ROOT, zad.ilustracja.replace(/^\//, ''))).toString('base64')}" alt="${attr(zad.alt ?? 'Przedmiot do opisania')}"></div>`
+        ? `<div class="pisanie-ilustracja${zad.ilustracjaMala ? ' mala' : ''}"><div>${pisanie}</div><img src="data:image/png;base64,${readFileSync(join(ROOT, zad.ilustracja.replace(/^\//, ''))).toString('base64')}" alt="${attr(zad.alt ?? 'Przedmiot do opisania')}"></div>`
         : pisanie;
       // Na sprawdzianie dla ucznia kratka na zdobyte punkty: [  ] / 3 pkt.
       const pkt = !zad.punkty ? ''
@@ -250,6 +250,8 @@ body { font-size: 10pt; line-height: 1.3; }
 .lin { border-bottom: 1px solid #b9a894; height: 8mm; margin-left: 2mm; }
 .pisanie-ilustracja { display: grid; grid-template-columns: minmax(0, 1fr) 50mm; gap: 4mm; align-items: start; }
 .pisanie-ilustracja img { display: block; width: 100%; height: 58mm; object-fit: contain; }
+.pisanie-ilustracja.mala { grid-template-columns: minmax(0, 1fr) 40mm; }
+.pisanie-ilustracja.mala img { height: 35mm; }
 .sprawdzian .tab td { height: 6.5mm; }
 .wzor { margin: 1mm 0 0 2mm; font-family: 'Caveat'; font-weight: 700; font-size: 15pt; color: var(--czerw); line-height: 1.35; }
 .kryt { margin: 1mm 0 0 2mm; font-size: 9pt; color: var(--szary); }
