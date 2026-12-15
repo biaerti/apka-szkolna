@@ -221,16 +221,46 @@ Budowa: generator `filmiki/kl5d3/zbuduj.py` (scenariusz.py w folderze filmu) z n
 
 ## Strony podręcznika pod ręką
 
-Bartek chce mieć strony rozdziału także jako obrazy, gdyby z podręcznika coś się przydało na lekcji.
-Stan na 2026-12-15: tekst stron 125-162 jest lokalnie (`tmp/gwo/rozdzial4.txt`), ale **obrazów stron nie ma**
-(lokalnie tylko s. 56-91 z rozdziału II, JPG 1575x2048 od wydawcy). Konto Bartka jest zalogowane w GWO,
-ale multipodręcznik „Między nami 4” przekierowuje na „Moje dostępy” - dostępu nadal brak.
+2026-12-15 dostęp do multipodręcznika wrócił (Bartek otworzył go w Chrome z profilem `tmp/chrome-gwo`, port 9224).
+Strony 125-162 pobrane: `tmp/gwo/strony/s125.jpg` ... `s162.jpg`, JPG 1575x2048 od wydawcy, ostre, bez
+poprawiania. Poza repo (prawa autorskie).
 
-- Gdy dostęp wróci: `tmp/gwo/pobierz.mjs 125 162` ściąga JPG 1575x2048 (render wydawcy, ostry), w razie
-  potrzeby powiększenie 2x do projektora. Strony do prywatnego bucketu (jak czytanki, nie do repo - prawa
-  autorskie) i przycisk „Strony z podręcznika” przy lekcji.
-- Bez dostępu: zdjęcia albo skan papierowego podręcznika od Bartka → prostowanie, wybielenie tła,
-  wyostrzenie, ten sam bucket.
+- **Wszystkie strony przy lekcji**: do prywatnego bucketu (jak czytanki) i przycisk „Strony z podręcznika”
+  przy lekcji (zakres stron tematu, powiększanie). Wtedy wszystko z podręcznika jest pod ręką, nawet to,
+  czego nie ma na slajdach.
+- **Screeny na slajdach** (`r4-sNNN-*`, wycięte wg ramek z `triggers.json`, jak w rozdziale II) - tylko przed
+  filmem: zacznijmy od, ramka, tekst do czytania.
+
+| Lekcja | Screeny z podręcznika |
+|---|---|
+| 41 | s. 126 zacznijmy (bogowie Słowian Perun i Weles); mapę plemion zastępuje model (niżej) |
+| 42 | s. 132 zacznijmy; **cały komiks s. 132-136 na projektor** (strona po stronie, czytamy razem); s. 137 ramka komiks (opisane: tekst narratora, słowa bohatera, myśli, dźwięki, ruch) |
+| 43 | s. 139 zacznijmy; s. 141 waga Sawy (zad. 4, do rozmowy) |
+| 45 | s. 142 zacznijmy (schemat z Polską), s. 142 ramka symboli (flaga, godło, hymn ze zdjęciami), s. 143 „Czy wiesz, że” (flagi Francji, USA, Japonii), s. 144 ramka patriota |
+| 46 | s. 145 zacznijmy (zdjęcia: chór, piłkarze przy hymnie), s. 146 tekst hymnu, s. 147 ramka wers / strofa / rym, ramka refren, zad. 7 (zwrotka narysowana) |
+| 47 | s. 150 zacznijmy (po co szkoła), s. 156 ramka z prawami dziecka |
+| 48 | s. 157 zacznijmy + **ramka zasad ch i h** (bardzo dobra grafika: ch - wymiana na sz, na końcu, po s, do zapamiętania; h - wymiana na g, ż, po z, do zapamiętania) |
+| 49 | s. 159 mapa myśli rozdziału |
+
+Zasady w filmie `ch-h` dopasowane do tej ramki (h po literze z: zheblować, zhańbić).
+
+## Model: Mapa legend (slajd `embed`)
+
+Mapa plemion z s. 126 jest mała i uboga (wybrzeże, rzeki, nazwy plemion), więc robimy własny model,
+jak Plac Broni: `public/prezentacje/mapa-legend.html`, three.js r162 (Chrome 109 w szkole), slajd `embed`.
+Teren lekko w 3D (nachylenie, obrót myszą), bez dzisiejszych granic: wybrzeże Bałtyku, Wisła, Odra, Warta,
+Bug, puszcza. Kroki strzałką:
+1. Plemiona: Pomorzanie, Polanie, Mazowszanie, Wiślanie, Ślężanie (plamy osadnictwa jak na s. 126).
+2. Polanie rosną w siłę - Gniezno i Poznań.
+3. Legendy na mapie, każda z ikonką do kliknięcia: Gniezno (Lech, orzeł na dębie), Kruszwica (Piast,
+   Popiel), Warszawa (Wars i Sawa), Kraków (Krak i smok).
+4. Dziś: te same miejsca jako miasta (pierwsza stolica, stolica, dawna stolica).
+
+Używamy w lekcjach 41 (zacznijmy od), 42, 43, 44 (nazwy miast) i 49 (podsumowanie).
+
+## Obrazki do pogadanek
+
+Prompty do ChatGPT i lista prawdziwych zdjęć: [klasa4-rozdzial4-obrazki.md](klasa4-rozdzial4-obrazki.md).
 
 ## Do decyzji Bartka
 
