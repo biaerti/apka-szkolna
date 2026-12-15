@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Komiks i plan wydarzeń - klasa 4</title>
+<link rel="stylesheet" href="wspolne.css">
+<style>
+/* Wygenerowane przez filmiki/kl5d3/zbuduj.py ze scenariusz.py - poprawki rob w scenariuszu. */
+:root { --ak: #BE185D; }
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+
+.kadr { position: relative; width: 780px; height: 330px; margin: 14px auto 0; background: #FFF8EC; border: 6px solid #222; border-radius: 6px; text-align: left; }
+.knarr { position: absolute; background: #FFE9A8; border: 3px solid #222; padding: 4px 14px; font-size: 24px; font-weight: 800; }
+.kpost { position: absolute; bottom: 8px; font-size: 120px; line-height: 1; }
+.maly { height: 290px; } .maly .kpost { font-size: 100px; }
+.kdymek { position: absolute; background: #fff; border: 3px solid #222; border-radius: 40px; padding: 8px 20px; font-size: 26px; font-weight: 800; }
+.kdymek::after { content: ''; position: absolute; bottom: -24px; left: 30px; border: 12px solid transparent; border-top: 16px solid #222; }
+.kmysl { position: absolute; background: #fff; border: 3px dashed #222; border-radius: 50%; padding: 18px 22px; font-size: 21px; font-weight: 800; width: 170px; text-align: center; }
+.kdzwiek { position: absolute; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #DC2626; transform: rotate(-12deg); }
+.kn { display: inline-block; background: var(--ak); color: #fff; border-radius: 50%; width: 36px; height: 36px; line-height: 36px; text-align: center; font-size: 24px; margin-right: 8px; }
+.kadry { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 1100px; margin: 14px auto 0; }
+.kadry .karta { border-color: #222; border-radius: 6px; padding: 8px 12px; }
+.kadry .karta .nazwa { font-size: 25px; }
+.kadry .karta .emo { font-size: 46px; }
+.dwa { display: flex; gap: 18px; justify-content: center; margin-top: 14px; }
+.dwa .karta { width: 520px; text-align: left; }
+.dwa .karta .opis { font-size: 24px; line-height: 1.45; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scena intro" data-id="01-intro"><div class="male zjaw" data-t="0">Klasa 4 · Rozdział IV · Nasze korzenie</div><div class="emo pop" data-t="0.3">💬🖼️📝</div><div class="tytul pop" data-t="0.6">Komiks i plan wydarzeń</div><div class="grupy"><span class="chip pop" data-slowo="Piaście">🏠 legenda o Piaście</span><span class="chip pop" data-slowo="komiksie">💬 komiks</span><span class="chip pop" data-slowo="plan">📝 plan wydarzeń</span></div><div class="zapowiedz pop" data-slowo="zadania">✏️ 3 zadania · 🗣️ odpowiadamy na głos</div></section>
+<section class="scena" data-id="02-piast"><span class="czesc c1 zjaw" data-t="0">1 · LEGENDA O PIAŚCIE</span><h2 class="naglowek wjazd-dol" data-t="0">Legenda o Piaście 🏠</h2><div class="kadry"><div class="karta pop" data-slowo="wygnać"><div class="emo">🤴🚫</div><div class="nazwa">zły Popiel wygania wędrowców</div></div><div class="karta pop" data-slowo="chaty"><div class="emo">🏠</div><div class="nazwa">chata Piasta i Rzepichy</div></div><div class="karta pop" data-slowo="postrzyżynami"><div class="emo">✂️👦</div><div class="nazwa">postrzyżyny syna</div></div><div class="karta pop" data-slowo="przyjął"><div class="emo">🤝</div><div class="nazwa">Piast przyjmuje gości</div></div><div class="karta pop" data-slowo="Ziemowit"><div class="emo">👦✨</div><div class="nazwa">imię: Ziemowit</div></div><div class="karta pop" data-slowo="księciem"><div class="emo">👑</div><div class="nazwa">Piast księciem</div></div></div></section>
+<section class="scena" data-id="03-czesci"><span class="czesc c2 zjaw" data-t="0">2 · KOMIKS</span><h2 class="naglowek wjazd-dol" data-t="0">Z czego składa się komiks? 💬</h2><div class="kadr"><div class="knarr" style="top:10px;left:12px"><span class="kn">1</span>Tymczasem w chacie Piasta...</div><div class="kpost" style="left:60px">🧔</div><div class="kpost" style="left:600px">🧙</div><div class="kdymek" style="top:80px;left:140px"><span class="kn">2</span>Witajcie, goście!</div><div class="kmysl" style="top:30px;right:16px"><span class="kn">3</span>Czy starczy jedzenia?</div><div class="kdzwiek" style="top:150px;left:330px"><span class="kn">4</span>PUK! PUK!</div></div><div class="chipy"><span class="chip pop" data-slowo="narratora" style="background:var(--ak)">1 · ramka narratora</span><span class="chip pop" data-slowo="dymku" style="background:var(--niebieski)">2 · dymek</span><span class="chip pop" data-slowo="chmurce" style="background:var(--fiolet)">3 · chmurka myśli</span><span class="chip pop" data-slowo="dźwiękowe" style="background:var(--roz)">4 · wyraz dźwiękowy</span></div></section>
+<section class="scena zadanie" data-id="04-zadanie1+60"><span class="czesc c2">2 · KOMIKS</span><div><span class="badge pop" data-t="0">ZADANIE 1 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Co jest pod każdym numerem? <div class="kadr maly"><div class="kdymek" style="top:24px;left:30px"><span class="kn">1</span>Wynoście się z grodu!</div><div class="kpost" style="left:50px">🤴</div><div class="kpost" style="left:560px">🧙</div><div class="kdzwiek" style="top:130px;left:300px"><span class="kn">2</span>TRZASK!</div><div class="knarr" style="top:12px;right:12px"><span class="kn">3</span>Tego dnia w Kruszwicy...</div><div class="kmysl" style="top:70px;right:16px"><span class="kn">4</span>Dokąd teraz pójdziemy?</div></div></div><div class="siatka" style="width:900px"><div class="linia pop" data-slowo="numery"><span class="nr">1</span><span class="luka"></span></div><div class="linia pop" data-slowo="numery" data-po="0.2"><span class="nr">2</span><span class="luka"></span></div><div class="linia pop" data-slowo="numery" data-po="0.4"><span class="nr">3</span><span class="luka"></span></div><div class="linia pop" data-slowo="numery" data-po="0.6"><span class="nr">4</span><span class="luka"></span></div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="05-odpowiedz1"><span class="czesc c2">2 · KOMIKS</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Co jest pod każdym numerem? <div class="kadr maly"><div class="kdymek" style="top:24px;left:30px"><span class="kn">1</span>Wynoście się z grodu!</div><div class="kpost" style="left:50px">🤴</div><div class="kpost" style="left:560px">🧙</div><div class="kdzwiek" style="top:130px;left:300px"><span class="kn">2</span>TRZASK!</div><div class="knarr" style="top:12px;right:12px"><span class="kn">3</span>Tego dnia w Kruszwicy...</div><div class="kmysl" style="top:70px;right:16px"><span class="kn">4</span>Dokąd teraz pójdziemy?</div></div></div><div class="siatka" style="width:900px"><div class="linia" data-slowo="ogonkiem"><span class="nr">1</span><b class="wpis o-wpis o-razem">dymek</b></div><div class="linia" data-slowo="trzask"><span class="nr">2</span><b class="wpis o-wpis o-razem">wyraz dźwiękowy</b></div><div class="linia" data-slowo="narratora"><span class="nr">3</span><b class="wpis o-wpis o-razem">ramka narratora</b></div><div class="linia" data-slowo="chmurka"><span class="nr">4</span><b class="wpis o-wpis o-razem">chmurka myśli</b></div></div></section>
+<section class="scena" data-id="06-plan"><span class="czesc c3 zjaw" data-t="0">3 · PLAN WYDARZEŃ</span><h2 class="naglowek wjazd-dol" data-t="0">Plan wydarzeń 📝</h2><div class="dwa"><div class="karta pop" data-slowo="zdania" style="border-color:var(--zielony);"><div class="nazwa" style="color:var(--zielony)">same zdania ✅</div><div class="opis">1. Ola gubi kota.<br>2. Dzieci szukają w ogrodzie.<br>3. Kot wraca na kolację.</div></div><div class="karta pop" data-slowo="równoważniki" style="border-color:var(--niebieski);"><div class="nazwa" style="color:var(--niebieski)">same równoważniki ✅</div><div class="opis">1. Zguba kota.<br>2. Poszukiwania w ogrodzie.<br>3. Powrót kota na kolację.</div></div></div><div class="lista" style="width:700px"><div class="linia pop" data-slowo="mieszamy">❌ <b>nie mieszamy</b> zdań z równoważnikami!</div></div></section>
+<section class="scena zadanie" data-id="07-zadanie2+60"><span class="czesc c3">3 · PLAN WYDARZEŃ</span><div><span class="badge pop" data-t="0">ZADANIE 2 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Który punkt psuje plan?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="plan"><span class="nr">1</span>Zbiórka przed szkołą.</div><div class="linia pop" data-slowo="plan" data-po="0.2"><span class="nr">2</span>Podróż autokarem nad jezioro.</div><div class="linia pop" data-slowo="plan" data-po="0.4"><span class="nr">3</span>Dzieci budują zamek z piasku.</div><div class="linia pop" data-slowo="plan" data-po="0.6"><span class="nr">4</span>Obiad w schronisku.</div><div class="linia pop" data-slowo="plan" data-po="0.8"><span class="nr">5</span>Powrót do domu.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="08-odpowiedz2"><span class="czesc c3">3 · PLAN WYDARZEŃ</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Który punkt psuje plan?</div><div class="lista" style="width:1140px"><div class="linia"><span class="nr">1</span>Zbiórka przed szkołą.</div><div class="linia"><span class="nr">2</span>Podróż autokarem nad jezioro.</div><div class="linia" data-slowo="trzeci"><span class="nr">3</span><span class="o-podsw o-razem">Dzieci budują zamek z piasku.</span><span class="etyk o-znak o-razem" style="background:var(--roz)">zdanie!</span><span class="dlaczego o-wpis o-razem">ma czasownik: budują</span></div><div class="linia"><span class="nr">4</span>Obiad w schronisku.</div><div class="linia"><span class="nr">5</span>Powrót do domu.</div></div><div class="lista" style="width:700px"><div class="linia pop" data-slowo="Poprawiamy">✏️ poprawka: <b>Budowa zamku z piasku.</b></div></div></section>
+<section class="scena" data-id="09-kadr-po-kadrze"><span class="czesc c3 zjaw" data-t="0">3 · PLAN WYDARZEŃ</span><h2 class="naglowek wjazd-dol" data-t="0">Od planu do komiksu 🖍️</h2><div class="rzad"><div class="karta pop" data-slowo="punkt" style="border-color:var(--ak);"><div class="emo">📝</div><div class="nazwa" style="color:var(--ak)">1. punkt planu</div></div><div class="karta pop" data-slowo="kadr" style="border-color:var(--ak);"><div class="emo">🖼️</div><div class="nazwa" style="color:var(--ak)">➜ 1. kadr</div></div><div class="karta pop" data-slowo="historia" style="border-color:var(--ak);"><div class="emo">📖</div><div class="nazwa" style="color:var(--ak)">➜ cały komiks</div></div></div></section>
+<section class="scena zadanie" data-id="10-zadanie3+60"><span class="czesc c3">3 · PLAN WYDARZEŃ</span><div><span class="badge pop" data-t="0">ZADANIE 3 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Ułóż kadry w kolejności. Który jest pierwszy?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="kolejności"><span class="luka mala"></span> 🏠 Wszyscy chowają się w schronisku.</div><div class="linia pop" data-slowo="kolejności" data-po="0.2"><span class="luka mala"></span> 🥾 Klasa rusza szlakiem w góry.</div><div class="linia pop" data-slowo="kolejności" data-po="0.4"><span class="luka mala"></span> ☕ Pani zamawia dla wszystkich gorącą herbatę.</div><div class="linia pop" data-slowo="kolejności" data-po="0.6"><span class="luka mala"></span> ⛈️ Nad szczytem zbierają się czarne chmury.</div><div class="linia pop" data-slowo="kolejności" data-po="0.8"><span class="luka mala"></span> 🌈 Po burzy nad górami widać tęczę.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="11-odpowiedz3"><span class="czesc c3">3 · PLAN WYDARZEŃ</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Ułóż kadry w kolejności. Który jest pierwszy?</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="schronisku"><b class="wpis o-wpis o-razem">3</b> 🏠 Wszyscy chowają się w schronisku.</div><div class="linia" data-slowo="szlakiem"><b class="wpis o-wpis o-razem">1</b> 🥾 Klasa rusza szlakiem w góry.</div><div class="linia" data-slowo="herbatę"><b class="wpis o-wpis o-razem">4</b> ☕ Pani zamawia dla wszystkich gorącą herbatę.</div><div class="linia" data-slowo="chmury"><b class="wpis o-wpis o-razem">2</b> ⛈️ Nad szczytem zbierają się czarne chmury.</div><div class="linia" data-slowo="tęczę"><b class="wpis o-wpis o-razem">5</b> 🌈 Po burzy nad górami widać tęczę.</div></div></section>
+<section class="scena zapamietaj" data-id="12-podsumowanie"><h2 class="naglowek pop" data-t="0">Zapamiętaj! 🧠</h2><div class="lista"><div class="linia pop" data-slowo="kadr">🖼️ komiks: obrazki + krótkie teksty · kadr = jeden obrazek</div><div class="linia pop" data-slowo="dymkach">💬 dymek: słowa · 💭 chmurka: myśli · 📦 ramka: narrator</div><div class="linia pop" data-slowo="punkty">📝 plan wydarzeń: punkty po kolei</div><div class="linia pop" data-slowo="równoważniki">✅ same zdania albo same równoważniki - nie mieszamy</div></div><div><span class="chip brawo pop" data-slowo="brawo">Brawo! 🎉</span></div></section>
+<button id="playBtn">▶ Odtwórz</button>
+</div>
+<script>window.AUDIO_SRC = 'audio/film1-sciezka.mp3';</script>
+<script src="timeline-film1.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

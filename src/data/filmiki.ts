@@ -69,6 +69,8 @@ export const FILMIKI: Filmik[] = [
   { id: 'o-u-film1', lekcja: '37', title: 'Pisownia ó i u (3 zadania)' },
   { id: 'opis-postaci-film1', lekcja: '38', title: 'Opis postaci (3 zadania)' },
   { id: 'podsumowanie4-dzial3-film1', lekcja: '39', title: 'Podsumowanie rozdziału III - Od pomysłu do działania (3 zadania)' },
+  // Klasa 4, rozdzial IV "Nasze korzenie" (textbook4rozdzial4.ts): ok. 7 min, 3 zadania z minuta na kazde.
+  { id: 'legenda-film1', lekcja: '41', title: 'Legenda - elementy, legenda a baśń, znaczenia słowa (3 zadania)' },
   // Klasa 4, lektura „Chłopcy z Placu Broni” (lekturaChlopcy.ts): ok. 8 min, 3 zadania z minuta na kazde.
   { id: 'placu-broni-film1', lekcja: 'L1', title: 'Plac Broni - streszczenie, czas i miejsce akcji (2 zadania)' },
   { id: 'placu-broni-film2', lekcja: 'L2', title: 'Dwie drużyny - bohater główny, drugoplanowy, zbiorowy (3 zadania)' },

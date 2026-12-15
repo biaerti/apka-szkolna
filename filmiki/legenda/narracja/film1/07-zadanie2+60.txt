@@ -1,0 +1,1 @@
+Zadanie drugie. Na ekranie jest pięć opowieści. Która z nich może być legendą? Przy każdej powiedz: tak albo nie. Masz minutę. Jeśli potrzebujesz więcej czasu, zatrzymaj film. Start!

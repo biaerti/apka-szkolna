@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa legend - skąd się wzięła Polska</title>
+<!--
+  Model mapy na projektor (kl. 4, rozdzial IV "Nasze korzenie", lekcje 41-44 i 49).
+  Teren bez dzisiejszych granic: wybrzeze Baltyku, Wisla, Odra, Warta, Bug, gory na
+  poludniu, puszcza. Wspolrzedne rzek i miast z prawdziwej mapy (dlugosc/szerokosc
+  geograficzna w prostym rzucie), plemiona orientacyjnie jak na mapie z s. 126.
+  Opisy wlasnymi slowami. Strzalki / spacja = kroki, P = widok z gory, N = napisy,
+  T = schowaj opis, klik w pinezke legendy = jej krok. ?krok=N na start,
+  ?od=N&do=M = tylko kroki N-M (kazda lekcja swoje).
+  three.js r162 (ostatnie z WebGL1 - szkolne komputery z Chrome 109).
+-->
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three-0.162/three.module.min.js",
+  "three/addons/OrbitControls.js": "./vendor/three-0.162/OrbitControls.js",
+  "three/addons/CSS2DRenderer.js": "./vendor/three-0.162/CSS2DRenderer.js"
+} }
+</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #d8e8ef; font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif; }
+  #scena { position: absolute; inset: 0; }
+  #napisy3d { position: absolute; inset: 0; pointer-events: none; z-index: 1; isolation: isolate; overflow: hidden; }
+  .lab { font-weight: 800; color: #1f1b16; background: rgba(255,255,255,.9); border-radius: 8px; padding: 2px 10px; font-size: 17px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .lab.woda { background: none; box-shadow: none; color: #1d4e89; font-style: italic; font-size: 17px; text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
+  .lab.morze { background: none; box-shadow: none; color: #1d4e89; font-size: 24px; letter-spacing: .25em; text-shadow: 0 0 6px #fff; }
+  .lab.gory { background: none; box-shadow: none; color: #5b4a36; font-size: 17px; letter-spacing: .15em; text-shadow: 0 0 4px #fff, 0 0 4px #fff; }
+  .lab.plemie { background: none; box-shadow: none; font-size: 21px; letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 0 5px #fff, 0 0 5px #fff, 0 0 5px #fff; }
+  .lab.grod { background: #7a4b1c; color: #fff; }
+  .lab.pin { pointer-events: auto; cursor: pointer; font-size: 19px; padding: 4px 12px; border: 3px solid #b3261e; }
+  .lab.pin:hover { background: #fff3c4; }
+  .lab.pin.akt { background: #b3261e; color: #fff; }
+  .lab.miasto { background: #1d4e89; color: #fff; font-size: 18px; }
+  .lab.miasto small { display: block; font-size: 13px; font-weight: 700; opacity: .9; }
+  body.bez-napisow .lab:not(.pin):not(.miasto) { display: none; }
+  body.bez-opisu #opis { visibility: hidden; }
+
+  #panel { z-index: 5; position: absolute; left: 18px; right: 18px; bottom: 16px; display: flex; gap: 16px; align-items: flex-end; pointer-events: none; }
+  #opis { flex: 1; background: rgba(255,253,247,.95); border-radius: 16px; padding: 14px 22px 16px; box-shadow: 0 4px 16px rgba(0,0,0,.25); pointer-events: auto; max-width: 1100px; }
+  #opis .krok { font-size: 15px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a7f6d; }
+  #opis h1 { margin: 2px 0 6px; font-size: 30px; line-height: 1.15; color: #1f1b16; }
+  #opis p { margin: 0; font-size: 22px; line-height: 1.35; color: #2b261f; }
+  #opis .pytanie { margin-top: 8px; font-size: 20px; font-weight: 800; color: #b3261e; }
+  #przyciski { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+  #przyciski .rzad { display: flex; gap: 8px; }
+  button { font: inherit; font-weight: 800; font-size: 18px; border: 0; border-radius: 12px; padding: 10px 16px; background: #fffdf7; color: #1f1b16; box-shadow: 0 2px 8px rgba(0,0,0,.25); cursor: pointer; }
+  button.duzy { font-size: 26px; padding: 10px 22px; background: #1d4e89; color: #fff; }
+  button.wl { background: #f2c230; }
+  button:disabled { opacity: .4; cursor: default; }
+  #blad { position: absolute; inset: 0; display: none; place-items: center; font-size: 26px; padding: 40px; text-align: center; background: #fffdf7; z-index: 9; }
+</style>
+</head>
+<body>
+<div id="scena"></div>
+<div id="napisy3d"></div>
+<div id="panel">
+  <div id="opis"><div class="krok"></div><h1></h1><p></p><div class="pytanie"></div></div>
+  <div id="przyciski">
+    <div class="rzad"><button id="wstecz" class="duzy" title="Poprzedni krok (←)">◀</button><button id="dalej" class="duzy" title="Następny krok (→)">▶</button></div>
+    <div class="rzad"><button id="zgory" title="Widok z góry (P)">Z góry</button><button id="nap" title="Napisy (N)">Napisy</button><button id="tekst" title="Schowaj opis (T)">Tekst</button></div>
+  </div>
+</div>
+<div id="blad">Ten komputer nie pokazuje grafiki 3D (WebGL). Otwórz model na innym komputerze albo w nowszej przeglądarce.</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/CSS2DRenderer.js';
+
+// ---------- rzut: dlugosc/szerokosc geograficzna -> scena (1 jednostka ok. 10 km) ----------
+const L0 = 19.2, B0 = 52.0;
+const X = (lon) => (lon - L0) * 6.8;
+const Z = (lat) => -(lat - B0) * 11.1;
+
+// Wybrzeze Baltyku z zachodu na wschod (lon, lat)
+const BRZEG = [[13.0, 54.25], [13.8, 54.1], [14.3, 53.95], [14.6, 54.0], [15.3, 54.15], [16.0, 54.27], [16.5, 54.52], [17.2, 54.73], [17.9, 54.83],
+  [18.3, 54.82], [18.5, 54.62], [18.62, 54.42], [18.95, 54.36], [19.4, 54.4], [19.9, 54.55], [20.3, 54.85], [21.1, 55.1], [21.3, 55.6], [22.3, 56.2], [25.5, 56.2]];
+const nadMorzem = (lon, lat) => {
+  for (let i = 0; i < BRZEG.length - 1; i++) {
+    const [a, b] = [BRZEG[i], BRZEG[i + 1]];
+    if (lon >= a[0] && lon <= b[0]) { const t = (lon - a[0]) / (b[0] - a[0] || 1); return lat > a[1] + t * (b[1] - a[1]); }
+  }
+  return lon < BRZEG[0][0] ? lat > BRZEG[0][1] : false;
+};
+
+// Wysokosc terenu (w jednostkach sceny): niziny, gory na poludniu, wyzyny
+function wzgorze(lon, lat, l0, b0, r, h) { const d = Math.hypot((lon - l0) * 0.65, lat - b0) / r; return d < 1 ? h * (1 - d * d) * (1 - d * d) : 0; }
+function wys(lon, lat) {
+  if (nadMorzem(lon, lat)) return -0.8;
+  let h = 0.25 + Math.max(0, 50.8 - lat) * 0.35;
+  // Karpaty i Tatry
+  h += Math.max(0, Math.min(1, (49.85 - lat) / 0.6)) * 2.2 * (lon > 18.6 && lon < 23.5 ? 1 : 0.3);
+  h += wzgorze(lon, lat, 19.95, 49.22, 0.35, 3.8);
+  // Sudety (pas z polnocnego zachodu na poludniowy wschod)
+  const s = Math.abs((lat - 50.85) + (lon - 15.2) * 0.33);
+  if (lon > 14.8 && lon < 17.4) h += Math.max(0, 1 - s / 0.28) * 2.4;
+  h += wzgorze(lon, lat, 20.95, 50.87, 0.35, 1.0); // Gory Swietokrzyskie
+  h += wzgorze(lon, lat, 19.5, 50.5, 0.5, 0.6);    // Jura
+  return h;
+}
+
+// Rzeki (lon, lat) od zrodla do ujscia
+const RZEKI = {
+  'Wisła': [[19.0, 49.6], [19.3, 49.95], [19.94, 50.04], [20.8, 50.25], [21.75, 50.68], [21.97, 51.42], [21.4, 51.95], [21.03, 52.23], [20.7, 52.42], [19.7, 52.55], [19.07, 52.65], [18.6, 53.01], [18.2, 53.12], [18.75, 53.48], [18.78, 54.09], [18.95, 54.36]],
+  'Odra': [[17.6, 49.6], [18.2, 50.09], [17.93, 50.67], [17.03, 51.11], [16.08, 51.66], [15.73, 51.8], [15.1, 52.05], [14.64, 52.59], [14.55, 53.43], [14.4, 53.9]],
+  'Warta': [[19.45, 50.6], [19.12, 50.81], [18.73, 51.6], [18.64, 52.2], [18.25, 52.22], [17.4, 52.2], [16.93, 52.41], [16.0, 52.6], [15.23, 52.73], [14.64, 52.59]],
+  'Bug': [[24.0, 49.9], [24.1, 51.0], [23.6, 52.1], [22.6, 52.5], [21.6, 52.6], [21.05, 52.51], [20.7, 52.42]],
+};
+const MIASTA = {
+  gniezno: [17.6, 52.54], poznan: [16.93, 52.41], kruszwica: [18.26, 52.68], warszawa: [21.01, 52.23], krakow: [19.94, 50.06],
+};
+const P = (lon, lat, dy = 0) => new THREE.Vector3(X(lon), wys(lon, lat) + dy, Z(lat));
+
+// ---------- renderer ----------
+const el = document.getElementById('scena');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch (e) {
+  document.getElementById('blad').style.display = 'grid';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+el.appendChild(renderer.domElement);
+const css = new CSS2DRenderer({ element: document.getElementById('napisy3d') });
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd8e8ef);
+scene.fog = new THREE.Fog(0xd8e8ef, 140, 260);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.5, 600);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI / 2.2;
+controls.minDistance = 6;
+controls.maxDistance = 160;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x7a6a4a, 1.15));
+const sun = new THREE.DirectionalLight(0xfff3dd, 1.5);
+sun.position.set(-40, 80, 40);
+scene.add(sun);
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h); css.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+const mat = (o) => new THREE.MeshLambertMaterial(o);
+function label(text, cls, pos, html = false) {
+  const d = document.createElement('div'); d.className = 'lab ' + cls;
+  if (html) d.innerHTML = text; else d.textContent = text;
+  const o = new CSS2DObject(d); o.position.copy(pos); scene.add(o); return o;
+}
+
+// ---------- teren ----------
+const LON_MIN = 13.2, LON_MAX = 24.6, LAT_MIN = 48.9, LAT_MAX = 55.6;
+const geo = new THREE.PlaneGeometry(X(LON_MAX) - X(LON_MIN), Z(LAT_MIN) - Z(LAT_MAX), 228, 150);
+geo.rotateX(-Math.PI / 2);
+geo.translate((X(LON_MIN) + X(LON_MAX)) / 2, 0, (Z(LAT_MIN) + Z(LAT_MAX)) / 2);
+const pos = geo.attributes.position, kolory = [];
+const cNiz = new THREE.Color(0x9cc178), cWyz = new THREE.Color(0xd4c58f), cGory = new THREE.Color(0x9b8466), cSzczyt = new THREE.Color(0xeeeeee), cDno = new THREE.Color(0x6a9bc0);
+for (let i = 0; i < pos.count; i++) {
+  const lon = pos.getX(i) / 6.8 + L0, lat = -pos.getZ(i) / 11.1 + B0;
+  const h = wys(lon, lat);
+  pos.setY(i, h);
+  const c = h < 0 ? cDno.clone() : h < 1 ? cNiz.clone().lerp(cWyz, Math.max(0, h - 0.3) / 0.7) : h < 3 ? cWyz.clone().lerp(cGory, (h - 1) / 2) : cGory.clone().lerp(cSzczyt, Math.min(1, (h - 3) / 1.5));
+  const szum = (Math.sin(lon * 9.1) * Math.cos(lat * 7.3)) * 0.03;
+  kolory.push(c.r + szum, c.g + szum, c.b + szum);
+}
+geo.setAttribute('color', new THREE.Float32BufferAttribute(kolory, 3));
+geo.computeVertexNormals();
+scene.add(new THREE.Mesh(geo, mat({ vertexColors: true })));
+const morze = new THREE.Mesh(new THREE.PlaneGeometry(200, 160), new THREE.MeshLambertMaterial({ color: 0x7fb0d3, transparent: true, opacity: 0.92 }));
+morze.rotation.x = -Math.PI / 2; morze.position.y = 0.02; scene.add(morze);
+label('MORZE BAŁTYCKIE', 'morze', P(16.6, 55.15, 1));
+label('Karpaty', 'gory', P(21.5, 49.35, 2.5));
+label('Tatry', 'gory', P(19.95, 49.12, 4.2));
+label('Sudety', 'gory', P(16.0, 50.45, 2.5));
+
+// rzeki
+const wodaMat = mat({ color: 0x3f7fc0 });
+const probkiRzek = [];
+for (const [nazwa, pkt] of Object.entries(RZEKI)) {
+  const pts = pkt.map(([lo, la]) => P(lo, la, 0.12));
+  const krzywa = new THREE.CatmullRomCurve3(pts);
+  const gesto = krzywa.getPoints(240).map((p) => { const lo = p.x / 6.8 + L0, la = -p.z / 11.1 + B0; return new THREE.Vector3(p.x, Math.max(0.12, wys(lo, la) + 0.12), p.z); });
+  probkiRzek.push(...gesto);
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(gesto), 400, nazwa === 'Bug' ? 0.16 : 0.22, 6), wodaMat));
+  const srodek = pkt[Math.floor(pkt.length * (nazwa === 'Wisła' ? 0.8 : 0.45))];
+  label(nazwa, 'woda', P(srodek[0] + 0.25, srodek[1], 0.8));
+}
+// jezioro Goplo (podluzne, polnoc-poludnie)
+const goplo = new THREE.Mesh(new THREE.CircleGeometry(1, 24), wodaMat);
+goplo.rotation.x = -Math.PI / 2; goplo.scale.set(0.38, 2.1, 1);
+goplo.position.copy(P(18.42, 52.56, 0.13)); scene.add(goplo);
+const goploLab = label('jezioro Gopło', 'woda', P(18.7, 52.48, 0.8));
+
+// puszcza: drzewa poza rzekami, miastami i gorami
+const drzewaGeo = new THREE.ConeGeometry(0.32, 1.0, 6); drzewaGeo.translate(0, 0.5, 0);
+const ILE = 2600;
+const drzewa = new THREE.InstancedMesh(drzewaGeo, mat({ color: 0x2f5d34 }), ILE);
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+let n = 0, prob = 0;
+const blisko = new Set();
+for (const r of probkiRzek) for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) blisko.add(`${Math.round(r.x / 0.7) + dx},${Math.round(r.z / 0.7) + dz}`);
+const losuj = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+while (n < ILE && prob < 40000) {
+  prob++;
+  const lon = LON_MIN + 0.3 + losuj() * (LON_MAX - LON_MIN - 0.6), lat = LAT_MIN + 0.2 + losuj() * (LAT_MAX - LAT_MIN - 0.5);
+  if (nadMorzem(lon, lat + 0.08)) continue;
+  const h = wys(lon, lat); if (h > 2.6) continue;
+  const gestosc = 0.5 + 0.5 * Math.sin(lon * 3.1 + Math.cos(lat * 2.3) * 2) * Math.cos(lat * 4.1);
+  if (losuj() > gestosc) continue;
+  const p = P(lon, lat);
+  if (Object.values(MIASTA).some(([lo, la]) => Math.hypot(X(lo) - p.x, Z(la) - p.z) < 2.2)) continue;
+  if (blisko.has(`${Math.round(p.x / 0.7)},${Math.round(p.z / 0.7)}`)) continue;
+  const s = 0.7 + losuj() * 0.7;
+  m4.compose(p, q, sc.set(s, s, s)); drzewa.setMatrixAt(n++, m4);
+}
+drzewa.count = n; scene.add(drzewa);
+
+// ---------- plemiona (plamy osadnictwa) ----------
+const PLEMIONA = [
+  { id: 'pomorzanie', nazwa: 'Pomorzanie', c: [17.3, 54.05], r: [1.5, 0.45], kol: 0x2b7bb9 },
+  { id: 'polanie', nazwa: 'Polanie', c: [17.3, 52.45], r: [1.25, 0.5], kol: 0xc8302c },
+  { id: 'mazowszanie', nazwa: 'Mazowszanie', c: [20.9, 52.55], r: [1.3, 0.55], kol: 0x7a4bb5 },
+  { id: 'wislanie', nazwa: 'Wiślanie', c: [20.3, 50.15], r: [1.2, 0.4], kol: 0xd2851e },
+  { id: 'slezanie', nazwa: 'Ślężanie', c: [16.85, 51.0], r: [0.9, 0.38], kol: 0x2e8a4a },
+];
+for (const pl of PLEMIONA) {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: pl.kol, transparent: true, opacity: 0.32, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.scale.set(X(pl.c[0] + pl.r[0]) - X(pl.c[0]), (Z(pl.c[1] - pl.r[1]) - Z(pl.c[1])), 1);
+  m.position.copy(P(pl.c[0], pl.c[1], 0.12)); m.renderOrder = 2; scene.add(m);
+  pl.plama = m;
+  pl.lab = label(pl.nazwa, 'plemie', P(pl.c[0], pl.c[1], 1.2));
+  pl.lab.element.style.color = '#' + pl.kol.toString(16).padStart(6, '0');
+}
+
+// ---------- grody i znaki legend ----------
+const drewno = mat({ color: 0x7a4b1c }), strzecha = mat({ color: 0xb8954f }), cegla = mat({ color: 0xa5432e }), dach = mat({ color: 0x5d3a24 });
+function grod(lon, lat, s = 1) {
+  const g = new THREE.Group();
+  const wal = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.25, 0.5, 20, 1, true), drewno); wal.position.y = 0.25; g.add(wal);
+  for (const [dx, dz] of [[-0.4, -0.2], [0.35, 0.1], [-0.05, 0.45]]) {
+    const h = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.3, 0.32), drewno); h.position.set(dx, 0.15, dz); g.add(h);
+    const d = new THREE.Mesh(new THREE.ConeGeometry(0.34, 0.3, 4), strzecha); d.position.set(dx, 0.45, dz); d.rotation.y = Math.PI / 4; g.add(d);
+  }
+  const wieza = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.8, 0.3), drewno); wieza.position.set(0.5, 0.4, -0.5); g.add(wieza);
+  g.scale.setScalar(s); g.position.copy(P(lon, lat)); scene.add(g); return g;
+}
+const GRODY = {
+  gniezno: grod(...MIASTA.gniezno, 0.75), poznan: grod(...MIASTA.poznan, 0.65), kruszwica: grod(...MIASTA.kruszwica, 0.6),
+  warszawa: grod(MIASTA.warszawa[0] - 0.13, MIASTA.warszawa[1] + 0.03, 0.6), krakow: grod(MIASTA.krakow[0] + 0.05, MIASTA.krakow[1] + 0.12, 0.55),
+};
+const grodLab = {
+  gniezno: label('Gniezno', 'grod', P(...MIASTA.gniezno, 1.6)), poznan: label('Poznań', 'grod', P(...MIASTA.poznan, 1.4)),
+};
+
+// Gniezno: wielki dab z gniazdem i bialy orzel
+const dab = new THREE.Group();
+const pien = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 1.6, 8), drewno); pien.position.y = 0.8; dab.add(pien);
+for (const [dx, dy, dz, r] of [[0, 2.0, 0, 0.95], [0.6, 1.7, 0.2, 0.6], [-0.55, 1.75, -0.1, 0.65], [0.1, 1.65, -0.6, 0.55]]) {
+  const k = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), mat({ color: 0x3f7a3a })); k.position.set(dx, dy, dz); dab.add(k);
+}
+const gniazdo = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.1, 6, 12), mat({ color: 0x5a3b1c })); gniazdo.rotation.x = Math.PI / 2; gniazdo.position.set(0, 2.95, 0); dab.add(gniazdo);
+dab.scale.setScalar(0.5); dab.position.copy(P(17.6 + 0.2, 52.54 - 0.04)); scene.add(dab);
+const orzel = new THREE.Group();
+const bialy = mat({ color: 0xffffff });
+const tulow = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), bialy); tulow.scale.set(1, 0.8, 1.9); orzel.add(tulow);
+const skrzL = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.04, 0.32), bialy); skrzL.position.x = -0.5; orzel.add(skrzL);
+const skrzP = skrzL.clone(); skrzP.position.x = 0.5; orzel.add(skrzP);
+const dziob = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 6), mat({ color: 0xf2c230 })); dziob.rotation.x = -Math.PI / 2; dziob.position.z = -0.36; orzel.add(dziob);
+scene.add(orzel);
+
+// Kruszwica: Mysia Wieza nad Goplem
+const mysia = new THREE.Group();
+const mw = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.36, 2.4, 12), cegla); mw.position.y = 1.2; mysia.add(mw);
+const mwd = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.6, 12), dach); mwd.position.y = 2.7; mysia.add(mwd);
+mysia.scale.setScalar(0.5); mysia.position.copy(P(18.36, 52.7)); scene.add(mysia);
+
+// Warszawa: chata rybaka i lodka na Wisle
+const rybak = new THREE.Group();
+const chata = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.4, 0.45), drewno); chata.position.y = 0.2; rybak.add(chata);
+const chataD = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.4, 4), strzecha); chataD.position.y = 0.6; chataD.rotation.y = Math.PI / 4; rybak.add(chataD);
+rybak.scale.setScalar(0.7); rybak.position.copy(P(21.01 + 0.2, 52.23 + 0.08)); scene.add(rybak);
+const lodka = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.14, 0.25), drewno);
+lodka.position.copy(P(21.03 - 0.05, 52.32, 0.25)); scene.add(lodka);
+
+// Krakow: wzgorze wawelskie, zamek i smok
+const wawel = new THREE.Group();
+const wzg = new THREE.Mesh(new THREE.SphereGeometry(1.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat({ color: 0x9a8a62 })); wzg.scale.y = 0.55; wawel.add(wzg);
+const zamek = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.5, 0.7), mat({ color: 0xd9cdb4 })); zamek.position.y = 0.85; wawel.add(zamek);
+const zd = new THREE.Mesh(new THREE.ConeGeometry(0.65, 0.4, 4), cegla); zd.position.y = 1.3; zd.rotation.y = Math.PI / 4; wawel.add(zd);
+wawel.scale.setScalar(0.6); wawel.position.copy(P(19.86, 50.08)); scene.add(wawel);
+const smok = new THREE.Group();
+const ziel = mat({ color: 0x2f8f3a });
+const cialo = new THREE.Mesh(new THREE.SphereGeometry(0.3, 10, 8), ziel); cialo.scale.set(1.8, 0.9, 1); smok.add(cialo);
+const szyja = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 0.6, 8), ziel); szyja.position.set(0.55, 0.3, 0); szyja.rotation.z = -0.7; smok.add(szyja);
+const glowa = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 0.22), ziel); glowa.position.set(0.82, 0.55, 0); smok.add(glowa);
+const ogon = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.9, 8), ziel); ogon.position.set(-0.85, 0.05, 0); ogon.rotation.z = Math.PI / 2; smok.add(ogon);
+const skrzydlo = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.7), mat({ color: 0x1f6b2a })); skrzydlo.position.set(0, 0.35, 0.35); skrzydlo.rotation.x = -0.5; smok.add(skrzydlo);
+const skrzydlo2 = skrzydlo.clone(); skrzydlo2.position.z = -0.35; skrzydlo2.rotation.x = 0.5; smok.add(skrzydlo2);
+smok.scale.setScalar(0.6); smok.position.copy(P(19.77, 50.07, 0.2)); smok.rotation.y = 0.6; scene.add(smok);
+
+// ---------- pinezki legend (klik = krok tej legendy) ----------
+const PINY = {
+  gniezno: { tekst: '🦅 Lech', pos: P(MIASTA.gniezno[0] - 0.15, MIASTA.gniezno[1], 2.9) },
+  kruszwica: { tekst: '🐭 Piast i Popiel', pos: P(MIASTA.kruszwica[0] + 0.35, MIASTA.kruszwica[1] + 0.12, 2.4) },
+  warszawa: { tekst: '🧜‍♀️ Wars i Sawa', pos: P(...MIASTA.warszawa, 2.0) },
+  krakow: { tekst: '🐉 Krak i smok', pos: P(...MIASTA.krakow, 2.4) },
+};
+for (const [id, pin] of Object.entries(PINY)) {
+  pin.lab = label(pin.tekst, 'pin', pin.pos);
+  pin.lab.element.addEventListener('click', () => ustawKrok(KROKI.findIndex((k) => k.pin === id)));
+}
+// dzisiejsze miasta
+const DZIS = [
+  ['gniezno', 'Gniezno<small>pierwsza stolica</small>', 2.6, 0.2, 0.15], ['poznan', 'Poznań', 2.2, -0.45, -0.1],
+  ['warszawa', 'Warszawa<small>stolica Polski</small>', 2.2], ['krakow', 'Kraków<small>dawna stolica</small>', 2.6],
+].map(([id, t, dy, dlon = 0, dlat = 0]) => label(t, 'miasto', P(MIASTA[id][0] + dlon, MIASTA[id][1] + dlat, dy), true));
+const domy = new THREE.Group();
+for (const [id, [lo, la]] of Object.entries(MIASTA)) {
+  const ile = id === 'warszawa' ? 9 : id === 'krakow' ? 7 : 4;
+  for (let i = 0; i < ile; i++) {
+    const a = (i / ile) * Math.PI * 2, r = 0.9 + (i % 2) * 0.5;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4 + (i % 3) * 0.35, 0.4), mat({ color: 0xb8b2a6 }));
+    const p = P(lo, la); b.position.set(p.x + Math.cos(a) * r, p.y + b.geometry.parameters.height / 2, p.z + Math.sin(a) * r); domy.add(b);
+  }
+}
+scene.add(domy);
+
+// ---------- kroki ----------
+const KAM = {
+  wide: { pos: [-4, 88, 74], tgt: [-2, 0, 4] },
+  top: { pos: [-2, 125, 1], tgt: [-2, 0, 0] },
+};
+function kamera(lon, lat, odl, kat = 0.85, azym = 0) {
+  const t = P(lon, lat);
+  return { pos: [t.x + Math.sin(azym) * odl * Math.cos(kat), t.y + odl * Math.sin(kat), t.z + Math.cos(azym) * odl * Math.cos(kat)], tgt: [t.x, t.y, t.z] };
+}
+const KROKI = [
+  { t: 'Zanim powstała Polska', o: 'Ponad tysiąc lat temu na tych ziemiach nie było jednego państwa. Mieszkały tu plemiona słowiańskie: każde miało swój kawałek ziemi i swojego wodza. Dookoła ciągnęła się wielka puszcza.', pyt: 'Które plemiona widzicie na mapie? Gdzie mieszkały?', kam: 'wide', plemiona: true },
+  { t: 'Polanie rosną w siłę', o: 'Polanie mieszkali nad Wartą, tam gdzie dziś są Gniezno i Poznań. Ich wodzowie z czasem zaczęli rządzić także innymi plemionami. Tak rodziło się państwo, które od Polan wzięło nazwę: Polska.', pyt: 'Od jakiego słowa może pochodzić nazwa Polan?', kam: kamera(17.3, 52.3, 28, 0.95), plemiona: true, polanie: true, grody: ['gniezno', 'poznan'] },
+  { t: 'Gniezno - legenda o Lechu', o: 'Według legendy Lech zobaczył na wielkim dębie gniazdo, nad którym krążył biały orzeł. Postanowił zostać i zbudować tu gród. Od gniazda nazwał go Gnieznem, a białego orła wybrał na swój znak.', pyt: 'Gdzie dziś widzimy białego orła?', kam: kamera(17.65, 52.5, 13, 0.62, 0.5), pin: 'gniezno', grody: ['gniezno'] },
+  { t: 'Kruszwica - legenda o Piaście', o: 'Nad jeziorem Gopło stał gród okrutnego księcia Popiela. Skromny Piast ugościł wędrowców, których Popiel przegonił. Według legendy Popiela zjadły myszy w wieży nad jeziorem, a nowym władcą wybrano Piasta.', pyt: 'Dlaczego ludzie woleli Piasta niż Popiela?', kam: kamera(18.3, 52.6, 13, 0.62, -0.4), pin: 'kruszwica', grody: ['kruszwica'] },
+  { t: 'Warszawa - Wars i Sawa', o: 'Nad Wisłą rybak Wars spotkał syrenę Sawę. Pokochali się i zamieszkali nad rzeką. Ludzie mówili, że idą do Warsa i Sawy. Tak, według legendy, powstała nazwa Warszawa.', pyt: 'Jaki znak ma dziś herb Warszawy?', kam: kamera(21.05, 52.25, 12, 0.62, 0.3), pin: 'warszawa', grody: ['warszawa'] },
+  { t: 'Kraków - Krak i smok', o: 'Na wzgórzu Wawel nad Wisłą stał gród księcia Kraka. W jaskini pod wzgórzem zamieszkał smok. Pokonano go podstępem: zjadł barana wypchanego siarką i pił wodę z Wisły, aż pękł.', pyt: 'Od czyjego imienia wzięła się nazwa Krakowa?', kam: kamera(20.05, 50.0, 12, 0.6, 0.6), pin: 'krakow', grody: ['krakow'] },
+  { t: 'Legendy na mapie', o: 'Każda legenda ma swoje prawdziwe miejsce. To właśnie odróżnia legendę od baśni, która dzieje się „za górami, za lasami”. Kliknijcie pinezkę, żeby wrócić do legendy.', pyt: 'Która legenda wyjaśnia nazwę miasta? A która znak w godle?', kam: kamera(19.2, 50.55, 60, 1.08), wszystkiePiny: true, grody: ['gniezno', 'poznan', 'kruszwica', 'warszawa', 'krakow'] },
+  { t: 'Dziś', o: 'Grody urosły w miasta. Gniezno było pierwszą stolicą Polski, potem stolicą był Kraków, a dziś jest nią Warszawa. Puszcza się skurczyła, ale rzeki płyną tak jak dawniej.', pyt: 'W którym z tych miast byliście?', kam: 'wide', dzis: true },
+];
+
+let krok = 0, kamAnim = null, zGory = false, napisyWl = true;
+// ?od=1&do=3 - lekcja pokazuje tylko swoje kroki (41: plemiona i Gniezno, 42: Kruszwica...)
+const parametry = new URLSearchParams(location.search);
+const OD = Math.max(1, parseInt(parametry.get('od') || '1', 10)) - 1;
+const DO = Math.min(KROKI.length, parseInt(parametry.get('do') || String(KROKI.length), 10)) - 1;
+const plamaCel = new Map();
+function ustawKrok(k, natychmiast = false) {
+  krok = Math.max(OD, Math.min(DO, k));
+  const K = KROKI[krok];
+  for (const pl of PLEMIONA) {
+    const widac0 = !!K.plemiona && (!K.polanie || pl.id === 'polanie');
+    if (natychmiast) pl.plama.material.opacity = widac0 ? (K.polanie ? 0.5 : 0.32) : 0;
+    const widac = !!K.plemiona && (!K.polanie || pl.id === 'polanie');
+    plamaCel.set(pl, widac ? (K.polanie ? 0.5 : 0.32) : 0);
+    pl.lab.visible = !!K.plemiona && (!K.polanie || pl.id === 'polanie');
+  }
+  for (const [id, g] of Object.entries(GRODY)) g.visible = !K.dzis && (!K.grody || K.grody.includes(id) || !!K.wszystkiePiny);
+  for (const [id, l] of Object.entries(grodLab)) l.visible = !K.dzis && !K.pin && !!K.grody && K.grody.includes(id);
+  for (const [id, pin] of Object.entries(PINY)) {
+    pin.lab.visible = !K.dzis && (!!K.wszystkiePiny || K.pin === id);
+    pin.lab.element.classList.toggle('akt', K.pin === id);
+  }
+  DZIS.forEach((l) => (l.visible = !!K.dzis));
+  domy.visible = !!K.dzis;
+  drzewa.count = K.dzis ? Math.floor(n * 0.45) : n;
+  goploLab.visible = K.pin === 'kruszwica';
+  document.body.classList.toggle('bez-napisow', !napisyWl);
+  idzKamera(zGory ? 'top' : K.kam, natychmiast);
+  const op = document.getElementById('opis');
+  op.querySelector('.krok').textContent = `Krok ${krok - OD + 1} z ${DO - OD + 1}`;
+  op.querySelector('h1').textContent = K.t;
+  op.querySelector('p').textContent = K.o;
+  op.querySelector('.pytanie').textContent = K.pyt || '';
+  document.getElementById('wstecz').disabled = krok === OD;
+  document.getElementById('dalej').disabled = krok === DO;
+  parametry.set('krok', krok + 1);
+  try { history.replaceState(null, '', `?${parametry}`); } catch (e) { /* file:// */ }
+  if (window.parent !== window) window.parent.postMessage({ typ: 'slajd-stan', krok: krok - OD, ile: DO - OD + 1 }, '*');
+}
+function idzKamera(k, natychmiast) {
+  const kk = typeof k === 'string' ? KAM[k] : k;
+  const pos = new THREE.Vector3(...kk.pos), tgt = new THREE.Vector3(...kk.tgt);
+  if (natychmiast) { camera.position.copy(pos); controls.target.copy(tgt); controls.update(); kamAnim = null; return; }
+  kamAnim = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, start: performance.now() };
+}
+
+// ---------- petla ----------
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const srodekDebu = dab.position.clone().add(new THREE.Vector3(0, 2.0, 0));
+orzel.scale.setScalar(0.6);
+function klatka(now) {
+  requestAnimationFrame(klatka);
+  for (const pl of PLEMIONA) { const c = plamaCel.get(pl) ?? 0; pl.plama.material.opacity += (c - pl.plama.material.opacity) * 0.08; pl.plama.visible = pl.plama.material.opacity > 0.01; }
+  // orzel krazy nad debem
+  const a = now / 1400;
+  orzel.position.set(srodekDebu.x + Math.cos(a) * 0.8, srodekDebu.y + Math.sin(a * 2) * 0.1, srodekDebu.z + Math.sin(a) * 0.8);
+  orzel.rotation.y = -a; orzel.rotation.z = 0.35;
+  const mach = Math.sin(now / 160) * 0.35; skrzL.rotation.z = mach; skrzP.rotation.z = -mach;
+  const legenda = (id) => KROKI[krok].pin === id || !!KROKI[krok].wszystkiePiny;
+  orzel.visible = dab.visible = legenda('gniezno'); mysia.visible = legenda('kruszwica');
+  // smok oddycha, lodka kolysze sie
+  smok.scale.setScalar(0.6 * (1 + Math.sin(now / 500) * 0.04)); smok.visible = legenda('krakow');
+  lodka.rotation.z = Math.sin(now / 700) * 0.12; rybak.visible = lodka.visible = legenda('warszawa');
+  if (kamAnim) {
+    const t = ease(Math.min(1, (now - kamAnim.start) / 1800));
+    camera.position.lerpVectors(kamAnim.p0, kamAnim.p1, t); controls.target.lerpVectors(kamAnim.t0, kamAnim.t1, t);
+    if (t >= 1) kamAnim = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  css.render(scene, camera);
+}
+
+// ---------- sterowanie ----------
+const dalej = () => ustawKrok(krok + 1), wstecz = () => ustawKrok(krok - 1);
+document.getElementById('dalej').onclick = dalej;
+document.getElementById('wstecz').onclick = wstecz;
+const przelaczZGory = () => { zGory = !zGory; document.getElementById('zgory').classList.toggle('wl', zGory); idzKamera(zGory ? 'top' : KROKI[krok].kam); };
+const przelaczNapisy = () => { napisyWl = !napisyWl; document.getElementById('nap').classList.toggle('wl', !napisyWl); document.body.classList.toggle('bez-napisow', !napisyWl); };
+const przelaczTekst = () => { document.body.classList.toggle('bez-opisu'); document.getElementById('tekst').classList.toggle('wl', document.body.classList.contains('bez-opisu')); };
+document.getElementById('zgory').onclick = przelaczZGory;
+document.getElementById('nap').onclick = przelaczNapisy;
+document.getElementById('tekst').onclick = przelaczTekst;
+// W slajdzie apki (ramka): apka przysyla kroki, a strzalka poza pierwszy/ostatni
+// krok wraca do apki i zmienia slajd (EmbedSlideView).
+const wRamce = window.parent !== window;
+window.addEventListener('message', (e) => {
+  if (e.source !== window.parent || !e.data || e.data.typ !== 'slajd-krok') return;
+  e.data.kierunek > 0 ? dalej() : wstecz();
+});
+const doApki = (key) => { if (wRamce) window.parent.postMessage({ typ: 'slajd-klawisz', key }, '*'); };
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); krok === DO ? doApki(e.key) : dalej(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); krok === OD ? doApki(e.key) : wstecz(); }
+  else if (e.key === 'p' || e.key === 'P') przelaczZGory();
+  else if (e.key === 'n' || e.key === 'N') przelaczNapisy();
+  else if (e.key === 't' || e.key === 'T') przelaczTekst();
+});
+
+const start = parseInt(parametry.get('krok') || String(OD + 1), 10) - 1;
+ustawKrok(start, true);
+requestAnimationFrame(klatka);
+window.__mapa = { ustawKrok, KROKI };
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Wiersz składa się z linijek. Jedna linijka wiersza to wers. Kilka wersów razem tworzy strofę, czyli zwrotkę. Strofy oddziela odstęp. Spójrzcie na wierszyk o zimowym boisku. Ma dwie strofy. W każdej są cztery wersy.

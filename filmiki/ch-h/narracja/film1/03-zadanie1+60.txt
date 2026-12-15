@@ -1,0 +1,1 @@
+Zadanie pierwsze. Do każdego wyrazu podaj wyraz z tej samej rodziny, który sprawdza pisownię. Masz minutę. Jeśli potrzebujesz więcej czasu, zatrzymaj film. Start!

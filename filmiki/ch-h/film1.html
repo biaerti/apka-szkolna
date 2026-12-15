@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Pisownia ch i h - klasa 4</title>
+<link rel="stylesheet" href="wspolne.css">
+<style>
+/* Wygenerowane przez filmiki/kl5d3/zbuduj.py ze scenariusz.py - poprawki rob w scenariuszu. */
+:root { --ak: #C2410C; }
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scena intro" data-id="01-intro"><div class="male zjaw" data-t="0">Klasa 4 · Rozdział IV · Nasze korzenie</div><div class="emo pop" data-t="0.3">🐹🏖️✍️</div><div class="tytul pop" data-t="0.6">Pisownia ch i h</div><div class="grupy"><span class="chip pop" data-slowo="chomiku">🐹 chomik</span><span class="chip pop" data-slowo="hamaku">🏖️ hamak</span><span class="chip pop" data-slowo="zasady">🧠 zasady</span></div><div class="zapowiedz pop" data-slowo="zadania">✏️ 3 zadania · 🗣️ odpowiadamy na głos</div></section>
+<section class="scena" data-id="02-wymiana"><span class="czesc c1 zjaw" data-t="0">1 · WYMIANA</span><h2 class="naglowek wjazd-dol" data-t="0">Sprawdź w rodzinie! 🔄</h2><div class="rzad"><div class="karta pop" data-slowo="muszka" style="border-color:var(--niebieski);"><div class="nazwa" style="color:var(--niebieski)"><span style="color:var(--niebieski)">ch</span> ➜ sz</div><div class="opis">mu<span style="color:var(--niebieski)">ch</span>a ➜ mu<b>sz</b>ka<br>ci<span style="color:var(--niebieski)">ch</span>y ➜ ci<b>sz</b>ej</div></div><div class="karta pop" data-slowo="waga" style="border-color:#EA580C;"><div class="nazwa" style="color:#EA580C"><span style="color:#EA580C">h</span> ➜ g, ż</div><div class="opis">wa<span style="color:#EA580C">h</span>ać ➜ wa<b>g</b>a<br>dru<span style="color:#EA580C">h</span> ➜ dru<b>ż</b>yna</div></div></div></section>
+<section class="scena zadanie" data-id="03-zadanie1+60"><span class="czesc c1">1 · WYMIANA</span><div><span class="badge pop" data-t="0">ZADANIE 1 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Podaj wyraz, który sprawdza pisownię.</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="wyrazu"><span class="nr">1</span>u<span style="color:var(--niebieski)">ch</span>o ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="wyrazu" data-po="0.2"><span class="nr">2</span>pastu<span style="color:var(--niebieski)">ch</span> ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="wyrazu" data-po="0.4"><span class="nr">3</span>kożu<span style="color:var(--niebieski)">ch</span> ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="wyrazu" data-po="0.6"><span class="nr">4</span>ci<span style="color:var(--niebieski)">ch</span>utko ➜ <span class="luka"></span></div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="04-odpowiedz1"><span class="czesc c1">1 · WYMIANA</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Podaj wyraz, który sprawdza pisownię.</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="uszko"><span class="nr">1</span>u<span style="color:var(--niebieski)">ch</span>o ➜ <b class="wpis o-wpis o-razem">uszko</b></div><div class="linia" data-slowo="pastuszek"><span class="nr">2</span>pastu<span style="color:var(--niebieski)">ch</span> ➜ <b class="wpis o-wpis o-razem">pastuszek</b></div><div class="linia" data-slowo="kożuszek"><span class="nr">3</span>kożu<span style="color:var(--niebieski)">ch</span> ➜ <b class="wpis o-wpis o-razem">kożuszek</b></div><div class="linia" data-slowo="ciszej"><span class="nr">4</span>ci<span style="color:var(--niebieski)">ch</span>utko ➜ <b class="wpis o-wpis o-razem">ciszej</b></div></div></section>
+<section class="scena" data-id="05-miejsca"><span class="czesc c2 zjaw" data-t="0">2 · GDZIE CE HA?</span><h2 class="naglowek wjazd-dol" data-t="0">Gdzie zawsze <span style="color:var(--niebieski)">ch</span>? 📍</h2><div class="lista" style="width:1000px"><div class="linia pop" data-slowo="końcu">🔚 na końcu wyrazu: da<span style="color:var(--niebieski)">ch</span>, ru<span style="color:var(--niebieski)">ch</span>, orze<span style="color:var(--niebieski)">ch</span> · wyjątek: dru<span style="color:#EA580C">h</span></div><div class="linia pop" data-slowo="końcówkach">📚 w końcówkach: o kota<span style="color:var(--niebieski)">ch</span>, w doma<span style="color:var(--niebieski)">ch</span>, ty<span style="color:var(--niebieski)">ch</span>, moi<span style="color:var(--niebieski)">ch</span></div><div class="linia pop" data-slowo="schody">🪜 po s: s<span style="color:var(--niebieski)">ch</span>ody, s<span style="color:var(--niebieski)">ch</span>ab, s<span style="color:var(--niebieski)">ch</span>ronisko</div><div class="linia pop" data-slowo="zhańbić">⚡ po z: z<span style="color:#EA580C">h</span>ańbić (bo <span style="color:#EA580C">h</span>ańba)</div></div></section>
+<section class="scena zadanie" data-id="06-zadanie2+60"><span class="czesc c2">2 · GDZIE CE HA?</span><div><span class="badge pop" data-t="0">ZADANIE 2 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">ch czy h?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="wyrazie"><span class="nr">1</span>zapa<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span></div><div class="linia pop" data-slowo="wyrazie" data-po="0.2"><span class="nr">2</span>s<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>ronisko</div><div class="linia pop" data-slowo="wyrazie" data-po="0.4"><span class="nr">3</span>w lasa<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span></div><div class="linia pop" data-slowo="wyrazie" data-po="0.6"><span class="nr">4</span>mu<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>omor</div><div class="linia pop" data-slowo="wyrazie" data-po="0.8"><span class="nr">5</span>ru<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span></div><div class="linia pop" data-slowo="wyrazie" data-po="1.0"><span class="nr">6</span>dru<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span></div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="07-odpowiedz2"><span class="czesc c2">2 · GDZIE CE HA?</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">ch czy h?</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="Zapach"><span class="nr">1</span>zapa<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span><span class="etyk o-znak o-razem" style="background:var(--niebieski)">na końcu</span></div><div class="linia" data-slowo="Schronisko"><span class="nr">2</span>s<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span>ronisko<span class="etyk o-znak o-razem" style="background:var(--niebieski)">po s</span></div><div class="linia" data-slowo="lasach"><span class="nr">3</span>w lasa<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span><span class="etyk o-znak o-razem" style="background:var(--niebieski)">końcówka</span></div><div class="linia" data-slowo="Muchomor"><span class="nr">4</span>mu<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span>omor<span class="etyk o-znak o-razem" style="background:var(--niebieski)">mucha - muszka</span></div><div class="linia" data-slowo="Ruch"><span class="nr">5</span>ru<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span><span class="etyk o-znak o-razem" style="background:var(--niebieski)">na końcu</span></div><div class="linia" data-slowo="druh"><span class="nr">6</span>dru<span class="wyb o-skresl o-razem">ch</span><span class="sl">/</span><span class="wyb o-podsw o-razem">h</span><span class="etyk o-znak o-razem" style="background:#EA580C">wyjątek!</span></div></div></section>
+<section class="scena" data-id="08-zapamietac"><span class="czesc c3 zjaw" data-t="0">3 · DO ZAPAMIĘTANIA</span><h2 class="naglowek wjazd-dol" data-t="0">Wyrazy do zapamiętania 🧠</h2><div class="rzad"><div class="karta pop" data-slowo="chleb" style="border-color:var(--niebieski);"><div class="emo">🍞</div><div class="nazwa" style="color:var(--niebieski)"><span style="color:var(--niebieski)">ch</span></div><div class="opis"><span style="color:var(--niebieski)">ch</span>leb · <span style="color:var(--niebieski)">ch</span>mura · <span style="color:var(--niebieski)">ch</span>łopiec · <span style="color:var(--niebieski)">ch</span>ory</div></div><div class="karta pop" data-slowo="herbata" style="border-color:#EA580C;"><div class="emo">🍵</div><div class="nazwa" style="color:#EA580C"><span style="color:#EA580C">h</span></div><div class="opis"><span style="color:#EA580C">h</span>erbata · <span style="color:#EA580C">h</span>ałas · <span style="color:#EA580C">h</span>ulajnoga · <span style="color:#EA580C">h</span>okej</div></div></div><div class="karta pop" data-slowo="Hipopotam" style="border-color:var(--ak);width:900px;margin:18px auto 0"><div class="nazwa" style="color:var(--ak)">🦛 <i>Hipopotam w hamaku herbatkę pije,<br>a chomik w chmurach chlebem się myje.</i></div></div></section>
+<section class="scena zadanie" data-id="09-zadanie3+60"><span class="czesc c3">3 · DO ZAPAMIĘTANIA</span><div><span class="badge pop" data-t="0">ZADANIE 3 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">ch czy h? Uzupełnij historyjkę.</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="historyjkę"><span class="nr">1</span>Zuzia jechała na <span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>ulajnodze.</div><div class="linia pop" data-slowo="historyjkę" data-po="0.2"><span class="nr">2</span>Nagle zebrały się <span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>mury.</div><div class="linia pop" data-slowo="historyjkę" data-po="0.4"><span class="nr">3</span>Schowała się w s<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>ronisku.</div><div class="linia pop" data-slowo="historyjkę" data-po="0.6"><span class="nr">4</span>Dostała tam gorącą <span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>erbatę.</div><div class="linia pop" data-slowo="historyjkę" data-po="0.8"><span class="nr">5</span>Po burzy w lasa<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span> pachniało grzybami.</div><div class="linia pop" data-slowo="historyjkę" data-po="1.0"><span class="nr">6</span>Na da<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>u schroniska siedział kot.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="10-odpowiedz3"><span class="czesc c3">3 · DO ZAPAMIĘTANIA</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">ch czy h? Uzupełnij historyjkę.</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="Hulajnoga"><span class="nr">1</span>Zuzia jechała na <span class="wyb o-skresl o-razem">ch</span><span class="sl">/</span><span class="wyb o-podsw o-razem">h</span>ulajnodze.</div><div class="linia" data-slowo="Chmury"><span class="nr">2</span>Nagle zebrały się <span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span>mury.</div><div class="linia" data-slowo="Schronisko"><span class="nr">3</span>Schowała się w s<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span>ronisku.</div><div class="linia" data-slowo="herbata"><span class="nr">4</span>Dostała tam gorącą <span class="wyb o-skresl o-razem">ch</span><span class="sl">/</span><span class="wyb o-podsw o-razem">h</span>erbatę.</div><div class="linia" data-slowo="lasach"><span class="nr">5</span>Po burzy w lasa<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span> pachniało grzybami.</div><div class="linia" data-slowo="dachu"><span class="nr">6</span>Na da<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span>u schroniska siedział kot.</div></div></section>
+<section class="scena zapamietaj" data-id="11-podsumowanie"><h2 class="naglowek pop" data-t="0">Zapamiętaj! 🧠</h2><div class="lista"><div class="linia pop" data-slowo="końcówkach"><span style="color:var(--niebieski)">ch</span>: wymiana na sz · na końcu · w końcówkach · po s</div><div class="linia pop" data-slowo="żet"><span style="color:#EA580C">h</span>: wymiana na g, ż · po z</div><div class="linia pop" data-slowo="zapamiętać">🧠 inne wyrazy zapamiętujemy: chleb, herbata</div></div><div><span class="chip brawo pop" data-slowo="brawo">Brawo! 🎉</span></div></section>
+<button id="playBtn">▶ Odtwórz</button>
+</div>
+<script>window.AUDIO_SRC = 'audio/film1-sciezka.mp3';</script>
+<script src="timeline-film1.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

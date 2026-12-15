@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildTextbook4, TEXTBOOK4_TOPIC_COUNT } from './textbook4';
 import { ROZDZIAL_2 } from './textbook4rozdzial2';
 import { ROZDZIAL_3 } from './textbook4rozdzial3';
+import { ROZDZIAL_4 } from './textbook4rozdzial4';
 import { LEKTURA_CHLOPCY } from './lekturaChlopcy';
 import { WYCHOWAWCZE } from './wychowawcze4';
 import { filmikById } from './filmiki';
@@ -23,7 +24,7 @@ describe('buildTextbook4', () => {
   it('kazda lekcja zaczyna sie zapisaniem tematu i konczy notatka do zeszytu', () => {
     const bundle = buildTextbook4('IV', ['4a']);
     // Rozdzial II ma wlasny format (klasa 5) - osobny test nizej.
-    const rozdzial1 = bundle.lessons.filter((l) => l.dzial !== ROZDZIAL_2 && l.dzial !== LEKTURA_CHLOPCY && l.dzial !== ROZDZIAL_3 && l.dzial !== WYCHOWAWCZE);
+    const rozdzial1 = bundle.lessons.filter((l) => l.dzial !== ROZDZIAL_2 && l.dzial !== LEKTURA_CHLOPCY && l.dzial !== ROZDZIAL_3 && l.dzial !== ROZDZIAL_4 && l.dzial !== WYCHOWAWCZE);
     expect(rozdzial1.slice(5).map((lesson) => lesson.title)).toEqual([
       '8. Dlaczego warto być sobą?',
       '9-10. Dzień tematyczny: Międzynarodowy Dzień Kropki',
@@ -79,7 +80,7 @@ describe('buildTextbook4', () => {
   it('kazdy temat ma notatke A5 i pytania do kola z odpowiedziami', () => {
     const bundle = buildTextbook4('IV', ['4a']);
     expect(bundle.questionSets).toHaveLength(TEXTBOOK4_TOPIC_COUNT);
-    for (const lesson of bundle.lessons.filter((l) => l.dzial !== ROZDZIAL_2 && l.dzial !== LEKTURA_CHLOPCY && l.dzial !== ROZDZIAL_3 && l.dzial !== WYCHOWAWCZE)) {
+    for (const lesson of bundle.lessons.filter((l) => l.dzial !== ROZDZIAL_2 && l.dzial !== LEKTURA_CHLOPCY && l.dzial !== ROZDZIAL_3 && l.dzial !== ROZDZIAL_4 && l.dzial !== WYCHOWAWCZE)) {
       expect(lesson.notebookNote).toBeTruthy();
     }
     for (const lesson of bundle.lessons) {
@@ -323,6 +324,23 @@ describe('buildTextbook4', () => {
     for (const lesson of bundle.lessons) {
       for (const s of lesson.slides) if (s.kind === 'recap' && s.questionSetId !== lesson.questionSetId) expect(wSets.has(s.questionSetId)).toBe(false);
     }
+  });
+
+  it('rozdzial IV: osobna zakladka, kolo z lekcji 40, film, karty i notatka na koniec', () => {
+    const bundle = buildTextbook4('IV', ['4a']);
+    const rozdzial4 = bundle.lessons.filter((l) => l.dzial === ROZDZIAL_4);
+    expect(rozdzial4.length).toBeGreaterThan(0);
+    const lekcja40 = bundle.lessons.find((l) => l.title.startsWith('40.'));
+    for (const lesson of rozdzial4) {
+      expect(lesson.slides[0].kind).toBe('topic');
+      expect(lesson.slides[lesson.slides.length - 1].kind).toBe('note');
+      for (const slide of lesson.slides) {
+        if (slide.kind === 'video') expect(filmikById(slide.videoId)).toBeTruthy();
+        if (slide.kind === 'cwiczenie') expect(cwiczenieById(slide.cwiczenieId)).toBeTruthy();
+      }
+    }
+    const kolo = rozdzial4[0].slides[1];
+    expect(kolo.kind === 'recap' && kolo.questionSetId).toBe(lekcja40?.questionSetId);
   });
 
   it('nie pokazuje materialu klasy czwartej w innym roczniku', () => {

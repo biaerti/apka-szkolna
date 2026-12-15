@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Prawa dziecka i Janusz Korczak - klasa 4</title>
+<link rel="stylesheet" href="wspolne.css">
+<style>
+/* Wygenerowane przez filmiki/kl5d3/zbuduj.py ze scenariusz.py - poprawki rob w scenariuszu. */
+:root { --ak: #047857; }
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scena intro" data-id="01-intro"><div class="male zjaw" data-t="0">Klasa 4 · Rozdział IV · Nasze korzenie</div><div class="emo pop" data-t="0.3">👧📜⚖️</div><div class="tytul pop" data-t="0.6">Prawa dziecka i Janusz Korczak</div><div class="grupy"><span class="chip pop" data-slowo="człowieku">👨‍⚕️ Janusz Korczak</span><span class="chip pop" data-slowo="prawa">📜 prawa dziecka</span><span class="chip pop" data-slowo="macie">⚖️ prawo i obowiązek</span></div><div class="zapowiedz pop" data-slowo="zadania">✏️ 3 zadania · 🗣️ odpowiadamy na głos</div></section>
+<section class="scena" data-id="02-korczak"><span class="czesc c1 zjaw" data-t="0">1 · JANUSZ KORCZAK</span><h2 class="naglowek wjazd-dol" data-t="0">Janusz Korczak 👨‍⚕️</h2><div class="rzad"><div class="karta pop" data-slowo="lekarzem" style="border-color:var(--ak);"><div class="emo">🩺</div><div class="nazwa" style="color:var(--ak)">lekarz</div><div class="opis">leczył biedne dzieci za darmo</div></div><div class="karta pop" data-slowo="pisarzem" style="border-color:var(--ak);"><div class="emo">📖</div><div class="nazwa" style="color:var(--ak)">pisarz</div><div class="opis">„Król Maciuś Pierwszy”</div></div><div class="karta pop" data-slowo="Prowadził" style="border-color:var(--ak);"><div class="emo">🏠</div><div class="nazwa" style="color:var(--ak)">dom dla dzieci</div><div class="opis">sąd koleżeński, gazetka</div></div></div><div class="karta pop" data-slowo="ludzie" style="border-color:var(--ak);width:960px;margin:18px auto 0"><div class="emo">💬</div><div class="nazwa" style="color:var(--ak)">„Nie ma dzieci, są ludzie.”</div><div class="opis">dziecko jest tak samo ważnym człowiekiem jak dorosły</div></div></section>
+<section class="scena" data-id="03-cechy"><span class="czesc c1 zjaw" data-t="0">1 · JANUSZ KORCZAK</span><h2 class="naglowek wjazd-dol" data-t="0">Jaki był Korczak? 💚</h2><div class="rzad"><div class="karta pop" data-slowo="empatię" style="border-color:var(--fiolet);"><div class="emo">🫶</div><div class="nazwa" style="color:var(--fiolet)">empatia</div><div class="opis">wczuwam się w uczucia innych</div></div><div class="karta pop" data-slowo="cierpliwy" style="border-color:var(--niebieski);"><div class="emo">⏳</div><div class="nazwa" style="color:var(--niebieski)">cierpliwość</div><div class="opis">spokój mimo trudności</div></div><div class="karta pop" data-slowo="altruistą" style="border-color:var(--zielony);"><div class="emo">🎁</div><div class="nazwa" style="color:var(--zielony)">altruizm</div><div class="opis">pomagam za darmo</div></div></div></section>
+<section class="scena zadanie" data-id="04-zadanie1+60"><span class="czesc c1">1 · JANUSZ KORCZAK</span><div><span class="badge pop" data-t="0">ZADANIE 1 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Empatia, cierpliwość czy altruizm?</div><div class="opcje"><span class="chip pop" data-slowo="zachowania" style="background:var(--fiolet)">🫶 empatia</span><span class="chip pop" data-slowo="zachowania" data-po="0.25" style="background:var(--niebieski)">⏳ cierpliwość</span><span class="chip pop" data-slowo="zachowania" data-po="0.5" style="background:var(--zielony)">🎁 altruizm</span></div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="zachowania"><span class="nr">1</span>Maja widzi, że koleżanka jest smutna, i rozumie, co ona czuje.</div><div class="linia pop" data-slowo="zachowania" data-po="0.2"><span class="nr">2</span>Tata tłumaczy Kubie zadanie piąty raz i wciąż jest spokojny.</div><div class="linia pop" data-slowo="zachowania" data-po="0.4"><span class="nr">3</span>Pan Adam w każdą sobotę za darmo uczy dzieci gry w szachy.</div><div class="linia pop" data-slowo="zachowania" data-po="0.6"><span class="nr">4</span>Pani Ewa spokojnie czeka, aż Staś dokończy zdanie.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="05-odpowiedz1"><span class="czesc c1">1 · JANUSZ KORCZAK</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Empatia, cierpliwość czy altruizm?</div><div class="opcje"><span class="chip" style="background:var(--fiolet)">🫶 empatia</span><span class="chip" style="background:var(--niebieski)">⏳ cierpliwość</span><span class="chip" style="background:var(--zielony)">🎁 altruizm</span></div><div class="lista" style="width:1140px"><div class="linia" data-slowo="Maja"><span class="nr">1</span>Maja widzi, że koleżanka jest smutna, i rozumie, co ona czuje.<span class="etyk o-znak o-razem" style="background:var(--fiolet)">empatia</span></div><div class="linia" data-slowo="piąty"><span class="nr">2</span>Tata tłumaczy Kubie zadanie piąty raz i wciąż jest spokojny.<span class="etyk o-znak o-razem" style="background:var(--niebieski)">cierpliwość</span></div><div class="linia" data-slowo="Adam"><span class="nr">3</span>Pan Adam w każdą sobotę za darmo uczy dzieci gry w szachy.<span class="etyk o-znak o-razem" style="background:var(--zielony)">altruizm</span></div><div class="linia" data-slowo="Ewa"><span class="nr">4</span>Pani Ewa spokojnie czeka, aż Staś dokończy zdanie.<span class="etyk o-znak o-razem" style="background:var(--niebieski)">cierpliwość</span></div></div></section>
+<section class="scena" data-id="06-konwencja"><span class="czesc c2 zjaw" data-t="0">2 · PRAWA DZIECKA</span><h2 class="naglowek wjazd-dol" data-t="0">Konwencja o prawach dziecka 📜</h2><div class="chipy"><span class="chip pop" data-slowo="listopada" style="background:var(--ak)">📅 20 listopada 1989</span><span class="chip pop" data-slowo="Polska" style="background:var(--ak)">🇵🇱 pomysł Polski</span></div><div class="siatka" style="width:1080px;grid-template-columns:1fr 1fr 1fr"><div class="karta pop" data-slowo="zdrowotnej" style="border-color:var(--zielony);"><div class="emo">🩺</div><div class="nazwa" style="color:var(--zielony)">zdrowie</div></div><div class="karta pop" data-slowo="nauki" style="border-color:var(--zielony);"><div class="emo">📚</div><div class="nazwa" style="color:var(--zielony)">nauka</div></div><div class="karta pop" data-slowo="zabawy" style="border-color:var(--zielony);"><div class="emo">⚽</div><div class="nazwa" style="color:var(--zielony)">odpoczynek i zabawa</div></div><div class="karta pop" data-slowo="równego" style="border-color:var(--zielony);"><div class="emo">🤝</div><div class="nazwa" style="color:var(--zielony)">równe traktowanie</div></div><div class="karta pop" data-slowo="zdania" style="border-color:var(--zielony);"><div class="emo">💬</div><div class="nazwa" style="color:var(--zielony)">własne zdanie</div></div><div class="karta pop" data-slowo="przemocą" style="border-color:var(--zielony);"><div class="emo">🛡️</div><div class="nazwa" style="color:var(--zielony)">ochrona przed przemocą</div></div></div></section>
+<section class="scena zadanie" data-id="07-zadanie2+60"><span class="czesc c2">2 · PRAWA DZIECKA</span><div><span class="badge pop" data-t="0">ZADANIE 2 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Które prawo dziecka?</div><div class="opcje"><span class="chip pop" data-slowo="sytuacji">🩺 zdrowie</span><span class="chip pop" data-slowo="sytuacji" data-po="0.25">📚 nauka</span><span class="chip pop" data-slowo="sytuacji" data-po="0.5">⚽ zabawa</span><span class="chip pop" data-slowo="sytuacji" data-po="0.75">🤝 równe traktowanie</span><span class="chip pop" data-slowo="sytuacji" data-po="1.0">💬 własne zdanie</span><span class="chip pop" data-slowo="sytuacji" data-po="1.25">🛡️ ochrona</span></div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="sytuacji"><span class="nr">1</span>Lekarz bada chorego Antka.</div><div class="linia pop" data-slowo="sytuacji" data-po="0.2"><span class="nr">2</span>Rodzice pytają Zuzię, na jakie zajęcia chce chodzić.</div><div class="linia pop" data-slowo="sytuacji" data-po="0.4"><span class="nr">3</span>W drużynie grają razem dzieci z różnych krajów.</div><div class="linia pop" data-slowo="sytuacji" data-po="0.6"><span class="nr">4</span>Po lekcjach Kacper ma czas, żeby pograć w piłkę.</div><div class="linia pop" data-slowo="sytuacji" data-po="0.8"><span class="nr">5</span>Nauczyciel broni ucznia, którego biją starsi.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="08-odpowiedz2"><span class="czesc c2">2 · PRAWA DZIECKA</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Które prawo dziecka?</div><div class="opcje"><span class="chip">🩺 zdrowie</span><span class="chip">📚 nauka</span><span class="chip">⚽ zabawa</span><span class="chip">🤝 równe traktowanie</span><span class="chip">💬 własne zdanie</span><span class="chip">🛡️ ochrona</span></div><div class="lista" style="width:1140px"><div class="linia" data-slowo="Antka"><span class="nr">1</span>Lekarz bada chorego Antka.<span class="etyk o-znak o-razem">zdrowie</span></div><div class="linia" data-slowo="Zuzia"><span class="nr">2</span>Rodzice pytają Zuzię, na jakie zajęcia chce chodzić.<span class="etyk o-znak o-razem">własne zdanie</span></div><div class="linia" data-slowo="krajów"><span class="nr">3</span>W drużynie grają razem dzieci z różnych krajów.<span class="etyk o-znak o-razem">równe traktowanie</span></div><div class="linia" data-slowo="Kacper"><span class="nr">4</span>Po lekcjach Kacper ma czas, żeby pograć w piłkę.<span class="etyk o-znak o-razem">zabawa i odpoczynek</span></div><div class="linia" data-slowo="broni"><span class="nr">5</span>Nauczyciel broni ucznia, którego biją starsi.<span class="etyk o-znak o-razem">ochrona przed przemocą</span></div></div></section>
+<section class="scena" data-id="09-obowiazki"><span class="czesc c3 zjaw" data-t="0">3 · PRAWO I OBOWIĄZEK</span><h2 class="naglowek wjazd-dol" data-t="0">Prawo i obowiązek ⚖️</h2><table class="tab" style="width:900px"><tr><th>prawo</th><th>obowiązek</th></tr><tr class="zjaw" data-slowo="nauki"><td>📚 do nauki</td><td>🎒 chodzę do szkoły</td></tr><tr class="zjaw" data-slowo="szanować"><td>💬 do własnego zdania</td><td>👂 szanuję zdanie innych</td></tr></table><div class="karta pop" data-slowo="kończą" style="border-color:var(--ak);width:960px;margin:18px auto 0"><div class="emo">🚧</div><div class="nazwa" style="color:var(--ak)">Moje prawa kończą się tam, gdzie zaczynają się prawa innych.</div></div></section>
+<section class="scena zadanie" data-id="10-zadanie3+60"><span class="czesc c3">3 · PRAWO I OBOWIĄZEK</span><div><span class="badge pop" data-t="0">ZADANIE 3 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Prawo czy obowiązek?</div><div class="opcje"><span class="chip pop" data-slowo="zdaniu" style="background:var(--zielony)">✅ prawo</span><span class="chip pop" data-slowo="zdaniu" data-po="0.25" style="background:var(--niebieski)">📌 obowiązek</span></div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="zdaniu"><span class="nr">1</span>Mówię, co myślę o planie wycieczki.</div><div class="linia pop" data-slowo="zdaniu" data-po="0.2"><span class="nr">2</span>Odrabiam zadanie domowe.</div><div class="linia pop" data-slowo="zdaniu" data-po="0.4"><span class="nr">3</span>W wakacje odpoczywam.</div><div class="linia pop" data-slowo="zdaniu" data-po="0.6"><span class="nr">4</span>Szanuję kolegów i koleżanki.</div><div class="linia pop" data-slowo="zdaniu" data-po="0.8"><span class="nr">5</span>Gdy jestem chory, idę do lekarza.</div><div class="linia pop" data-slowo="zdaniu" data-po="1.0"><span class="nr">6</span>Codziennie chodzę do szkoły.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="11-odpowiedz3"><span class="czesc c3">3 · PRAWO I OBOWIĄZEK</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Prawo czy obowiązek?</div><div class="opcje"><span class="chip" style="background:var(--zielony)">✅ prawo</span><span class="chip" style="background:var(--niebieski)">📌 obowiązek</span></div><div class="lista" style="width:1140px"><div class="linia" data-slowo="myślę"><span class="nr">1</span>Mówię, co myślę o planie wycieczki.<span class="etyk o-znak o-razem" style="background:var(--zielony)">prawo</span></div><div class="linia" data-slowo="domowe"><span class="nr">2</span>Odrabiam zadanie domowe.<span class="etyk o-znak o-razem" style="background:var(--niebieski)">obowiązek</span></div><div class="linia" data-slowo="wakacje"><span class="nr">3</span>W wakacje odpoczywam.<span class="etyk o-znak o-razem" style="background:var(--zielony)">prawo</span></div><div class="linia" data-slowo="Szacunek"><span class="nr">4</span>Szanuję kolegów i koleżanki.<span class="etyk o-znak o-razem" style="background:var(--niebieski)">obowiązek</span></div><div class="linia" data-slowo="lekarza"><span class="nr">5</span>Gdy jestem chory, idę do lekarza.<span class="etyk o-znak o-razem" style="background:var(--zielony)">prawo</span></div><div class="linia" data-slowo="chodzenie"><span class="nr">6</span>Codziennie chodzę do szkoły.<span class="etyk o-znak o-razem" style="background:var(--niebieski)">obowiązek</span></div></div></section>
+<section class="scena zapamietaj" data-id="12-podsumowanie"><h2 class="naglowek pop" data-t="0">Zapamiętaj! 🧠</h2><div class="lista"><div class="linia pop" data-slowo="Korczak">👨‍⚕️ Janusz Korczak: lekarz i pisarz · „Nie ma dzieci, są ludzie”</div><div class="linia pop" data-slowo="Konwencja">📜 Konwencja o prawach dziecka: 20 listopada 1989</div><div class="linia pop" data-slowo="zdrowia">🩺 📚 ⚽ 🤝 💬 🛡️ zdrowie, nauka, zabawa, równość, zdanie, ochrona</div><div class="linia pop" data-slowo="obowiązkami">⚖️ prawa idą w parze z obowiązkami</div></div><div><span class="chip brawo pop" data-slowo="brawo">Brawo! 🎉</span></div></section>
+<button id="playBtn">▶ Odtwórz</button>
+</div>
+<script>window.AUDIO_SRC = 'audio/film1-sciezka.mp3';</script>
+<script src="timeline-film1.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

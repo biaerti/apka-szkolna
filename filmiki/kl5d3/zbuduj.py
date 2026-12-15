@@ -28,6 +28,9 @@ FILMIKI = TU.parent
 WZOR = FILMIKI / "sprawozdanie"
 DZIAL = "Klasa 5 · Dział 3 · Ideały, autorytety, idole"
 PAUZA = 60
+ZAPOWIEDZ = "✏️ 3 zadania · 📓 zeszyt w gotowości!"
+KLASA = "klasa 5"
+# Scenariusz moze nadpisac DZIAL, ZAPOWIEDZ i KLASA (np. klasa 4: zadania ustnie, od 2026-11-19).
 
 
 # ---------------- klocki scenariusza ----------------
@@ -179,16 +182,16 @@ def _opcje(opcje, anim):
     return f'<div class="opcje">{"".join(cz)}</div>'
 
 
-def scena_html(s, sid, tytul, emo):
+def scena_html(s, sid, tytul, emo, dzial=None, zapowiedz=None):
     t = s["typ"]
     if t == "intro":
         ch = "".join(chip(tx, sl) for tx, sl in s["chipy"])
         return (f'<section class="scena intro" data-id="{sid}">'
-                f'<div class="male zjaw" data-t="0">{DZIAL}</div>'
+                f'<div class="male zjaw" data-t="0">{dzial or DZIAL}</div>'
                 f'<div class="emo pop" data-t="0.3">{s["emo"] or emo}</div>'
                 f'<div class="tytul pop" data-t="0.6">{tytul}</div>'
                 f'<div class="grupy">{ch}</div>'
-                f'<div class="zapowiedz pop"{_at(s["zap"])}>✏️ 3 zadania · 📓 zeszyt w gotowości!</div>'
+                f'<div class="zapowiedz pop"{_at(s["zap"])}>{zapowiedz or ZAPOWIEDZ}</div>'
                 f'</section>')
     if t == "teoria":
         nag = f'<h2 class="naglowek wjazd-dol" data-t="0">{s["naglowek"]}</h2>' if s["naglowek"] else ""
@@ -317,7 +320,7 @@ def skrypty(nazwa, port):
         if plik in ("generuj-audio.py", "podejrzyj.mjs", "renderuj.mjs"):
             tekst = tekst.replace("sprawozdanie", nazwa)
             tekst = re.sub(r"const PORT = \d+;", f"const PORT = {port};", tekst)
-        (cel / plik).write_text(tekst, encoding="utf-8")
+        (cel / plik).write_text(tekst, encoding="utf-8", newline="\n")
 
 
 def zbuduj(nazwa):
@@ -334,16 +337,17 @@ def zbuduj(nazwa):
         p = nar / f"{i}.txt"
         tekst = " ".join(s["narr"].split())
         if not p.exists() or p.read_text(encoding="utf-8").strip() != tekst:
-            p.write_text(tekst + "\n", encoding="utf-8")
+            p.write_text(tekst + "\n", encoding="utf-8", newline="\n")
         nowe.add(p.name)
     for zbedny in stare - nowe:
         (nar / zbedny).unlink()
-    body = "\n".join(scena_html(s, i, m.TYTUL, m.EMO) for s, i in zip(sceny, sid))
+    body = "\n".join(scena_html(s, i, m.TYTUL, m.EMO, getattr(m, "DZIAL", None), getattr(m, "ZAPOWIEDZ", None))
+                     for s, i in zip(sceny, sid))
     html = f"""<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>{m.TYTUL} - klasa 5</title>
+<title>{m.TYTUL} - {getattr(m, "KLASA", KLASA)}</title>
 <link rel="stylesheet" href="wspolne.css">
 <style>
 /* Wygenerowane przez filmiki/kl5d3/zbuduj.py ze scenariusz.py - poprawki rob w scenariuszu. */
@@ -363,7 +367,7 @@ def zbuduj(nazwa):
 </body>
 </html>
 """
-    (cel / "film1.html").write_text(html, encoding="utf-8")
+    (cel / "film1.html").write_text(html, encoding="utf-8", newline="\n")
     znaki = sum(len(" ".join(s["narr"].split())) for s in sceny)
     print(f"{nazwa}: {len(sceny)} scen, {znaki} znakow narracji (~{znaki / 13.5 / 60:.1f} min mowy + {3 * PAUZA // 60} min pauz)")
 
@@ -411,7 +415,7 @@ def szkic(nazwa):
         t += czas + sc.get("pauza", 0) + 0.9
     tl = {"sceny": sceny, "total": round(t + 0.6, 3), "szkic": True}
     (FILMIKI / nazwa / "timeline-film1.js").write_text(
-        "window.TIMELINE = " + json.dumps(tl, ensure_ascii=False) + ";\n", encoding="utf-8")
+        "window.TIMELINE = " + json.dumps(tl, ensure_ascii=False) + ";\n", encoding="utf-8", newline="\n")
     print(f"{nazwa}: szkic osi czasu {tl['total']:.0f} s")
 
 

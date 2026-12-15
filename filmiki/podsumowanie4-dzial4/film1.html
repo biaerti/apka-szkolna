@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Nasze korzenie - podsumowanie - klasa 4</title>
+<link rel="stylesheet" href="wspolne.css">
+<style>
+/* Wygenerowane przez filmiki/kl5d3/zbuduj.py ze scenariusz.py - poprawki rob w scenariuszu. */
+:root { --ak: #7C2D12; }
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scena intro" data-id="01-intro"><div class="male zjaw" data-t="0">Klasa 4 · Rozdział IV · Nasze korzenie</div><div class="emo pop" data-t="0.3">🐉🏰🇵🇱</div><div class="tytul pop" data-t="0.6">Nasze korzenie - podsumowanie</div><div class="grupy"><span class="chip pop" data-slowo="legendy">📜 legendy</span><span class="chip pop" data-slowo="symbole">🇵🇱 symbole</span><span class="chip pop" data-slowo="hymn">🎵 hymn</span><span class="chip pop" data-slowo="pisownię">✍️ ch i h</span></div><div class="zapowiedz pop" data-slowo="zadania">✏️ 3 zadania · 🗣️ odpowiadamy na głos</div></section>
+<section class="scena" data-id="02-krak"><span class="czesc c1 zjaw" data-t="0">1 · LEGENDA O KRAKU</span><h2 class="naglowek wjazd-dol" data-t="0">Smok spod Wawelu 🐉</h2><div class="lista" style="width:900px"><div class="linia pop" data-slowo="Wawel">🏰 gród księcia Kraka na Wawelu</div><div class="linia pop" data-slowo="smok">🐉 smok w jaskini porywa krowy i owce</div><div class="linia pop" data-slowo="barana">🐑 podstęp: baran wypchany siarką</div><div class="linia pop" data-slowo="pękł">💧 smok pije wodę z Wisły, aż pęka</div><div class="linia pop" data-slowo="kopiec">⛰️ kopiec Krakusa stoi do dziś</div></div></section>
+<section class="scena zadanie" data-id="03-zadanie1+60"><span class="czesc c1">1 · LEGENDA O KRAKU</span><div><span class="badge pop" data-t="0">ZADANIE 1 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Jaki to element legendy?</div><div class="opcje"><span class="chip pop" data-slowo="elementy" style="background:var(--zielony)">🐴 realistyczny</span><span class="chip pop" data-slowo="elementy" data-po="0.25" style="background:var(--fiolet)">✨ fantastyczny</span><span class="chip pop" data-slowo="elementy" data-po="0.5" style="background:var(--niebieski)">🏰 historyczny</span></div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="elementy"><span class="nr">1</span>Wzgórze Wawel nad Wisłą.</div><div class="linia pop" data-slowo="elementy" data-po="0.2"><span class="nr">2</span>Smok, którego nie przebije żadna broń.</div><div class="linia pop" data-slowo="elementy" data-po="0.4"><span class="nr">3</span>Baran wypchany siarką.</div><div class="linia pop" data-slowo="elementy" data-po="0.6"><span class="nr">4</span>Kopiec Krakusa w Krakowie.</div><div class="linia pop" data-slowo="elementy" data-po="0.8"><span class="nr">5</span>Smok pije wodę, aż pęka.</div><div class="linia pop" data-slowo="elementy" data-po="1.0"><span class="nr">6</span>Pasterze pilnują krów na łące.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="04-odpowiedz1"><span class="czesc c1">1 · LEGENDA O KRAKU</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Jaki to element legendy?</div><div class="opcje"><span class="chip" style="background:var(--zielony)">🐴 realistyczny</span><span class="chip" style="background:var(--fiolet)">✨ fantastyczny</span><span class="chip" style="background:var(--niebieski)">🏰 historyczny</span></div><div class="lista" style="width:1140px"><div class="linia" data-slowo="wzgórze"><span class="nr">1</span>Wzgórze Wawel nad Wisłą.<span class="etyk o-znak o-razem" style="background:var(--niebieski)">historyczny</span></div><div class="linia" data-slowo="broń"><span class="nr">2</span>Smok, którego nie przebije żadna broń.<span class="etyk o-znak o-razem" style="background:var(--fiolet)">fantastyczny</span></div><div class="linia" data-slowo="Baran"><span class="nr">3</span>Baran wypchany siarką.<span class="etyk o-znak o-razem" style="background:var(--zielony)">realistyczny</span></div><div class="linia" data-slowo="Kopiec"><span class="nr">4</span>Kopiec Krakusa w Krakowie.<span class="etyk o-znak o-razem" style="background:var(--niebieski)">historyczny</span></div><div class="linia" data-slowo="pęka"><span class="nr">5</span>Smok pije wodę, aż pęka.<span class="etyk o-znak o-razem" style="background:var(--fiolet)">fantastyczny</span></div><div class="linia" data-slowo="pasterze"><span class="nr">6</span>Pasterze pilnują krów na łące.<span class="etyk o-znak o-razem" style="background:var(--zielony)">realistyczny</span></div></div></section>
+<section class="scena" data-id="05-przeglad"><span class="czesc c2 zjaw" data-t="0">2 · POWTÓRKA</span><h2 class="naglowek wjazd-dol" data-t="0">Co już wiemy? 🧭</h2><div class="siatka" style="width:1060px"><div class="karta pop" data-slowo="komiksie" style="border-color:var(--ak);"><div class="emo">💬</div><div class="nazwa" style="color:var(--ak)">komiks</div><div class="opis">dymek · chmurka · ramka narratora</div></div><div class="karta pop" data-slowo="przecinek" style="border-color:var(--ak);"><div class="emo">🔗</div><div class="nazwa" style="color:var(--ak)">przyczyna i skutek</div><div class="opis">, bo · , więc · , dlatego</div></div><div class="karta pop" data-slowo="Symbole" style="border-color:var(--ak);"><div class="emo">🇵🇱</div><div class="nazwa" style="color:var(--ak)">symbole</div><div class="opis">flaga · godło · hymn</div></div><div class="karta pop" data-slowo="wersów" style="border-color:var(--ak);"><div class="emo">🎶</div><div class="nazwa" style="color:var(--ak)">wiersz</div><div class="opis">wers · strofa · rym · refren</div></div></div></section>
+<section class="scena zadanie" data-id="06-zadanie2+60"><span class="czesc c2">2 · POWTÓRKA</span><div><span class="badge pop" data-t="0">ZADANIE 2 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Wybierz dobre słowo.</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="zdaniu"><span class="nr">1</span>Smok pękł, <span class="wyb">bo</span><span class="sl">/</span><span class="wyb">więc</span> wypił za dużo wody.</div><div class="linia pop" data-slowo="zdaniu" data-po="0.2"><span class="nr">2</span>Ludzie kochali Kraka, <span class="wyb">bo</span><span class="sl">/</span><span class="wyb">więc</span> usypali mu kopiec.</div><div class="linia pop" data-slowo="zdaniu" data-po="0.4"><span class="nr">3</span>Jedna linijka wiersza to <span class="wyb">wers</span><span class="sl">/</span><span class="wyb">strofa</span><span class="sl">/</span><span class="wyb">refren</span>.</div><div class="linia pop" data-slowo="zdaniu" data-po="0.6"><span class="nr">4</span>Zwrotka, która się powtarza, to <span class="wyb">wers</span><span class="sl">/</span><span class="wyb">rym</span><span class="sl">/</span><span class="wyb">refren</span>.</div><div class="linia pop" data-slowo="zdaniu" data-po="0.8"><span class="nr">5</span>Biały orzeł w złotej koronie to <span class="wyb">flaga</span><span class="sl">/</span><span class="wyb">godło</span><span class="sl">/</span><span class="wyb">hymn</span>.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="07-odpowiedz2"><span class="czesc c2">2 · POWTÓRKA</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Wybierz dobre słowo.</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="Woda"><span class="nr">1</span>Smok pękł, <span class="wyb o-podsw o-razem">bo</span><span class="sl">/</span><span class="wyb o-skresl o-razem">więc</span> wypił za dużo wody.</div><div class="linia" data-slowo="skutek"><span class="nr">2</span>Ludzie kochali Kraka, <span class="wyb o-skresl o-razem">bo</span><span class="sl">/</span><span class="wyb o-podsw o-razem">więc</span> usypali mu kopiec.</div><div class="linia" data-slowo="linijka"><span class="nr">3</span>Jedna linijka wiersza to <span class="wyb o-podsw o-razem">wers</span><span class="sl">/</span><span class="wyb o-skresl o-razem">strofa</span><span class="sl">/</span><span class="wyb o-skresl o-razem">refren</span>.</div><div class="linia" data-slowo="refren"><span class="nr">4</span>Zwrotka, która się powtarza, to <span class="wyb o-skresl o-razem">wers</span><span class="sl">/</span><span class="wyb o-skresl o-razem">rym</span><span class="sl">/</span><span class="wyb o-podsw o-razem">refren</span>.</div><div class="linia" data-slowo="godło"><span class="nr">5</span>Biały orzeł w złotej koronie to <span class="wyb o-skresl o-razem">flaga</span><span class="sl">/</span><span class="wyb o-podsw o-razem">godło</span><span class="sl">/</span><span class="wyb o-skresl o-razem">hymn</span>.</div></div></section>
+<section class="scena zadanie" data-id="08-zadanie3+60"><span class="czesc c3">3 · CH I H</span><div><span class="badge pop" data-t="0">ZADANIE 3 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">ch czy h?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="numerze"><span class="nr">1</span><span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>łopi orali pole</div><div class="linia pop" data-slowo="numerze" data-po="0.2"><span class="nr">2</span><span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>ałas w grodzie</div><div class="linia pop" data-slowo="numerze" data-po="0.4"><span class="nr">3</span>zapa<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span> siarki</div><div class="linia pop" data-slowo="numerze" data-po="0.6"><span class="nr">4</span>w jaskinia<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span></div><div class="linia pop" data-slowo="numerze" data-po="0.8"><span class="nr">5</span>mu<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>a na kopcu</div><div class="linia pop" data-slowo="numerze" data-po="1.0"><span class="nr">6</span>s<span class="wyb">ch</span><span class="sl">/</span><span class="wyb">h</span>ował się</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="09-odpowiedz3"><span class="czesc c3">3 · CH I H</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">ch czy h?</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="Chłopi"><span class="nr">1</span><span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span>łopi orali pole<span class="etyk o-znak o-razem" style="background:var(--niebieski)">do zapamiętania</span></div><div class="linia" data-slowo="Hałas"><span class="nr">2</span><span class="wyb o-skresl o-razem">ch</span><span class="sl">/</span><span class="wyb o-podsw o-razem">h</span>ałas w grodzie<span class="etyk o-znak o-razem" style="background:#EA580C">do zapamiętania</span></div><div class="linia" data-slowo="Zapach"><span class="nr">3</span>zapa<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span> siarki<span class="etyk o-znak o-razem" style="background:var(--niebieski)">na końcu</span></div><div class="linia" data-slowo="jaskiniach"><span class="nr">4</span>w jaskinia<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span><span class="etyk o-znak o-razem" style="background:var(--niebieski)">końcówka</span></div><div class="linia" data-slowo="Mucha"><span class="nr">5</span>mu<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span>a na kopcu<span class="etyk o-znak o-razem" style="background:var(--niebieski)">mucha - muszka</span></div><div class="linia" data-slowo="schował"><span class="nr">6</span>s<span class="wyb o-podsw o-razem">ch</span><span class="sl">/</span><span class="wyb o-skresl o-razem">h</span>ował się<span class="etyk o-znak o-razem" style="background:var(--niebieski)">po s</span></div></div></section>
+<section class="scena zapamietaj" data-id="10-podsumowanie"><h2 class="naglowek pop" data-t="0">Zapamiętaj! 🧠</h2><div class="lista"><div class="linia pop" data-slowo="pokolenia">📜 legenda: z pokolenia na pokolenie · prawda + fantazja</div><div class="linia pop" data-slowo="przecinek">💬 komiks · 🔗 przecinek przed bo, więc</div><div class="linia pop" data-slowo="Wiersz">🇵🇱 flaga, godło, hymn · 🎶 wers, strofa, rym, refren</div><div class="linia pop" data-slowo="końcu">✍️ ch: na końcu, w końcówkach, po s · h: zapamiętaj</div></div><div><span class="chip brawo pop" data-slowo="brawo">Brawo! 🎉</span></div></section>
+<button id="playBtn">▶ Odtwórz</button>
+</div>
+<script>window.AUDIO_SRC = 'audio/film1-sciezka.mp3';</script>
+<script src="timeline-film1.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

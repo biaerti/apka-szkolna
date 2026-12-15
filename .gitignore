@@ -23,3 +23,5 @@ materialy/*/sprawdzian-pula.mjs
 materialy/*/sprawdzian-karta.mjs
 materialy/*/sprawdzian-*.png
 tmp/chrome-gwo/
+# Plansze z ChatGPT w pelnej rozdzielczosci (do lekcji ida webp z public/obrazki/)
+materialy/klasa4-rozdzial4/obrazki/*.png

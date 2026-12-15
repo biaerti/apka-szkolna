@@ -262,6 +262,21 @@ Używamy w lekcjach 41 (zacznijmy od), 42, 43, 44 (nazwy miast) i 49 (podsumowan
 
 Prompty do ChatGPT i lista prawdziwych zdjęć: [klasa4-rozdzial4-obrazki.md](klasa4-rozdzial4-obrazki.md).
 
+## Stan (2026-12-15)
+
+- **Filmy**: 9 scenariuszy w `filmiki/<nazwa>/scenariusz.py` (generator `filmiki/kl5d3/zbuduj.py`, wspólne
+  ustawienia klasy 4 w `filmiki/kl5d3/kl4r4.py`: zadania na głos, bez zeszytu). Audio wszystkich 9 gotowe
+  (8 z jednorazowego klucza ElevenLabs Bartka, zużyte ok. 5100 z 10 000), wszystkie przechodzą `--sprawdz` i kontrolę układu.
+- **Lekcja 41 w apce** (`src/data/textbook4rozdzial4.ts`, karty `cwiczenia4rozdzial4.ts`): plansza gród →
+  s. 126 zacznijmy → model (kroki 1-3) → tekst Chotomskiej ze screenów s. 127-129 (połówki stron, bucket
+  `czytanki`, `r4-s127-tekst-1` ...) → pytania po czytance → plansza orle gniazdo → film → 3 karty → notatka.
+  Czytanka z lektorem jeszcze nie nagrana - na razie czytamy ze slajdów.
+- **Model** `public/prezentacje/mapa-legend.html`: 8 kroków (plemiona, Polanie, Gniezno, Kruszwica, Warszawa,
+  Kraków, wszystkie legendy, dziś). Lekcja bierze swoje kroki parametrem `?od=N&do=M`.
+- **Plansze** z ChatGPT: PNG w `materialy/klasa4-rozdzial4/obrazki/` (poza repo), webp 1280 px w
+  `public/obrazki/klasa4-rozdzial4/`.
+- Do zrobienia: lekcje 42-49 w apce (filmy już są), czytanka Chotomskiej i hymn z lektorem, zeszyt, sprawdzian.
+
 ## Do decyzji Bartka
 
 1. Czytanki: **Chotomska (Lech) + hymn** - czy wolisz Krakusa zamiast Lecha?

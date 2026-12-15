@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Przyczyna i skutek - klasa 4</title>
+<link rel="stylesheet" href="wspolne.css">
+<style>
+/* Wygenerowane przez filmiki/kl5d3/zbuduj.py ze scenariusz.py - poprawki rob w scenariuszu. */
+:root { --ak: #0E7490; }
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scena intro" data-id="01-intro"><div class="male zjaw" data-t="0">Klasa 4 · Rozdział IV · Nasze korzenie</div><div class="emo pop" data-t="0.3">🧜‍♀️🎣➡️</div><div class="tytul pop" data-t="0.6">Przyczyna i skutek</div><div class="grupy"><span class="chip pop" data-slowo="Warszawy">🧜‍♀️ Wars i Sawa</span><span class="chip pop" data-slowo="przyczynę">❓ przyczyna</span><span class="chip pop" data-slowo="skutek">➡️ skutek</span></div><div class="zapowiedz pop" data-slowo="zadania">✏️ 3 zadania · 🗣️ odpowiadamy na głos</div></section>
+<section class="scena" data-id="02-wars"><span class="czesc c1 zjaw" data-t="0">1 · LEGENDA</span><h2 class="naglowek wjazd-dol" data-t="0">Wars i Sawa 🧜‍♀️</h2><div class="lista" style="width:1000px"><div class="linia pop" data-slowo="śpiew">🎣 rybak Wars słyszy śpiew syreny Sawy</div><div class="linia pop" data-slowo="wody">💔 kochają się, ale syrena nie może wyjść z wody</div><div class="linia pop" data-slowo="morza">🌊 Sawa płynie po radę do morza ➜ dostaje nogi</div><div class="linia pop" data-slowo="ślub">💍 ślub i dom nad Wisłą</div><div class="linia pop" data-slowo="nazwa">🏙️ „idziemy do Warsa i Sawy” ➜ <b>Warszawa</b></div></div></section>
+<section class="scena" data-id="03-domino"><span class="czesc c1 zjaw" data-t="0">1 · PRZYCZYNA I SKUTEK</span><h2 class="naglowek wjazd-dol" data-t="0">Przyczyna ➜ skutek 🎲</h2><div class="rzad"><div class="karta pop" data-slowo="powód" style="border-color:var(--fiolet);"><div class="emo">❓</div><div class="nazwa" style="color:var(--fiolet)">przyczyna</div><div class="opis">dlaczego? powód</div></div><div class="karta pop" data-slowo="potem" style="border-color:var(--zielony);"><div class="emo">➡️</div><div class="nazwa" style="color:var(--zielony)">skutek</div><div class="opis">co się potem stało?</div></div></div><div class="lista" style="width:900px"><div class="linia pop" data-slowo="podpłynął">🎶 Sawa pięknie śpiewała. ➜ 🛶 Wars podpłynął.</div><div class="linia pop" data-slowo="Spóźnił">😴 Kuba zaspał. ➜ ⏰ Spóźnił się do szkoły.</div></div></section>
+<section class="scena zadanie" data-id="04-zadanie1+60"><span class="czesc c1">1 · PRZYCZYNA I SKUTEK</span><div><span class="badge pop" data-t="0">ZADANIE 1 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Przyczyna ➜ który skutek pasuje?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="przyczyny"><span class="nr">1</span>Spadł gruby śnieg. ➜ <span class="wyb">Dzieci ulepiły bałwana.</span><span class="sl">/</span><span class="wyb">Dzieci poszły na plażę.</span></div><div class="linia pop" data-slowo="przyczyny" data-po="0.2"><span class="nr">2</span>Tomek nie podlewał kwiatka. ➜ <span class="wyb">Kwiatek urósł.</span><span class="sl">/</span><span class="wyb">Kwiatek zwiędł.</span></div><div class="linia pop" data-slowo="przyczyny" data-po="0.4"><span class="nr">3</span>Ola zgubiła klucze. ➜ <span class="wyb">Czeka pod drzwiami.</span><span class="sl">/</span><span class="wyb">Wchodzi do domu.</span></div><div class="linia pop" data-slowo="przyczyny" data-po="0.6"><span class="nr">4</span>Pies zjadł kanapkę Kuby. ➜ <span class="wyb">Kuba jest głodny.</span><span class="sl">/</span><span class="wyb">Kuba je kanapkę.</span></div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="05-odpowiedz1"><span class="czesc c1">1 · PRZYCZYNA I SKUTEK</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Przyczyna ➜ który skutek pasuje?</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="bałwana"><span class="nr">1</span>Spadł gruby śnieg. ➜ <span class="wyb o-podsw o-razem">Dzieci ulepiły bałwana.</span><span class="sl">/</span><span class="wyb o-skresl o-razem">Dzieci poszły na plażę.</span></div><div class="linia" data-slowo="zwiędł"><span class="nr">2</span>Tomek nie podlewał kwiatka. ➜ <span class="wyb o-skresl o-razem">Kwiatek urósł.</span><span class="sl">/</span><span class="wyb o-podsw o-razem">Kwiatek zwiędł.</span></div><div class="linia" data-slowo="drzwiami"><span class="nr">3</span>Ola zgubiła klucze. ➜ <span class="wyb o-podsw o-razem">Czeka pod drzwiami.</span><span class="sl">/</span><span class="wyb o-skresl o-razem">Wchodzi do domu.</span></div><div class="linia" data-slowo="głodny"><span class="nr">4</span>Pies zjadł kanapkę Kuby. ➜ <span class="wyb o-podsw o-razem">Kuba jest głodny.</span><span class="sl">/</span><span class="wyb o-skresl o-razem">Kuba je kanapkę.</span></div></div></section>
+<section class="scena" data-id="06-spojniki"><span class="czesc c2 zjaw" data-t="0">2 · SŁOWA-ŁĄCZNIKI</span><h2 class="naglowek wjazd-dol" data-t="0">bo · ponieważ · więc · dlatego 🔗</h2><div class="rzad"><div class="karta pop" data-slowo="ponieważ" style="border-color:var(--fiolet);"><div class="emo">❓</div><div class="nazwa" style="color:var(--fiolet)">bo · ponieważ</div><div class="opis">➜ przed <b>przyczyną</b></div></div><div class="karta pop" data-slowo="dlatego" style="border-color:var(--zielony);"><div class="emo">➡️</div><div class="nazwa" style="color:var(--zielony)">więc · dlatego</div><div class="opis">➜ przed <b>skutkiem</b></div></div></div><div class="lista" style="width:900px"><div class="linia pop" data-slowo="posmutniał">Wars posmutniał<span class="hl">, bo</span> Sawa zniknęła.</div><div class="linia pop" data-slowo="więc" data-po="0.2">Sawa zniknęła<span class="hl">, więc</span> Wars posmutniał.</div><div class="linia pop" data-slowo="przecinek">✏️ przed nimi zawsze <b>przecinek</b></div></div></section>
+<section class="scena zadanie" data-id="07-zadanie2+60"><span class="czesc c2">2 · SŁOWA-ŁĄCZNIKI</span><div><span class="badge pop" data-t="0">ZADANIE 2 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Wybierz: bo czy więc?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="zdanie"><span class="nr">1</span>Wars nie łowił ryb, <span class="wyb">bo</span><span class="sl">/</span><span class="wyb">więc</span> tęsknił za Sawą.</div><div class="linia pop" data-slowo="zdanie" data-po="0.2"><span class="nr">2</span>Sawa pokochała człowieka, <span class="wyb">bo</span><span class="sl">/</span><span class="wyb">więc</span> dostała nogi.</div><div class="linia pop" data-slowo="zdanie" data-po="0.4"><span class="nr">3</span>Rybak podpłynął bliżej, <span class="wyb">bo</span><span class="sl">/</span><span class="wyb">więc</span> usłyszał śpiew.</div><div class="linia pop" data-slowo="zdanie" data-po="0.6"><span class="nr">4</span>Na weselu grała muzyka, <span class="wyb">bo</span><span class="sl">/</span><span class="wyb">więc</span> wszyscy tańczyli.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="08-odpowiedz2"><span class="czesc c2">2 · SŁOWA-ŁĄCZNIKI</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Wybierz: bo czy więc?</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="tęsknił"><span class="nr">1</span>Wars nie łowił ryb, <span class="wyb o-podsw o-razem">bo</span><span class="sl">/</span><span class="wyb o-skresl o-razem">więc</span> tęsknił za Sawą.</div><div class="linia" data-slowo="nogi"><span class="nr">2</span>Sawa pokochała człowieka, <span class="wyb o-skresl o-razem">bo</span><span class="sl">/</span><span class="wyb o-podsw o-razem">więc</span> dostała nogi.</div><div class="linia" data-slowo="Rybak"><span class="nr">3</span>Rybak podpłynął bliżej, <span class="wyb o-podsw o-razem">bo</span><span class="sl">/</span><span class="wyb o-skresl o-razem">więc</span> usłyszał śpiew.</div><div class="linia" data-slowo="tańczyli"><span class="nr">4</span>Na weselu grała muzyka, <span class="wyb o-skresl o-razem">bo</span><span class="sl">/</span><span class="wyb o-podsw o-razem">więc</span> wszyscy tańczyli.</div></div></section>
+<section class="scena zadanie" data-id="09-zadanie3+60"><span class="czesc c2">2 · SŁOWA-ŁĄCZNIKI</span><div><span class="badge pop" data-t="0">ZADANIE 3 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Gdzie brakuje przecinka?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="zdaniach"><span class="nr">1</span>Było zimno więc założyłam czapkę.</div><div class="linia pop" data-slowo="zdaniach" data-po="0.2"><span class="nr">2</span>Zostałem w domu ponieważ byłem chory.</div><div class="linia pop" data-slowo="zdaniach" data-po="0.4"><span class="nr">3</span>Mama się uśmiechnęła bo dostała kwiaty.</div><div class="linia pop" data-slowo="zdaniach" data-po="0.6"><span class="nr">4</span>Padał deszcz dlatego mecz przełożono.</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="10-odpowiedz3"><span class="czesc c2">2 · SŁOWA-ŁĄCZNIKI</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Gdzie brakuje przecinka?</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="zimno"><span class="nr">1</span>Było zimno więc założyłam czapkę.<span class="etyk o-znak o-razem">przed „więc”</span><span class="dlaczego o-wpis o-razem">zimno, więc</span></div><div class="linia" data-slowo="chory"><span class="nr">2</span>Zostałem w domu ponieważ byłem chory.<span class="etyk o-znak o-razem">przed „ponieważ”</span><span class="dlaczego o-wpis o-razem">w domu, ponieważ</span></div><div class="linia" data-slowo="kwiaty"><span class="nr">3</span>Mama się uśmiechnęła bo dostała kwiaty.<span class="etyk o-znak o-razem">przed „bo”</span><span class="dlaczego o-wpis o-razem">uśmiechnęła, bo</span></div><div class="linia" data-slowo="deszcz"><span class="nr">4</span>Padał deszcz dlatego mecz przełożono.<span class="etyk o-znak o-razem">przed „dlatego”</span><span class="dlaczego o-wpis o-razem">deszcz, dlatego</span></div></div></section>
+<section class="scena zapamietaj" data-id="11-podsumowanie"><h2 class="naglowek pop" data-t="0">Zapamiętaj! 🧠</h2><div class="lista"><div class="linia pop" data-slowo="powód">❓ przyczyna: dlaczego? powód</div><div class="linia pop" data-slowo="potem">➡️ skutek: co się potem stało?</div><div class="linia pop" data-slowo="ponieważ">🔗 bo, ponieważ ➜ przyczyna · więc, dlatego ➜ skutek</div><div class="linia pop" data-slowo="przecinek">✏️ przed bo, ponieważ, więc, dlatego - przecinek!</div></div><div><span class="chip brawo pop" data-slowo="brawo">Brawo! 🎉</span></div></section>
+<button id="playBtn">▶ Odtwórz</button>
+</div>
+<script>window.AUDIO_SRC = 'audio/film1-sciezka.mp3';</script>
+<script src="timeline-film1.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

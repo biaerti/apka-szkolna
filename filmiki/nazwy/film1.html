@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Skąd się wzięły nazwy? - klasa 4</title>
+<link rel="stylesheet" href="wspolne.css">
+<style>
+/* Wygenerowane przez filmiki/kl5d3/zbuduj.py ze scenariusz.py - poprawki rob w scenariuszu. */
+:root { --ak: #6D28D9; }
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scena intro" data-id="01-intro"><div class="male zjaw" data-t="0">Klasa 4 · Rozdział IV · Nasze korzenie</div><div class="emo pop" data-t="0.3">🔍🏰📜</div><div class="tytul pop" data-t="0.6">Skąd się wzięły nazwy?</div><div class="grupy"><span class="chip pop" data-slowo="detektywami">🔍 detektywi słów</span><span class="chip pop" data-slowo="miast">🏙️ nazwy miast</span><span class="chip pop" data-slowo="dawne">📜 dawne słowa</span></div><div class="zapowiedz pop" data-slowo="zadania">✏️ 3 zadania · 🗣️ odpowiadamy na głos</div></section>
+<section class="scena" data-id="02-miasta"><span class="czesc c1 zjaw" data-t="0">1 · NAZWY MIAST</span><h2 class="naglowek wjazd-dol" data-t="0">Skąd te nazwy? 🔍</h2><table class="tab" style="width:760px"><tr><th>miasto</th><th>skąd nazwa?</th></tr><tr class="zjaw" data-slowo="Gniezno"><td>🦅 Gniezno</td><td>gniazdo orła</td></tr><tr class="zjaw" data-slowo="Warszawa"><td>🧜‍♀️ Warszawa</td><td>Wars + Sawa</td></tr><tr class="zjaw" data-slowo="Kraków"><td>🐉 Kraków</td><td>gród Kraka</td></tr><tr class="zjaw" data-slowo="Polska"><td>🌾 Polska</td><td>Polanie, ludzie z pól</td></tr></table></section>
+<section class="scena zadanie" data-id="03-zadanie1+60"><span class="czesc c1">1 · NAZWY MIAST</span><div><span class="badge pop" data-t="0">ZADANIE 1 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Jakie słowo ukryło się w nazwie miasta?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="nazwie"><span class="nr">1</span>Jelenia Góra ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="nazwie" data-po="0.2"><span class="nr">2</span>Białystok ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="nazwie" data-po="0.4"><span class="nr">3</span>Nowy Targ ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="nazwie" data-po="0.6"><span class="nr">4</span>Kamienna Góra ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="nazwie" data-po="0.8"><span class="nr">5</span>Rybnik ➜ <span class="luka"></span></div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="04-odpowiedz1"><span class="czesc c1">1 · NAZWY MIAST</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Jakie słowo ukryło się w nazwie miasta?</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="jeleń"><span class="nr">1</span>Jelenia Góra ➜ <b class="wpis o-wpis o-razem">jeleń</b></div><div class="linia" data-slowo="zbocze"><span class="nr">2</span>Białystok ➜ <b class="wpis o-wpis o-razem">biały stok</b></div><div class="linia" data-slowo="targ"><span class="nr">3</span>Nowy Targ ➜ <b class="wpis o-wpis o-razem">targ</b></div><div class="linia" data-slowo="kamień"><span class="nr">4</span>Kamienna Góra ➜ <b class="wpis o-wpis o-razem">kamień</b></div><div class="linia" data-slowo="ryba"><span class="nr">5</span>Rybnik ➜ <b class="wpis o-wpis o-razem">ryba</b></div></div></section>
+<section class="scena" data-id="05-dawne"><span class="czesc c2 zjaw" data-t="0">2 · DAWNE SŁOWA</span><h2 class="naglowek wjazd-dol" data-t="0">Dawne słowa z legend 📜</h2><div class="siatka" style="width:1100px;grid-template-columns:1fr 1fr 1fr 1fr"><div class="karta pop" data-slowo="gród" style="border-color:var(--ak);"><div class="emo">🏰</div><div class="nazwa" style="color:var(--ak)">gród</div><div class="opis">osada z wałem</div></div><div class="karta pop" data-slowo="kniaź" style="border-color:var(--ak);"><div class="emo">🤴</div><div class="nazwa" style="color:var(--ak)">kniaź</div><div class="opis">książę</div></div><div class="karta pop" data-slowo="puszcza" style="border-color:var(--ak);"><div class="emo">🌲</div><div class="nazwa" style="color:var(--ak)">puszcza</div><div class="opis">dziki las</div></div><div class="karta pop" data-slowo="bartnik" style="border-color:var(--ak);"><div class="emo">🐝</div><div class="nazwa" style="color:var(--ak)">bartnik</div><div class="opis">miód z lasu</div></div><div class="karta pop" data-slowo="kołodziej" style="border-color:var(--ak);"><div class="emo">☸️</div><div class="nazwa" style="color:var(--ak)">kołodziej</div><div class="opis">robi koła</div></div><div class="karta pop" data-slowo="kmieć" style="border-color:var(--ak);"><div class="emo">🌾</div><div class="nazwa" style="color:var(--ak)">kmieć</div><div class="opis">rolnik</div></div><div class="karta pop" data-slowo="jeno" style="border-color:var(--fiolet);"><div class="emo">☝️</div><div class="nazwa" style="color:var(--fiolet)">jeno</div><div class="opis">tylko</div></div><div class="karta pop" data-slowo="pono" style="border-color:var(--fiolet);"><div class="emo">🤷</div><div class="nazwa" style="color:var(--fiolet)">pono</div><div class="opis">podobno</div></div></div></section>
+<section class="scena zadanie" data-id="06-zadanie2+60"><span class="czesc c2">2 · DAWNE SŁOWA</span><div><span class="badge pop" data-t="0">ZADANIE 2 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Jak powiedzieć to dzisiaj?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="zdaniu"><span class="nr">1</span><b>Kmieć</b> orał pole. ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="zdaniu" data-po="0.2"><span class="nr">2</span><b>Kniaź</b> siedział na tronie. ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="zdaniu" data-po="0.4"><span class="nr">3</span><b>Jeno</b> jeden kawałek chleba został. ➜ <span class="luka"></span></div><div class="linia pop" data-slowo="zdaniu" data-po="0.6"><span class="nr">4</span><b>Pono</b> w lesie mieszka niedźwiedź. ➜ <span class="luka"></span></div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="07-odpowiedz2"><span class="czesc c2">2 · DAWNE SŁOWA</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Jak powiedzieć to dzisiaj?</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="rolnik"><span class="nr">1</span><b>Kmieć</b> orał pole. ➜ <b class="wpis o-wpis o-razem">rolnik</b></div><div class="linia" data-slowo="książę"><span class="nr">2</span><b>Kniaź</b> siedział na tronie. ➜ <b class="wpis o-wpis o-razem">książę</b></div><div class="linia" data-slowo="tylko"><span class="nr">3</span><b>Jeno</b> jeden kawałek chleba został. ➜ <b class="wpis o-wpis o-razem">tylko</b></div><div class="linia" data-slowo="podobno"><span class="nr">4</span><b>Pono</b> w lesie mieszka niedźwiedź. ➜ <b class="wpis o-wpis o-razem">podobno</b></div></div></section>
+<section class="scena" data-id="08-rodzina"><span class="czesc c3 zjaw" data-t="0">3 · RODZINA WYRAZÓW</span><h2 class="naglowek wjazd-dol" data-t="0">Rodzina wyrazów podpowiada 👨‍👩‍👧</h2><div class="lista" style="width:900px"><div class="linia pop" data-slowo="koło">☸️ <span class="hl">koło</span>dziej ➜ koło</div><div class="linia pop" data-slowo="dziupla">🐝 <span class="hl">bart</span>nik ➜ barć, dziupla z pszczołami</div><div class="linia pop" data-slowo="ogrodzenie">🏰 <span class="hl">gród</span> ➜ o<span class="hl">gród</span>, o<span class="hl">grodz</span>enie</div></div></section>
+<section class="scena zadanie" data-id="09-zadanie3+60"><span class="czesc c3">3 · RODZINA WYRAZÓW</span><div><span class="badge pop" data-t="0">ZADANIE 3 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Który wyraz jest z tej samej rodziny?</div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="wyraz"><span class="nr">1</span>gród ➜ <span class="wyb">ogrodzenie</span><span class="sl">/</span><span class="wyb">grudzień</span><span class="sl">/</span><span class="wyb">groch</span></div><div class="linia pop" data-slowo="wyraz" data-po="0.2"><span class="nr">2</span>kołodziej ➜ <span class="wyb">kołdra</span><span class="sl">/</span><span class="wyb">kółko</span><span class="sl">/</span><span class="wyb">kolano</span></div><div class="linia pop" data-slowo="wyraz" data-po="0.4"><span class="nr">3</span>puszcza ➜ <span class="wyb">puszczyk</span><span class="sl">/</span><span class="wyb">pusty</span><span class="sl">/</span><span class="wyb">puszka</span></div><div class="linia pop" data-slowo="wyraz" data-po="0.6"><span class="nr">4</span>bartnik ➜ <span class="wyb">bark</span><span class="sl">/</span><span class="wyb">barć</span><span class="sl">/</span><span class="wyb">barwa</span></div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="10-odpowiedz3"><span class="czesc c3">3 · RODZINA WYRAZÓW</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Który wyraz jest z tej samej rodziny?</div><div class="lista" style="width:1140px"><div class="linia" data-slowo="ogrodzenie"><span class="nr">1</span>gród ➜ <span class="wyb o-podsw o-razem">ogrodzenie</span><span class="sl">/</span><span class="wyb o-skresl o-razem">grudzień</span><span class="sl">/</span><span class="wyb o-skresl o-razem">groch</span></div><div class="linia" data-slowo="kółko"><span class="nr">2</span>kołodziej ➜ <span class="wyb o-skresl o-razem">kołdra</span><span class="sl">/</span><span class="wyb o-podsw o-razem">kółko</span><span class="sl">/</span><span class="wyb o-skresl o-razem">kolano</span></div><div class="linia" data-slowo="sowa"><span class="nr">3</span>puszcza ➜ <span class="wyb o-podsw o-razem">puszczyk</span><span class="sl">/</span><span class="wyb o-skresl o-razem">pusty</span><span class="sl">/</span><span class="wyb o-skresl o-razem">puszka</span></div><div class="linia" data-slowo="barć"><span class="nr">4</span>bartnik ➜ <span class="wyb o-skresl o-razem">bark</span><span class="sl">/</span><span class="wyb o-podsw o-razem">barć</span><span class="sl">/</span><span class="wyb o-skresl o-razem">barwa</span></div></div></section>
+<section class="scena zapamietaj" data-id="11-podsumowanie"><h2 class="naglowek pop" data-t="0">Zapamiętaj! 🧠</h2><div class="lista"><div class="linia pop" data-slowo="gniazdo">🏙️ Gniezno: gniazdo · Warszawa: Wars i Sawa · Kraków: Krak</div><div class="linia pop" data-slowo="kmieć">📜 gród: osada · kniaź: książę · kmieć: rolnik</div><div class="linia pop" data-slowo="słowa">🐝 bartnik: miód z lasu · ☸️ kołodziej: koła</div><div class="linia pop" data-slowo="podpowiada">👨‍👩‍👧 dawne słowo? sprawdź w rodzinie wyrazów</div></div><div><span class="chip brawo pop" data-slowo="brawo">Brawo! 🎉</span></div></section>
+<button id="playBtn">▶ Odtwórz</button>
+</div>
+<script>window.AUDIO_SRC = 'audio/film1-sciezka.mp3';</script>
+<script src="timeline-film1.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import type { FreshMaterialsBundle } from '../components/lessons/refreshMaterial
 import { newId } from './id';
 import { ROZDZIAL2_TOPICS } from './textbook4rozdzial2';
 import { ROZDZIAL3_TOPICS } from './textbook4rozdzial3';
+import { ROZDZIAL4_TOPICS } from './textbook4rozdzial4';
 import { LEKTURA_CHLOPCY_TOPICS } from './lekturaChlopcy';
 import { WYCHOWAWCZE, WYCHOWAWCZE4_TOPICS } from './wychowawcze4';
 import { plan, zKoloDlaKlas, type Topic as TopicWspolny } from './textbook5slides';
@@ -454,8 +455,9 @@ const TOPICS: Topic[] = [
 // Rozdzial II ma wlasny plik (textbook4rozdzial2.ts) w formacie klasy 5,
 // lektura „Chłopcy z Placu Broni” tez (lekturaChlopcy.ts, bez stron podrecznika).
 // Lekcje wychowawcze (wychowawcze4.ts) to osobna zakladka bez kola - nie wchodza
-// w lancuch "kolo z poprzedniej lekcji" (patrz previousSetId nizej).
-const ALL_TOPICS: Topic[] = [...TOPICS.map((t) => ({ ...t, dzial: t.dzial ?? ROZDZIAL_1 })), ...ROZDZIAL2_TOPICS, ...LEKTURA_CHLOPCY_TOPICS, ...ROZDZIAL3_TOPICS, ...WYCHOWAWCZE4_TOPICS];
+// w lancuch "kolo z poprzedniej lekcji" (patrz previousSetId nizej), wiec rozdzial IV
+// moze stac za nimi i i tak dostaje kolo z lekcji 40.
+const ALL_TOPICS: Topic[] = [...TOPICS.map((t) => ({ ...t, dzial: t.dzial ?? ROZDZIAL_1 })), ...ROZDZIAL2_TOPICS, ...LEKTURA_CHLOPCY_TOPICS, ...ROZDZIAL3_TOPICS, ...WYCHOWAWCZE4_TOPICS, ...ROZDZIAL4_TOPICS];
 
 /** Zestaw pytan poprzedniej lekcji polskiego (pomija lekcje wychowawcze). */
 function previousSetId(questionSets: QuestionSet[], index: number): string | undefined {

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Wers, strofa, rym, refren - klasa 4</title>
+<link rel="stylesheet" href="wspolne.css">
+<style>
+/* Wygenerowane przez filmiki/kl5d3/zbuduj.py ze scenariusz.py - poprawki rob w scenariuszu. */
+:root { --ak: #1D4ED8; }
+
+:root { --niebieski: #3C7DD9; --zielony: #2E9E5B; --szary: #7a6a5c; --ramka: #d9c9b2; --fiolet: #8A4FD0; --morski: #1B8A8F; }
+.scena { padding: 46px 70px 30px; text-align: center; }
+h2.naglowek { font-family: 'Baloo 2'; font-size: 52px; line-height: 1.05; color: var(--ak); }
+.karta { background: var(--bialy); border: 5px solid var(--ramka); border-radius: 26px; padding: 12px 18px; }
+.karta .nazwa { font-family: 'Baloo 2'; font-size: 34px; font-weight: 800; line-height: 1.15; }
+.karta .opis { font-size: 27px; font-weight: 800; color: var(--szary); margin-top: 6px; line-height: 1.3; }
+.karta .emo { font-size: 54px; line-height: 1.1; }
+.chip { display: inline-block; font-family: 'Baloo 2'; font-weight: 800; color: #fff; border-radius: 999px; padding: 5px 26px; background: var(--ciemny); font-size: 28px; }
+.chipy { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.rzad { display: flex; gap: 18px; justify-content: center; margin-top: 22px; align-items: stretch; }
+.rzad > * { flex: 1; }
+.czesc { position: absolute; top: 12px; left: 20px; font-family: 'Baloo 2'; font-size: 22px; font-weight: 800; color: #fff; border-radius: 999px; padding: 2px 18px; }
+.c1 { background: var(--ak); } .c2 { background: var(--fiolet); } .c3 { background: var(--niebieski); } .c4 { background: var(--zielony); }
+.hl { background: #ffe066; border-radius: 8px; padding: 0 4px; }
+.ak { color: var(--ak); } .ok { color: var(--zielony); } .zle { color: var(--roz); }
+.skr { color: var(--szary); text-decoration: line-through; text-decoration-color: var(--roz); text-decoration-thickness: 4px; }
+.zadanie .badge, .odp .badge { display: inline-block; font-family: 'Baloo 2'; font-size: 40px; font-weight: 800; color: #fff; background: var(--roz); border-radius: 999px; padding: 4px 38px; }
+.odp .badge { background: var(--zielony); }
+.polecenie { margin-top: 8px; font-size: 33px; font-weight: 800; line-height: 1.25; }
+.opcje { display: flex; gap: 12px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.opcje .chip { font-size: 26px; background: var(--fiolet); }
+.odliczanie { margin: 12px auto 0; width: 860px; }
+.minuta { margin-top: 6px; font-size: 21px; font-weight: 800; color: var(--szary); }
+.lista { display: flex; flex-direction: column; gap: 8px; margin: 12px auto 0; }
+.siatka { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin: 12px auto 0; }
+.linia { font-size: 30px; font-weight: 800; background: var(--bialy); border-radius: 18px; border: 4px solid var(--ramka); padding: 6px 20px; text-align: left; line-height: 1.3; }
+.odp .linia { padding: 4px 18px; }
+.nr { display: inline-block; font-family: 'Baloo 2'; color: #fff; background: var(--ak); border-radius: 10px; padding: 0 12px; margin-right: 10px; }
+.dlaczego { color: var(--szary); font-size: 22px; margin-left: 10px; }
+.etyk { display: inline-block; font-family: 'Baloo 2'; font-size: 23px; font-weight: 800; color: #fff; background: var(--zielony); border-radius: 999px; padding: 0 16px; margin-left: 10px; vertical-align: 3px; }
+.luka { display: inline-block; min-width: 130px; border-bottom: 4px dashed var(--roz); }
+.luka.mala { min-width: 30px; margin: 0 2px; }
+.wpis { color: var(--zielony); font-family: 'Baloo 2'; }
+.wyb { display: inline-block; border-radius: 8px; padding: 0 6px; }
+.zadanie .wyb { background: #EFE7FB; }
+.sl { color: var(--szary); margin: 0 4px; }
+.tab { margin: 18px auto 0; border-collapse: separate; border-spacing: 0; background: var(--bialy); border: 4px solid var(--ramka); border-radius: 18px; overflow: hidden; font-size: 28px; font-weight: 800; }
+.tab th { font-family: 'Baloo 2'; background: var(--ak); color: #fff; padding: 6px 14px; font-size: 26px; }
+.tab td { padding: 6px 14px; border-top: 2px solid var(--ramka); }
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.intro .male { font-size: 30px; font-weight: 800; color: var(--szary); }
+.intro .emo { font-size: 80px; line-height: 1.1; margin-top: 6px; }
+.intro .tytul { font-family: 'Baloo 2'; font-size: 88px; font-weight: 800; line-height: 1.02; color: var(--ak); }
+.intro .grupy { margin-top: 20px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.intro .grupy .chip:nth-child(1) { background: var(--ak); }
+.intro .grupy .chip:nth-child(2) { background: var(--fiolet); }
+.intro .grupy .chip:nth-child(3) { background: var(--zielony); }
+.intro .grupy .chip:nth-child(4) { background: var(--niebieski); }
+.intro .zapowiedz { margin-top: 22px; font-size: 38px; font-weight: 800; }
+.zapamietaj .lista { margin-top: 16px; gap: 9px; width: 1120px; }
+.zapamietaj .linia { font-size: 30px; padding: 6px 22px; }
+.brawo { margin-top: 12px; font-size: 40px; background: var(--roz); padding: 4px 44px; }
+
+
+.wiersz { display: flex; gap: 16px; justify-content: center; margin: 12px auto 0; }
+.strofa { background: var(--bialy); border: 4px solid var(--ramka); border-radius: 16px; padding: 8px 18px; text-align: left; font-size: 25px; font-weight: 800; line-height: 1.35; }
+.snr { font-family: 'Baloo 2'; font-size: 20px; color: var(--ak); }
+.polecenie .strofa { font-size: 22px; line-height: 1.3; }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section class="scena intro" data-id="01-intro"><div class="male zjaw" data-t="0">Klasa 4 · Rozdział IV · Nasze korzenie</div><div class="emo pop" data-t="0.3">🎵📜🎶</div><div class="tytul pop" data-t="0.6">Wers, strofa, rym, refren</div><div class="grupy"><span class="chip pop" data-slowo="wers">📏 wers</span><span class="chip pop" data-slowo="strofę">📦 strofa</span><span class="chip pop" data-slowo="rym">🎶 rym</span><span class="chip pop" data-slowo="refren">🔁 refren</span></div><div class="zapowiedz pop" data-slowo="zadania">✏️ 3 zadania · 🗣️ odpowiadamy na głos</div></section>
+<section class="scena" data-id="02-historia"><span class="czesc c1 zjaw" data-t="0">1 · HYMN</span><h2 class="naglowek wjazd-dol" data-t="0">Jak powstał hymn? 🎵</h2><div class="lista" style="width:1060px"><div class="linia pop" data-slowo="Żołnierzami">📅 <b>1797</b> · Józef Wybicki pisze pieśń dla żołnierzy we Włoszech</div><div class="linia pop" data-slowo="generał">🎖️ dowódca: generał <b>Jan Henryk Dąbrowski</b></div><div class="linia pop" data-slowo="mazurek">💃 rytm tańca <b>mazurek</b> ➜ Mazurek Dąbrowskiego</div><div class="linia pop" data-slowo="hymnem">🇵🇱 <b>1927</b> · hymn Polski</div></div></section>
+<section class="scena" data-id="03-wers"><span class="czesc c2 zjaw" data-t="0">2 · WERS I STROFA</span><h2 class="naglowek wjazd-dol" data-t="0">Wers i strofa 📏</h2><div class="chipy"><span class="chip pop" data-slowo="linijka" style="background:var(--ak)">📏 wers = jedna linijka</span><span class="chip pop" data-slowo="zwrotkę" style="background:var(--fiolet)">📦 strofa (zwrotka) = kilka wersów</span></div><div class="wiersz"><div class="strofa"><div class="snr">strofa 1</div><div>Biały śnieg przykrył <span class="hl">boisko</span>,</div><div>zasnęło pod nim <span class="hl">wszystko</span>.</div><div>Bramka stoi samotnie,</div><div>wiatr w jej siatce gwiżdże psotnie.</div></div><div class="strofa"><div class="snr">strofa 2</div><div>Lecz gdy wiosna przyjdzie,</div><div>słońce zza chmur wyjdzie,</div><div>na boisko wrócimy</div><div>i gola strzelimy!</div></div></div></section>
+<section class="scena zadanie" data-id="04-zadanie1+60"><span class="czesc c2">2 · WERS I STROFA</span><div><span class="badge pop" data-t="0">ZADANIE 1 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Policz wersy i strofy. <div class="wiersz"><div class="strofa"><div>Mój kot śpi na kaloryferze,</div><div>śni o myszy i o serze.</div></div><div class="strofa"><div>Rano budzi mnie mruczeniem,</div><div>wieczór kończy ziewnięciem.</div></div><div class="strofa"><div>Kiedy wracam ze szkoły,</div><div>jest jak ja - bardzo wesoły.</div></div></div></div><div class="lista" style="width:900px"><div class="linia pop" data-slowo="policz"><span class="nr">1</span>Ile wersów ma cały wiersz? ➜ <span class="luka mala"></span></div><div class="linia pop" data-slowo="policz" data-po="0.2"><span class="nr">2</span>Ile jest strof? ➜ <span class="luka mala"></span></div><div class="linia pop" data-slowo="policz" data-po="0.4"><span class="nr">3</span>Ile wersów ma jedna strofa? ➜ <span class="luka mala"></span></div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="05-odpowiedz1"><span class="czesc c2">2 · WERS I STROFA</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Policz wersy i strofy. <div class="wiersz"><div class="strofa"><div>Mój kot śpi na kaloryferze,</div><div>śni o myszy i o serze.</div></div><div class="strofa"><div>Rano budzi mnie mruczeniem,</div><div>wieczór kończy ziewnięciem.</div></div><div class="strofa"><div>Kiedy wracam ze szkoły,</div><div>jest jak ja - bardzo wesoły.</div></div></div></div><div class="lista" style="width:900px"><div class="linia" data-slowo="sześć"><span class="nr">1</span>Ile wersów ma cały wiersz? ➜ <b class="wpis o-wpis o-razem">6</b></div><div class="linia" data-slowo="trzy"><span class="nr">2</span>Ile jest strof? ➜ <b class="wpis o-wpis o-razem">3</b></div><div class="linia" data-slowo="dwa"><span class="nr">3</span>Ile wersów ma jedna strofa? ➜ <b class="wpis o-wpis o-razem">2</b></div></div></section>
+<section class="scena" data-id="06-rym"><span class="czesc c3 zjaw" data-t="0">3 · RYM</span><h2 class="naglowek wjazd-dol" data-t="0">Rym 🎶</h2><div class="rzad"><div class="karta pop" data-slowo="dokładny" style="border-color:var(--zielony);"><div class="emo">🎯</div><div class="nazwa" style="color:var(--zielony)">rym dokładny</div><div class="opis">rzeka - czeka · mama - tama</div></div><div class="karta pop" data-slowo="niedokładny" style="border-color:var(--fiolet);"><div class="emo">〰️</div><div class="nazwa" style="color:var(--fiolet)">rym niedokładny</div><div class="opis">kot - kos · zgadza się samogłoska</div></div></div><div class="rzad"><div class="karta pop" data-slowo="parzyste" style="border-color:var(--niebieski);"><div class="nazwa" style="color:var(--niebieski)">parzyste</div><div class="opis">A A B B</div></div><div class="karta pop" data-slowo="krzyżowe" style="border-color:var(--niebieski);"><div class="nazwa" style="color:var(--niebieski)">krzyżowe</div><div class="opis">A B A B · zginęła - wzięła, żyjemy - odbierzemy</div></div></div></section>
+<section class="scena zadanie" data-id="07-zadanie2+60"><span class="czesc c3">3 · RYM</span><div><span class="badge pop" data-t="0">ZADANIE 2 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Jaki to rym?</div><div class="opcje"><span class="chip pop" data-slowo="parze" style="background:var(--zielony)">🎯 dokładny</span><span class="chip pop" data-slowo="parze" data-po="0.25" style="background:var(--fiolet)">〰️ niedokładny</span><span class="chip pop" data-slowo="parze" data-po="0.5" style="background:var(--roz)">❌ brak rymu</span></div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="parze"><span class="nr">1</span>las - pas</div><div class="linia pop" data-slowo="parze" data-po="0.2"><span class="nr">2</span>dom - las</div><div class="linia pop" data-slowo="parze" data-po="0.4"><span class="nr">3</span>góra - chmura</div><div class="linia pop" data-slowo="parze" data-po="0.6"><span class="nr">4</span>noc - kot</div><div class="linia pop" data-slowo="parze" data-po="0.8"><span class="nr">5</span>kwiat - stół</div><div class="linia pop" data-slowo="parze" data-po="1.0"><span class="nr">6</span>lato - tato</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="08-odpowiedz2"><span class="czesc c3">3 · RYM</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Jaki to rym?</div><div class="opcje"><span class="chip" style="background:var(--zielony)">🎯 dokładny</span><span class="chip" style="background:var(--fiolet)">〰️ niedokładny</span><span class="chip" style="background:var(--roz)">❌ brak rymu</span></div><div class="lista" style="width:1140px"><div class="linia" data-slowo="pas"><span class="nr">1</span>las - pas<span class="etyk o-znak o-razem" style="background:var(--zielony)">dokładny</span></div><div class="linia" data-slowo="Dom"><span class="nr">2</span>dom - las<span class="etyk o-znak o-razem" style="background:var(--roz)">brak rymu</span><span class="dlaczego o-wpis o-razem">inna samogłoska</span></div><div class="linia" data-slowo="chmura"><span class="nr">3</span>góra - chmura<span class="etyk o-znak o-razem" style="background:var(--zielony)">dokładny</span></div><div class="linia" data-slowo="Noc"><span class="nr">4</span>noc - kot<span class="etyk o-znak o-razem" style="background:var(--fiolet)">niedokładny</span><span class="dlaczego o-wpis o-razem">zgadza się samogłoska</span></div><div class="linia" data-slowo="Kwiat"><span class="nr">5</span>kwiat - stół<span class="etyk o-znak o-razem" style="background:var(--roz)">brak rymu</span></div><div class="linia" data-slowo="tato"><span class="nr">6</span>lato - tato<span class="etyk o-znak o-razem" style="background:var(--zielony)">dokładny</span></div></div></section>
+<section class="scena" data-id="09-refren"><span class="czesc c4 zjaw" data-t="0">4 · REFREN</span><h2 class="naglowek wjazd-dol" data-t="0">Refren 🔁</h2><div class="karta pop" data-slowo="powtarza" style="border-color:var(--ak);width:900px;margin:16px auto 0"><div class="emo">🔁</div><div class="nazwa" style="color:var(--ak)">refren = zwrotka, która się powtarza</div><div class="opis">w hymnie: „Marsz, marsz, Dąbrowski...”</div></div><div class="lista" style="width:1000px"><div class="linia pop" data-slowo="kropki">✍️ zapisujemy raz w całości, potem: <b>Marsz, marsz...</b></div><div class="linia pop" data-slowo="złączym">🕰️ dawne formy: złączym = złączymy · przejdziem = przejdziemy</div></div></section>
+<section class="scena zadanie" data-id="10-zadanie3+60"><span class="czesc c4">4 · REFREN</span><div><span class="badge pop" data-t="0">ZADANIE 3 ✏️</span></div><div class="polecenie wjazd-dol" data-t="0.4">Co to jest: wers, strofa, rym czy refren?</div><div class="opcje"><span class="chip pop" data-slowo="numerze" style="background:var(--ak)">📏 wers</span><span class="chip pop" data-slowo="numerze" data-po="0.25" style="background:var(--fiolet)">📦 strofa</span><span class="chip pop" data-slowo="numerze" data-po="0.5" style="background:var(--zielony)">🎶 rym</span><span class="chip pop" data-slowo="numerze" data-po="0.75" style="background:var(--niebieski)">🔁 refren</span></div><div class="lista" style="width:1140px"><div class="linia pop" data-slowo="numerze"><span class="nr">1</span>„Biały śnieg przykrył boisko” - jedna linijka</div><div class="linia pop" data-slowo="numerze" data-po="0.2"><span class="nr">2</span>cztery linijki oddzielone odstępem</div><div class="linia pop" data-slowo="numerze" data-po="0.4"><span class="nr">3</span>boisko - wszystko</div><div class="linia pop" data-slowo="numerze" data-po="0.6"><span class="nr">4</span>zwrotka śpiewana po każdej strofie</div></div><div class="odliczanie"><div class="odliczanie-pasek"></div></div><div class="minuta">⏸ Masz minutę. Potrzebujesz więcej? Zatrzymaj film.</div></section>
+<section class="scena odp" data-id="11-odpowiedz3"><span class="czesc c4">4 · REFREN</span><div><span class="badge pop" data-t="0">SPRAWDZAMY ✅</span></div><div class="polecenie">Co to jest: wers, strofa, rym czy refren?</div><div class="opcje"><span class="chip" style="background:var(--ak)">📏 wers</span><span class="chip" style="background:var(--fiolet)">📦 strofa</span><span class="chip" style="background:var(--zielony)">🎶 rym</span><span class="chip" style="background:var(--niebieski)">🔁 refren</span></div><div class="lista" style="width:1140px"><div class="linia" data-slowo="wers"><span class="nr">1</span>„Biały śnieg przykrył boisko” - jedna linijka<span class="etyk o-znak o-razem" style="background:var(--ak)">wers</span></div><div class="linia" data-slowo="strofa"><span class="nr">2</span>cztery linijki oddzielone odstępem<span class="etyk o-znak o-razem" style="background:var(--fiolet)">strofa</span></div><div class="linia" data-slowo="rym"><span class="nr">3</span>boisko - wszystko<span class="etyk o-znak o-razem" style="background:var(--zielony)">rym</span></div><div class="linia" data-slowo="refren"><span class="nr">4</span>zwrotka śpiewana po każdej strofie<span class="etyk o-znak o-razem" style="background:var(--niebieski)">refren</span></div></div></section>
+<section class="scena zapamietaj" data-id="12-podsumowanie"><h2 class="naglowek pop" data-t="0">Zapamiętaj! 🧠</h2><div class="lista"><div class="linia pop" data-slowo="Wybicki">🎵 hymn: Mazurek Dąbrowskiego · Józef Wybicki, 1797</div><div class="linia pop" data-slowo="Strofa">📏 wers: jedna linijka · 📦 strofa (zwrotka): kilka wersów</div><div class="linia pop" data-slowo="Rym">🎶 rym: podobne końcówki · dokładny i niedokładny</div><div class="linia pop" data-slowo="Refren">🔁 refren: zwrotka, która się powtarza</div></div><div><span class="chip brawo pop" data-slowo="brawo">Brawo! 🎉</span></div></section>
+<button id="playBtn">▶ Odtwórz</button>
+</div>
+<script>window.AUDIO_SRC = 'audio/film1-sciezka.mp3';</script>
+<script src="timeline-film1.js"></script>
+<script src="player.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Zadanie pierwsze. Na ekranie jest wierszyk o kocie. Policz i powiedz: ile ma wersów, ile strof i ile wersów jest w jednej strofie. Masz minutę. Jeśli potrzebujesz więcej czasu, zatrzymaj film. Start!

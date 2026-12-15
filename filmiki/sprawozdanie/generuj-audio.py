@@ -34,6 +34,9 @@ ROOT = TU.parent.parent
 
 
 def klucz() -> str:
+    import os
+    if os.environ.get("ELEVEN_LABS_API_KEY"):  # jednorazowy klucz z innego konta
+        return os.environ["ELEVEN_LABS_API_KEY"]
     for line in (ROOT / ".env.local").read_text(encoding="utf-8").splitlines():
         if line.startswith("ELEVEN_LABS_API_KEY="):
             return line.split("=", 1)[1].strip().strip('"')
