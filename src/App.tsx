@@ -41,6 +41,7 @@ import { AutoVulcanUwaga } from './components/uwagi/AutoVulcanUwaga';
 import { AutoRefreshMaterials } from './components/lessons/AutoRefreshMaterials';
 import { RemoveRemedialLessons } from './components/lessons/RemoveRemedialLessons';
 import { DutyAlarm } from './components/timetable/DutyAlarm';
+import { AsystentNagrod } from './components/portal/AsystentNagrod';
 
 export default function App() {
   return (
@@ -54,6 +55,8 @@ export default function App() {
       <RemoveRemedialLessons />
       {/* Alarm dyzuru - na kazdym ekranie, tez w prezentacji. */}
       <DutyAlarm />
+      {/* Asystent nagrod z portalu ucznia: Ctrl+K na kazdym ekranie, tez w prezentacji. */}
+      <AsystentNagrod />
       <Routes>
       {/* Ekrany projektora - bez paska bocznego, pelny ekran */}
       {/* Trasa zostaje: uruchamia ja slajd "recap" w prezentacji lekcji (LessonPresent) */}

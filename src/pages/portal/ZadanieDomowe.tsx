@@ -24,6 +24,8 @@ import {
   type PytanieZadania,
 } from '../../lib/zadaniaDomowe';
 import { Arkusz, DolnyPrzycisk, GornyPasek, Karta, btnDrugi, btnGlowny } from './ui';
+import { Gwiazda, Pasek, Skrzynka, btnZloty } from './Nagrody';
+import { gwiazdki, pasekSkrzynki, xpZaProbe } from '../../lib/nagrody';
 import type { KontoUcznia } from './konto';
 
 type Odpowiedzi = Record<string, string>;
@@ -361,6 +363,7 @@ function Wynik({
   konto,
   wyniki,
   sekundy,
+  nagrody,
   onJeszcze,
   onGotowe,
 }: {
@@ -368,6 +371,7 @@ function Wynik({
   konto: KontoUcznia;
   wyniki: WynikPytania[];
   sekundy: number;
+  nagrody?: NagrodyZadania;
   onJeszcze: () => void;
   onGotowe: () => void;
 }) {
@@ -396,6 +400,10 @@ function Wynik({
     wyslane.current = true;
     void zapisz();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (nagrody) {
+    return <WynikZNagrodami procent={procent} punkty={punkty} maks={maks} zapis={zapis} onPonow={zapisz} nagrody={nagrody} onJeszcze={onJeszcze} onGotowe={onGotowe} />;
+  }
 
   const obwod = 2 * Math.PI * 52;
   return (
@@ -432,10 +440,122 @@ function Wynik({
   );
 }
 
-export function ZadanieDomowe({ lekcja, konto, onKoniec }: { lekcja: LekcjaZadania; konto: KontoUcznia; onKoniec: () => void }) {
+/** Pasek i skrzynka na ekranie wyniku (portal z wlaczonymi zadaniami z lekcji). */
+export interface NagrodyZadania {
+  /** Najlepszy wynik tej lekcji przed proba (0..1) albo null. */
+  najlepszyPrzed: number | null;
+  /** Punkty ucznia przed proba. */
+  xpPrzed: number;
+  /** Skrzynki do otwarcia przed proba. */
+  skrzynkiPrzed: number;
+  onSkrzynka: () => void;
+}
+
+function WynikZNagrodami({
+  procent,
+  punkty,
+  maks,
+  zapis,
+  onPonow,
+  nagrody,
+  onJeszcze,
+  onGotowe,
+}: {
+  procent: number;
+  punkty: number;
+  maks: number;
+  zapis: 'trwa' | 'ok' | 'blad';
+  onPonow: () => void;
+  nagrody: NagrodyZadania;
+  onJeszcze: () => void;
+  onGotowe: () => void;
+}) {
+  const ile = gwiazdki(procent);
+  const doszlo = xpZaProbe(procent, nagrody.najlepszyPrzed);
+  const przed = pasekSkrzynki(nagrody.xpPrzed);
+  const nowaSkrzynka = przed.w + doszlo >= przed.do;
+  const po = nowaSkrzynka ? przed.do : przed.w + doszlo;
+  const pokazSkrzynke = zapis === 'ok' && (nowaSkrzynka || nagrody.skrzynkiPrzed > 0);
+  return (
+    <div className="pt-8 text-center">
+      <div className="flex items-end justify-center gap-1.5">
+        {[1, 2, 3].map((i) => (
+          <span key={i} className={clsx('inline-block', i === 2 && '-translate-y-3')}>
+            <span className="portal-ruch inline-block animate-[portalWejscie_.45s_cubic-bezier(.16,1,.3,1)_both]" style={{ animationDelay: `${i * 120}ms` }}>
+              <Gwiazda pelna={i <= ile} className={i === 2 ? 'h-20 w-20' : 'h-16 w-16'} />
+            </span>
+          </span>
+        ))}
+      </div>
+      <h2 className="mt-4 text-3xl font-extrabold">{procent >= 1 ? 'Bezbłędnie!' : procent >= 0.7 ? 'Dobra robota!' : 'Ćwiczenie czyni mistrza'}</h2>
+      <p className="mt-1 text-lg font-bold text-[#5b5b57]">
+        {punkty} z {maks} dobrze
+      </p>
+      <Karta className="mt-6 !p-4 text-left">
+        <div className="flex items-baseline justify-between font-extrabold">
+          <span>Pasek do skrzynki</span>
+          <span className="text-[#c9751a] tabular-nums">{doszlo > 0 ? `+${doszlo}` : '+0'}</span>
+        </div>
+        <Pasek w={po} od={przed.w} do={przed.do} className="mt-2 !h-[18px]" />
+        <p className="mt-2 text-sm font-semibold text-[#5b5b57]">
+          {doszlo === 0
+            ? nagrody.najlepszyPrzed !== null
+              ? 'Pasek rośnie, gdy poprawisz swój najlepszy wynik.'
+              : 'Spróbuj jeszcze raz - każda dobra odpowiedź ładuje pasek.'
+            : procent < 1
+              ? `Im lepiej, tym więcej. Za ${maks}/${maks} byłoby +${xpZaProbe(1, nagrody.najlepszyPrzed)}.`
+              : 'Maksimum za tę lekcję!'}
+        </p>
+      </Karta>
+      {pokazSkrzynke && (
+        <div className="portal-ruch mt-5 animate-[portalWejscie_.5s_cubic-bezier(.16,1,.3,1)_.9s_both]">
+          <Skrzynka className="portal-ruch mx-auto h-28 w-32 animate-[portalTrzes_1.2s_ease-in-out_1.4s_infinite]" />
+          <p className="mt-1 text-xl font-extrabold">Skrzynka gotowa!</p>
+        </div>
+      )}
+      <p className="mt-4 text-sm text-[#5b5b57]">
+        {zapis === 'trwa' && 'Zapisuję…'}
+        {zapis === 'blad' && (
+          <span className="text-[#c0362c]">
+            Nie udało się zapisać.{' '}
+            <button type="button" onClick={onPonow} className="font-bold underline">Spróbuj jeszcze raz</button>
+          </span>
+        )}
+      </p>
+      <DolnyPrzycisk>
+        {pokazSkrzynke ? (
+          <div className="flex w-full flex-col gap-3">
+            <button type="button" className={btnZloty} onClick={nagrody.onSkrzynka}>Otwórz skrzynkę</button>
+            <button type="button" className={clsx(btnDrugi, 'w-full')} onClick={onGotowe}>Później</button>
+          </div>
+        ) : (
+          <>
+            <button type="button" className={clsx(btnDrugi, 'flex-1')} onClick={onJeszcze}>{ile === 3 ? 'Jeszcze raz' : 'Popraw'}</button>
+            <button type="button" className={clsx(btnGlowny, 'flex-1')} onClick={onGotowe}>Gotowe</button>
+          </>
+        )}
+      </DolnyPrzycisk>
+    </div>
+  );
+}
+
+export function ZadanieDomowe({
+  lekcja,
+  konto,
+  onKoniec,
+  bezNotatki = false,
+  nagrody,
+}: {
+  lekcja: LekcjaZadania;
+  konto: KontoUcznia;
+  onKoniec: () => void;
+  /** Notatke uczen widzial juz na ekranie lekcji - od razu zadania. */
+  bezNotatki?: boolean;
+  nagrody?: NagrodyZadania;
+}) {
   const [proba, setProba] = useState(0);
   const pytania = useMemo(() => pytaniaZadania(lekcja), [lekcja, proba]); // eslint-disable-line react-hooks/exhaustive-deps
-  const notatka = notatkaLekcji(lekcja);
+  const notatka = bezNotatki ? null : notatkaLekcji(lekcja);
   const [krok, setKrok] = useState<number>(notatka ? -1 : 0);
   const [wyniki, setWyniki] = useState<WynikPytania[]>([]);
   const [start, setStart] = useState(() => Date.now());
@@ -470,6 +590,7 @@ export function ZadanieDomowe({ lekcja, konto, onKoniec }: { lekcja: LekcjaZadan
         konto={konto}
         wyniki={wyniki}
         sekundy={Math.round((Date.now() - start) / 1000)}
+        nagrody={nagrody}
         onJeszcze={() => {
           setProba((p) => p + 1);
           setWyniki([]);

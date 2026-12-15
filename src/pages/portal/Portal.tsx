@@ -3,33 +3,49 @@
 // Uczen wpisuje login i haslo z kartki - w bazie nie ma jego imienia ani nazwiska.
 //
 // Dwa moduly:
-// - Zadania domowe: robia sie same z lekcji, ktore klasa ostatnio miala (notatka +
-//   przyklady z kart "Ćwiczymy razem"), dla chetnych i dla nieobecnych,
+// - Zadania domowe (klasy wlaczone w portal_ustawienia.klasy, od II semestru):
+//   mapa lekcji klasy (film, notatka, cwiczenia z kart "Ćwiczymy razem"), pasek
+//   do skrzynki, poziomy z ciekawostkami, plecak z nagrodami. Projekt:
+//   docs/zadania-domowe-semestr2.md, migracja 0049, src/lib/nagrody.ts i mapaLekcji.ts.
 // - Polski krok po kroku: kurs pisowni dla uczniow z innym jezykiem ojczystym
 //   (tylko konta z polski = true), co tydzien nowa lekcja (src/pages/Dyktando.tsx).
-// Funkcje w Supabase: portal_* i dyktando_* (migracje 0042-0045, uwagi nauczyciela 0047).
+// Funkcje w Supabase: portal_* i dyktando_* (migracje 0042-0049, uwagi nauczyciela 0047).
 
 import clsx from 'clsx';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getSupabase, isSupabaseConfigured } from '../../data/supabase';
 import { DYKTANDA, dostepneLekcje, type Jezyk } from '../../data/dyktanda';
 import { toDateKey } from '../../lib/dates';
-import { kluczZadania, maZadanie, type LekcjaZadania } from '../../lib/zadaniaDomowe';
+import { kluczZadania } from '../../lib/zadaniaDomowe';
 import { KartaUwag, KursPolski, doNiedzieli, lekcjaDoZrobienia, nowaWPoniedzialek } from '../Dyktando';
 import { doPoprawy, dzienMiesiac, lekcjaTygodnia, type UwagaUcznia } from '../../lib/dyktandoPostepy';
 import { ZadanieDomowe } from './ZadanieDomowe';
 import { usunKonto, wczytajKonto, zapiszKonto, type KontoUcznia, type WynikUcznia } from './konto';
 import { stanWyzwania } from '../../lib/wyzwanie';
-import { Ekran, Kafel, Karta, PasekWyzwania, Tydzien, btnCichy, btnGlowny } from './ui';
+import { kluczFilmu, mapa, najlepszyWynik, stanLekcji, zrobTeraz, type LekcjaPortalu, type StanLekcji } from '../../lib/mapaLekcji';
+import { doOtwarcia, poziom, type PostepUcznia } from '../../lib/nagrody';
+import { LekcjaEkran, MapaEkran, krotkiTytul, ladnaData } from './Mapa';
+import {
+  Awans,
+  KartaSkrzynki,
+  NawigacjaDolna,
+  OtwieranieSkrzynki,
+  PlecakEkran,
+  STYL_NAGROD,
+  WyzwanieKrotko,
+  ZnaczekPoziomu,
+  widzianyPoziom,
+  zapiszPoziom,
+  type Zakladka,
+} from './Nagrody';
+import { Ekran, Kafel, Karta, Tydzien, btnCichy, btnGlowny } from './ui';
 
-/**
- * Zadania domowe dla calych klas (z lekcji) i wyzwanie tygodnia - Bartek
- * wlacza je od nowego semestru. Do tego czasu portal to sam kurs
- * "Polski krok po kroku" (2026-11-27).
- */
-export const ZADANIA_Z_LEKCJI = false;
-
-type Widok = { co: 'start' } | { co: 'zadania' } | { co: 'zadanie'; lekcja: LekcjaZadania } | { co: 'polski'; lekcja?: string };
+type Widok =
+  | { co: Zakladka }
+  | { co: 'lekcja'; id: string }
+  | { co: 'cwiczenia'; id: string }
+  | { co: 'skrzynka' }
+  | { co: 'polski'; lekcja?: string };
 
 const pole =
   'mt-1.5 w-full rounded-2xl border-2 border-[#d6d5cf] bg-white px-4 py-3 text-xl font-semibold tracking-wide outline-none focus:border-[#22a95b]';
@@ -90,104 +106,12 @@ function Logowanie({ onZalogowany }: { onZalogowany: (k: KontoUcznia) => void })
   );
 }
 
-const ladnaData = (key: string | null) => {
-  if (!key) return '';
-  const [, m, d] = key.split('-');
-  return `${Number(d)}.${m}`;
-};
-
 function najlepszy(wyniki: WynikUcznia[] | null, klucz: string): WynikUcznia | undefined {
   return (wyniki ?? []).filter((w) => w.lekcja === klucz).sort((a, b) => b.punkty / b.maks - a.punkty / a.maks)[0];
 }
 
-function ListaZadan({
-  zadania,
-  wyniki,
-  onOtworz,
-  onWroc,
-}: {
-  zadania: LekcjaZadania[] | null;
-  wyniki: WynikUcznia[] | null;
-  onOtworz: (l: LekcjaZadania) => void;
-  onWroc: () => void;
-}) {
-  const doZrobienia = (zadania ?? []).filter((l) => !najlepszy(wyniki, kluczZadania(l.lekcja_id)));
-  const zrobione = (zadania ?? []).filter((l) => najlepszy(wyniki, kluczZadania(l.lekcja_id)));
-
-  const pozycja = (l: LekcjaZadania) => {
-    const w = najlepszy(wyniki, kluczZadania(l.lekcja_id));
-    return (
-      <li key={l.lekcja_id}>
-        <button
-          type="button"
-          onClick={() => onOtworz(l)}
-          className="flex w-full items-center gap-4 rounded-3xl bg-white p-4 text-left shadow-[0_3px_0_#e3e2dc] transition-transform active:translate-y-[2px]"
-        >
-          <span className={clsx('flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl', w ? 'bg-[#e7f7ec]' : 'bg-[#fff1dc]')} aria-hidden="true">
-            {w ? '✓' : '✏️'}
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[1.05rem] font-extrabold leading-snug">{l.tytul}</span>
-            <span className="block text-sm text-[#8a8a85]">lekcja {ladnaData(l.data)}</span>
-          </span>
-          {w ? (
-            <span className="shrink-0 font-extrabold text-[#17803f]">{w.punkty}/{w.maks}</span>
-          ) : (
-            <span className="shrink-0 rounded-full bg-[#f39a2d] px-3.5 py-1.5 text-sm font-bold text-white">Zrób</span>
-          )}
-        </button>
-      </li>
-    );
-  };
-
-  return (
-    <div>
-      <button type="button" onClick={onWroc} className={clsx(btnCichy, '-ml-3 mb-2')}>← Start</button>
-      <h1 className="text-[1.75rem] font-extrabold leading-tight">Zadania domowe</h1>
-      <p className="mt-1 text-[#5b5b57]">Z ostatnich lekcji. Dla chętnych i dla tych, których nie było.</p>
-      {zadania === null && <p className="mt-6 text-[#8a8a85]">Chwileczkę…</p>}
-      {zadania && zadania.length === 0 && (
-        <Karta className="mt-6 text-center">
-          <p className="text-4xl" aria-hidden="true">🌤️</p>
-          <p className="mt-2 font-bold">Na razie nic nowego.</p>
-          <p className="text-sm text-[#5b5b57]">Zadania pojawiają się same po lekcjach.</p>
-        </Karta>
-      )}
-      {doZrobienia.length > 0 && (
-        <>
-          <h2 className="mt-7 text-xs font-bold uppercase tracking-[0.08em] text-[#8a8a85]">Do zrobienia</h2>
-          <ul className="mt-3 space-y-3">{doZrobienia.map(pozycja)}</ul>
-        </>
-      )}
-      {zrobione.length > 0 && (
-        <>
-          <h2 className="mt-7 text-xs font-bold uppercase tracking-[0.08em] text-[#8a8a85]">Zrobione - możesz powtórzyć</h2>
-          <ul className="mt-3 space-y-3">{zrobione.map(pozycja)}</ul>
-        </>
-      )}
-    </div>
-  );
-}
-
-function Start({
-  konto,
-  zadania,
-  wyniki,
-  uwagi,
-  onWidok,
-  onPrzeczytane,
-  onWyloguj,
-}: {
-  konto: KontoUcznia;
-  zadania: LekcjaZadania[] | null;
-  wyniki: WynikUcznia[] | null;
-  uwagi: UwagaUcznia[];
-  onWidok: (w: Widok) => void;
-  onPrzeczytane: (u: UwagaUcznia) => void;
-  onWyloguj: () => void;
-}) {
-  const aktywneDni = new Set((wyniki ?? []).map((w) => toDateKey(new Date(w.created_at))));
-  const nowe = (zadania ?? []).filter((l) => !najlepszy(wyniki, kluczZadania(l.lekcja_id)));
+/** Kafel kursu "Polski krok po kroku" (konta z polski = true). */
+function KafelKursu({ konto, wyniki, uwagi, onWidok }: { konto: KontoUcznia; wyniki: WynikUcznia[] | null; uwagi: UwagaUcznia[]; onWidok: (w: Widok) => void }) {
   const zrobionePolski = DYKTANDA.filter((l) => najlepszy(wyniki, l.id)).length;
   const dzis = toDateKey(new Date());
   const { dostepne, nastepna } = dostepneLekcje(dzis);
@@ -229,31 +153,148 @@ function Start({
     if (!dostepne.length) return `Start ${dzienMiesiac(DYKTANDA[0].od)}`;
     return `Zrobione ${zrobionePolski}/${DYKTANDA.length}`;
   })();
+  return (
+    <Kafel
+      kolor="fiolet"
+      ikona="✍️"
+      tytul={
+        <>
+          Polski krok po kroku
+          <span className="block text-sm font-medium text-white/80">{es ? 'Polaco paso a paso' : 'Польська крок за кроком'}</span>
+        </>
+      }
+      opis={opisPolski}
+      postep={{ zrobione: zrobionePolski, wszystkie: DYKTANDA.length }}
+      onClick={() => onWidok({ co: 'polski' })}
+    />
+  );
+}
+
+function Naglowek({ konto, postep, onWyloguj }: { konto: KontoUcznia; postep: PostepUcznia | null; onWyloguj: () => void }) {
+  const es = konto.jezyk === 'es';
+  return (
+    <div className="flex items-center justify-between gap-2">
+      <p className="rounded-full bg-white px-3 py-1 text-sm font-bold text-[#5b5b57] shadow-[0_2px_0_#e3e2dc]">
+        {konto.login || 'uczeń'}
+        {konto.klasa && <span className="font-normal text-[#9a9993]"> · {konto.klasa}</span>}
+      </p>
+      <span className="flex items-center gap-1">
+        {postep?.wlaczone && <ZnaczekPoziomu xp={postep.xp} />}
+        <button type="button" onClick={onWyloguj} className={btnCichy}>
+          Wyloguj{konto.polski && <span className="font-normal text-[#8a8a85]"> · {es ? 'Salir' : 'Вийти'}</span>}
+        </button>
+      </span>
+    </div>
+  );
+}
+
+/** Start dla klas z zadaniami z lekcji: skrzynka, jedna lekcja do zrobienia, tydzien. */
+function StartZadania({
+  konto,
+  postep,
+  lekcje,
+  wyniki,
+  uwagi,
+  onWidok,
+  onPrzeczytane,
+  onWyloguj,
+}: {
+  konto: KontoUcznia;
+  postep: PostepUcznia;
+  lekcje: LekcjaPortalu[] | null;
+  wyniki: WynikUcznia[] | null;
+  uwagi: UwagaUcznia[];
+  onWidok: (w: Widok) => void;
+  onPrzeczytane: (u: UwagaUcznia) => void;
+  onWyloguj: () => void;
+}) {
+  const teraz = lekcje ? zrobTeraz(lekcje, wyniki ?? []) : null;
+  const wyzwanie = stanWyzwania(wyniki ?? []);
   const nieprzeczytane = uwagi.filter((u) => !u.przeczytana_at);
-  const tlum = (ua: string, es: string) => (konto.polski ? <span className="block text-sm font-medium text-white/80">{konto.jezyk === 'es' ? es : ua}</span> : null);
-  /** Tlumaczenie w jednej linii obok polskiego (tylko konta kursu). */
+  const ilePytanMeta = (s: StanLekcji) => [s.filmy.length ? 'film' : null, s.cwiczenia ? 'ćwiczenia' : null].filter(Boolean).join(' + ');
+
+  return (
+    <div>
+      <Naglowek konto={konto} postep={postep} onWyloguj={onWyloguj} />
+      <h1 className="mt-5 text-[2rem] font-extrabold leading-tight">Cześć!</h1>
+      <div className="mt-4 space-y-4">
+        {konto.polski && nieprzeczytane.length > 0 && (
+          <KartaUwag
+            uwagi={nieprzeczytane}
+            jezyk={konto.jezyk}
+            onOtworz={(lekcja) => {
+              nieprzeczytane.filter((u) => u.lekcja === lekcja).forEach(onPrzeczytane);
+              onWidok({ co: 'polski', lekcja });
+            }}
+            onPrzeczytane={onPrzeczytane}
+          />
+        )}
+        <KartaSkrzynki postep={postep} onOtworz={() => onWidok({ co: 'skrzynka' })} />
+
+        <div>
+          <h2 className="mb-2 mt-6 text-sm font-extrabold text-[#5b5b57]">{teraz?.zrobiona ? 'Popraw wynik' : 'Zrób teraz'}</h2>
+          {lekcje === null ? (
+            <Karta>
+              <p className="text-[#8a8a85]">Chwileczkę…</p>
+            </Karta>
+          ) : teraz ? (
+            <Karta className="!p-4">
+              {teraz.lekcja.nieobecny && !teraz.zrobiona && (
+                <span className="mb-2 inline-block rounded-full bg-[#fde8e6] px-3 py-1 text-sm font-extrabold text-[#c0362c]">Nie było cię - nadrób</span>
+              )}
+              <p className="text-xl font-extrabold leading-tight">{krotkiTytul(teraz.lekcja.tytul)}</p>
+              <p className="mt-1 text-sm font-semibold text-[#8a8a85]">
+                {teraz.lekcja.data ? `lekcja ${ladnaData(teraz.lekcja.data)} · ` : ''}
+                {ilePytanMeta(teraz)}
+              </p>
+              <button type="button" className={clsx(btnGlowny, 'mt-4 w-full')} onClick={() => onWidok({ co: 'lekcja', id: teraz.lekcja.lekcja_id })}>
+                {teraz.zrobiona ? 'Poprawiam' : 'Zaczynam'}
+              </button>
+            </Karta>
+          ) : (
+            <Karta className="!p-4">
+              <p className="font-extrabold">{lekcje.length ? 'Wszystko zrobione na 3 gwiazdki!' : 'Na razie nic nowego.'}</p>
+              <p className="text-sm text-[#5b5b57]">{lekcje.length ? 'Nowa lekcja pojawi się po następnej lekcji w klasie.' : 'Lekcje pojawiają się tu same po lekcjach w klasie.'}</p>
+            </Karta>
+          )}
+        </div>
+
+        <WyzwanieKrotko teraz={wyzwanie.teraz} cel={wyzwanie.cel} dniDoKonca={wyzwanie.dniDoKonca} />
+
+        {konto.polski && <KafelKursu konto={konto} wyniki={wyniki} uwagi={uwagi} onWidok={onWidok} />}
+      </div>
+    </div>
+  );
+}
+
+/** Start dla kont bez zadan z lekcji (na razie tylko kurs "Polski krok po kroku"). */
+function StartKurs({
+  konto,
+  wyniki,
+  uwagi,
+  onWidok,
+  onPrzeczytane,
+  onWyloguj,
+}: {
+  konto: KontoUcznia;
+  wyniki: WynikUcznia[] | null;
+  uwagi: UwagaUcznia[];
+  onWidok: (w: Widok) => void;
+  onPrzeczytane: (u: UwagaUcznia) => void;
+  onWyloguj: () => void;
+}) {
+  const aktywneDni = new Set((wyniki ?? []).map((w) => toDateKey(new Date(w.created_at))));
+  const nieprzeczytane = uwagi.filter((u) => !u.przeczytana_at);
+  const es = konto.jezyk === 'es';
   const obok = (ua: string, esTekst: string) => (konto.polski ? <span className="font-normal text-[#8a8a85]"> · {es ? esTekst : ua}</span> : null);
 
   return (
     <div>
-      <div className="flex items-center justify-between">
-        <p className="rounded-full bg-white px-3 py-1 text-sm font-bold text-[#5b5b57] shadow-[0_2px_0_#e3e2dc]">
-          {konto.login || 'uczeń'}
-          {konto.klasa && <span className="font-normal text-[#9a9993]"> · {konto.klasa}</span>}
-        </p>
-        <button type="button" onClick={onWyloguj} className={btnCichy}>
-          Wyloguj{obok('Вийти', 'Salir')}
-        </button>
-      </div>
+      <Naglowek konto={konto} postep={null} onWyloguj={onWyloguj} />
       <h1 className="mt-5 text-[2rem] font-extrabold leading-tight">
         Dla ciebie
         {konto.polski && <span className="block text-lg font-semibold text-[#8a8a85]">{es ? 'Para ti' : 'Для тебе'}</span>}
       </h1>
-      {ZADANIA_Z_LEKCJI && (
-        <div className="mt-4">
-          <PasekWyzwania {...stanWyzwania(wyniki ?? [])} />
-        </div>
-      )}
       <Karta className="mt-4">
         <p className="mb-3 text-sm font-bold text-[#5b5b57]">
           Dni z ćwiczeniami w tym tygodniu{obok('Дні з вправами цього тижня', 'Días con ejercicios esta semana')}
@@ -272,30 +313,13 @@ function Start({
             onPrzeczytane={onPrzeczytane}
           />
         )}
-        {ZADANIA_Z_LEKCJI && <Kafel
-          kolor="pomarancz"
-          ikona="✏️"
-          tytul={<>Zadania domowe{tlum('Домашні завдання', 'Tareas')}</>}
-          opis={zadania === null ? 'Chwileczkę…' : nowe.length ? `${nowe.length} do zrobienia z ostatnich lekcji` : 'Wszystko zrobione - możesz powtórzyć'}
-          postep={zadania && zadania.length ? { zrobione: zadania.length - nowe.length, wszystkie: zadania.length } : undefined}
-          onClick={() => onWidok({ co: 'zadania' })}
-        />}
-        {!ZADANIA_Z_LEKCJI && !konto.polski && (
+        {!konto.polski && (
           <Karta className="text-center">
             <p className="text-4xl" aria-hidden="true">🌤️</p>
             <p className="mt-2 font-bold">Zadania z lekcji pojawią się od nowego semestru.</p>
           </Karta>
         )}
-        {konto.polski && (
-          <Kafel
-            kolor="fiolet"
-            ikona="✍️"
-            tytul={<>Polski krok po kroku{tlum('Польська крок за кроком', 'Polaco paso a paso')}</>}
-            opis={opisPolski}
-            postep={{ zrobione: zrobionePolski, wszystkie: DYKTANDA.length }}
-            onClick={() => onWidok({ co: 'polski' })}
-          />
-        )}
+        {konto.polski && <KafelKursu konto={konto} wyniki={wyniki} uwagi={uwagi} onWidok={onWidok} />}
       </div>
     </div>
   );
@@ -305,37 +329,54 @@ export function Portal() {
   const [konto, setKonto] = useState<KontoUcznia | null>(wczytajKonto);
   const [widok, setWidok] = useState<Widok>({ co: 'start' });
   const [wyniki, setWyniki] = useState<WynikUcznia[] | null>(null);
-  const [zadania, setZadania] = useState<LekcjaZadania[] | null>(null);
+  const [postep, setPostep] = useState<PostepUcznia | null>(null);
+  const [lekcje, setLekcje] = useState<LekcjaPortalu[] | null>(null);
   const [uwagi, setUwagi] = useState<UwagaUcznia[]>([]);
+  const [awans, setAwans] = useState(false);
 
   useEffect(() => {
     document.title = 'Zadania domowe';
   }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [widok]);
 
   const wyloguj = useCallback(() => {
     usunKonto();
     setKonto(null);
     setWidok({ co: 'start' });
     setWyniki(null);
-    setZadania(null);
+    setPostep(null);
+    setLekcje(null);
     setUwagi([]);
   }, []);
 
   const odswiez = useCallback(async () => {
     if (!konto) return;
     const sb = getSupabase();
-    const [w, z, k, u] = await Promise.all([
+    const [w, k, u, p, l] = await Promise.all([
       sb.rpc('dyktando_moje_wyniki', { p_id: konto.id, p_haslo: konto.haslo }),
-      ZADANIA_Z_LEKCJI ? sb.rpc('portal_zadania', { p_id: konto.id, p_haslo: konto.haslo }) : Promise.resolve({ data: [], error: null }),
       sb.rpc('portal_konto', { p_id: konto.id, p_haslo: konto.haslo }),
       // Bez migracji 0047 funkcji nie ma - wtedy po prostu brak uwag.
       sb.rpc('dyktando_moje_uwagi', { p_id: konto.id, p_haslo: konto.haslo }),
+      // Bez migracji 0049 - portal dziala jak przed zadaniami z lekcji.
+      sb.rpc('portal_postep', { p_id: konto.id, p_haslo: konto.haslo }),
+      sb.rpc('portal_lekcje', { p_id: konto.id, p_haslo: konto.haslo }),
     ]);
     // Haslo zmienione przez nauczyciela - trzeba wpisac nowe z kartki.
     if (w.error?.code === '28P01' || k.error?.code === '28P01') return wyloguj();
     setWyniki((w.data ?? []) as WynikUcznia[]);
-    setZadania(((z.data ?? []) as LekcjaZadania[]).filter(maZadanie));
     setUwagi(u.error ? [] : ((u.data ?? []) as UwagaUcznia[]));
+    const nowyPostep = p.error ? null : (p.data as PostepUcznia);
+    setPostep(nowyPostep);
+    setLekcje(l.error ? [] : ((l.data ?? []) as LekcjaPortalu[]));
+    if (nowyPostep?.wlaczone) {
+      const nr = poziom(nowyPostep.xp).nr;
+      const widziany = widzianyPoziom(konto.id);
+      if (widziany === null) zapiszPoziom(konto.id, nr);
+      else if (nr > widziany) setAwans(true);
+    }
     const dane = (k.data as Array<{ login: string; jezyk: Jezyk; polski: boolean; klasa: string | null }> | null)?.[0];
     if (dane) {
       const nowe: KontoUcznia = { ...konto, login: dane.login ?? konto.login, jezyk: dane.jezyk === 'es' ? 'es' : 'ua', polski: dane.polski, klasa: dane.klasa };
@@ -363,10 +404,31 @@ export function Portal() {
     [konto],
   );
 
+  /** Film obejrzany (80%) - raz na lekcje, +5 do paska. */
+  const filmObejrzany = useCallback(
+    async (lekcjaId: string) => {
+      if (!konto || (wyniki ?? []).some((w) => w.lekcja === kluczFilmu(lekcjaId))) return;
+      await getSupabase().rpc('dyktando_zapisz', {
+        p_id: konto.id,
+        p_haslo: konto.haslo,
+        p_lekcja: kluczFilmu(lekcjaId),
+        p_punkty: 1,
+        p_maks: 1,
+        p_bledy: [],
+        p_sekundy: null,
+      });
+      void odswiez();
+    },
+    [konto, wyniki, odswiez],
+  );
 
   useEffect(() => {
     void odswiez();
   }, [konto?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const dzialy = useMemo(() => (lekcje ? mapa(lekcje, wyniki ?? []) : null), [lekcje, wyniki]);
+  const teraz = useMemo(() => (lekcje ? zrobTeraz(lekcje, wyniki ?? []) : null), [lekcje, wyniki]);
+  const lekcjaWidoku = widok.co === 'lekcja' || widok.co === 'cwiczenia' ? lekcje?.find((l) => l.lekcja_id === widok.id) : undefined;
 
   if (!isSupabaseConfigured()) {
     return (
@@ -389,29 +451,69 @@ export function Portal() {
     );
   }
 
+  const zadania = !!postep?.wlaczone;
+  const zakladka = widok.co === 'start' || widok.co === 'lekcje' || widok.co === 'plecak' ? widok.co : null;
+
   return (
     <Ekran>
-      {widok.co === 'start' && (
-        <Start
+      <style>{STYL_NAGROD}</style>
+      {widok.co === 'start' &&
+        (zadania && postep ? (
+          <StartZadania
+            konto={konto}
+            postep={postep}
+            lekcje={lekcje}
+            wyniki={wyniki}
+            uwagi={uwagi}
+            onWidok={setWidok}
+            onPrzeczytane={(u) => przeczytane([u])}
+            onWyloguj={wyloguj}
+          />
+        ) : (
+          <StartKurs konto={konto} wyniki={wyniki} uwagi={uwagi} onWidok={setWidok} onPrzeczytane={(u) => przeczytane([u])} onWyloguj={wyloguj} />
+        ))}
+      {widok.co === 'lekcje' && <MapaEkran dzialy={dzialy} teraz={teraz} onOtworz={(s) => setWidok({ co: 'lekcja', id: s.lekcja.lekcja_id })} />}
+      {widok.co === 'plecak' && <PlecakEkran postep={postep} />}
+      {widok.co === 'lekcja' && lekcjaWidoku && (
+        <LekcjaEkran
+          s={stanLekcji(lekcjaWidoku, wyniki ?? [])}
           konto={konto}
-          zadania={zadania}
-          wyniki={wyniki}
-          uwagi={uwagi}
-          onWidok={setWidok}
-          onPrzeczytane={(u) => przeczytane([u])}
-          onWyloguj={wyloguj}
+          onCwiczenia={() => setWidok({ co: 'cwiczenia', id: lekcjaWidoku.lekcja_id })}
+          onFilm={() => void filmObejrzany(lekcjaWidoku.lekcja_id)}
+          onWroc={() => setWidok({ co: 'lekcje' })}
         />
       )}
-      {widok.co === 'zadania' && (
-        <ListaZadan zadania={zadania} wyniki={wyniki} onOtworz={(lekcja) => setWidok({ co: 'zadanie', lekcja })} onWroc={() => setWidok({ co: 'start' })} />
-      )}
-      {widok.co === 'zadanie' && (
+      {widok.co === 'cwiczenia' && lekcjaWidoku && (
         <ZadanieDomowe
-          lekcja={widok.lekcja}
+          lekcja={lekcjaWidoku}
           konto={konto}
+          bezNotatki
+          nagrody={
+            postep
+              ? {
+                  najlepszyPrzed: najlepszyWynik(wyniki ?? [], kluczZadania(lekcjaWidoku.lekcja_id)),
+                  xpPrzed: postep.xp,
+                  skrzynkiPrzed: doOtwarcia(postep),
+                  onSkrzynka: () => {
+                    void odswiez();
+                    setWidok({ co: 'skrzynka' });
+                  },
+                }
+              : undefined
+          }
           onKoniec={() => {
-            setWidok({ co: 'zadania' });
+            setWidok({ co: 'lekcja', id: lekcjaWidoku.lekcja_id });
             void odswiez();
+          }}
+        />
+      )}
+      {widok.co === 'skrzynka' && (
+        <OtwieranieSkrzynki
+          konto={konto}
+          ile={Math.max(1, doOtwarcia(postep))}
+          onKoniec={(otwarto, doPlecaka) => {
+            if (otwarto) void odswiez();
+            setWidok({ co: doPlecaka ? 'plecak' : 'start' });
           }}
         />
       )}
@@ -424,6 +526,16 @@ export function Portal() {
           onPrzeczytane={przeczytane}
           onWroc={() => setWidok({ co: 'start' })}
           onZapisano={() => void odswiez()}
+        />
+      )}
+      {zadania && zakladka && <NawigacjaDolna aktywna={zakladka} onZmien={(z) => setWidok({ co: z })} />}
+      {awans && postep && zakladka && (
+        <Awans
+          xp={postep.xp}
+          onZamknij={() => {
+            zapiszPoziom(konto.id, poziom(postep.xp).nr);
+            setAwans(false);
+          }}
         />
       )}
     </Ekran>

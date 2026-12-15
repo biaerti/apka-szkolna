@@ -482,7 +482,7 @@ export function DyktandaPanel({ klasaId = null }: { klasaId?: string | null }) {
     setBlad(null);
     const lista = (u.data ?? []) as UczenDyktanda[];
     setUczniowie(lista);
-    setWyniki(((w.data ?? []) as WynikDyktanda[]).filter((x) => !x.lekcja.startsWith('zd:')));
+    setWyniki(((w.data ?? []) as WynikDyktanda[]).filter((x) => !x.lekcja.startsWith('zd:') && !x.lekcja.startsWith('film:')));
     setUwagiDzialaja(!n.error);
     setUwagi(n.error ? [] : ((n.data ?? []) as UwagaDyktanda[]));
     const odszyfrowane: Record<string, string> = {};

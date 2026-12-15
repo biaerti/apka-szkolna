@@ -9,6 +9,7 @@ import clsx from 'clsx';
 import { PageHeader } from '../components/ui/PageHeader';
 import { DyktandaPanel } from '../components/dyktanda/DyktandaPanel';
 import { KontaPanel } from '../components/portal/KontaPanel';
+import { NagrodyPanel } from '../components/portal/NagrodyPanel';
 import { OdZeraPanel } from '../components/odzera/OdZeraPanel';
 import { useStore } from '../data/store';
 
@@ -73,17 +74,25 @@ export function ZadaniaDomowe() {
         </div>
       </section>
 
-      <details className="mt-12 max-w-4xl rounded-xl border border-gray-200 bg-white p-4">
-        <summary className="cursor-pointer text-base font-semibold text-gray-900">
-          Zadania domowe dla całych klas <span className="font-normal text-gray-500">- od nowego semestru</span>
-        </summary>
-        <p className="mt-2 text-sm text-gray-600">
-          Uczniowie tego jeszcze nie widzą (włącza się w src/pages/portal/Portal.tsx, ZADANIA_Z_LEKCJI). Konta można założyć wcześniej.
+      <section aria-labelledby="modul-z-lekcji" className="mt-12 max-w-5xl">
+        <h2 id="modul-z-lekcji" className="text-lg font-semibold text-gray-900">
+          Zadania z lekcji
+        </h2>
+        <p className="mt-1 max-w-2xl text-sm leading-6 text-gray-600">
+          Uczeń widzi mapę lekcji, które klasa już miała (film, notatka, ćwiczenia z kart „Ćwiczymy razem”). Za ćwiczenia ładuje się pasek do skrzynki, a ze
+          skrzynek rzadko wypadają nagrody: joker na kole, notatka do wklejenia, podwójny plus, podpowiedź na sprawdzianie, poprowadzenie lekcji. Uczeń mówi
+          na lekcji, czego chce użyć, a Ty odznaczasz to w asystencie (Ctrl+K albo „Nagrody” u góry).
         </p>
-        <div className="mt-4">
-          <KontaPanel klasaId={klasaId} />
+        <div className="mt-5">
+          <NagrodyPanel klasaId={klasaId} />
         </div>
-      </details>
+        <details className="mt-6 rounded-xl border border-gray-200 bg-white p-4">
+          <summary className="cursor-pointer text-base font-semibold text-gray-900">Konta i kartki dla rodziców</summary>
+          <div className="mt-4">
+            <KontaPanel klasaId={klasaId} />
+          </div>
+        </details>
+      </section>
     </div>
   );
 }

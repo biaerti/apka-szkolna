@@ -24,6 +24,8 @@ export function poczatekTygodnia(d: Date): string {
 export function zadaniaWTygodniach(wpisy: WpisAktywnosci[]): Map<string, number> {
   const zbiory = new Map<string, Set<string>>();
   for (const w of wpisy) {
+    // Obejrzany film (film:<lekcja>) to nie zadanie - tak samo liczy portal_xp.
+    if (w.lekcja.startsWith('film:')) continue;
     const t = poczatekTygodnia(new Date(w.created_at));
     if (!zbiory.has(t)) zbiory.set(t, new Set());
     zbiory.get(t)!.add(w.lekcja);

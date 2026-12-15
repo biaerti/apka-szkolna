@@ -8,6 +8,7 @@ import { UwagiPrzypomnienie, useUwagiDoWpisania } from '../uwagi/UwagiPrzypomnie
 import { IncomingUwagaToast } from '../uwagi/IncomingUwagaToast';
 import { usePilneWazneInfo } from '../wazneinfo/WazneInfoAlarm';
 import { useDarkMode } from '../../lib/theme';
+import { otworzAsystentaNagrod } from '../portal/AsystentNagrod';
 
 // Krotkie menu - nauczyciel ma nie byc "milionerem na zakladkach, ktorych nie
 // bedzie uzywal". Powtorka, Kalendarz i Statystyki zostaly wpiete w inne ekrany
@@ -88,7 +89,16 @@ export function AppShell() {
         </div>
       </aside>
       <main className="box-border w-full min-w-0 max-w-full flex-1 overflow-y-auto px-4 py-5 sm:px-6 md:w-auto md:px-8 md:py-6">
-        <div className="-mt-2 mb-1 flex justify-end md:-mt-3">
+        <div className="-mt-2 mb-1 flex justify-end gap-1 md:-mt-3">
+          {/* Asystent nagrod z portalu ucznia (joker, notatka...) - tez Ctrl+K. */}
+          <button
+            type="button"
+            onClick={otworzAsystentaNagrod}
+            title="Nagrody uczniów (Ctrl+K)"
+            className="rounded-md px-2.5 py-1.5 text-sm font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+          >
+            Nagrody <span className="hidden text-xs text-gray-400 sm:inline">Ctrl+K</span>
+          </button>
           <ThemeToggle dark={dark} onToggle={toggleDark} />
         </div>
         <Outlet />
