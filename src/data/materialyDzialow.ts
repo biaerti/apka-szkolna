@@ -33,6 +33,7 @@ export const MATERIALY_DZIALOW: MaterialyDzialu[] = [
   { grade: 'IV', dzial: 'Rozdział III. Od pomysłu do działania', folder: 'klasa4-rozdzial3', karta: true, kartaFolder: 'klasa4-rozdzial3-powtorka', zeszyt: false, domowe: true, sprawdzianProjektor: true },
   { grade: 'V', dzial: 'Dział 1 - W poszukiwaniu przyjaźni', folder: 'klasa5-dzial1', karta: true, zeszyt: false, sprawdzianProjektor: true },
   { grade: 'V', dzial: 'Dział 2 - Uwaga, uczucia!', folder: 'klasa5-dzial2', karta: true, domowe: true, sprawdzianProjektor: true },
+  { grade: 'V', dzial: 'Dział 3 - Ideały, autorytety, idole', folder: 'klasa5-dzial3', karta: true, zeszyt: false, domowe: true, sprawdzianProjektor: true },
 ];
 
 export function materialyDzialu(grade: string, dzial: string | undefined): MaterialyDzialu | undefined {

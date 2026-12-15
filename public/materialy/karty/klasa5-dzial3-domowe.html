@@ -1,0 +1,560 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Poćwicz przed sprawdzianem</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap&subset=latin-ext');
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap&subset=latin-ext');
+:root { --krem: #FFF7EA; --pom: #F58220; --roz: #E8425A; --ciemny: #4A3B32; --szary: #7a6a5c; --ramka: #e2d3bd; --ziel: #2E9E5B; --nieb: #3C7DD9; --fiol: #8A4FD0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Nunito', sans-serif; color: var(--ciemny); font-size: 11.5pt; line-height: 1.4; }
+h1, h2, h3 { font-family: 'Baloo 2', sans-serif; line-height: 1.1; }
+mark { background: #ffe066; border-radius: 3px; padding: 0 2px; color: inherit; }
+s { color: var(--roz); }
+
+@page { size: A4; margin: 9mm 10mm 9mm; }
+body { font-size: 10pt; line-height: 1.3; }
+.gora { display: flex; align-items: flex-end; gap: 5mm; border-bottom: 2.5px solid var(--ciemny); padding-bottom: 1.5mm; }
+.gora h1 { font-size: 19pt; }
+.gora .pod { font-family: 'Baloo 2'; font-size: 12pt; color: var(--szary); }
+.gora h1, .gora .pod { white-space: nowrap; }
+.gora .imie { margin-left: auto; font-size: 10pt; color: var(--szary); white-space: nowrap; overflow: hidden; min-width: 0; }
+.gora .rozw { margin-left: auto; font-family: 'Caveat'; font-size: 20pt; color: var(--czerw); }
+.temat { display: grid; grid-template-columns: 58mm 1fr; gap: 4mm; padding: 2.6mm 0; border-bottom: 1px dashed var(--ramka); break-inside: avoid; }
+.wiedza { background: var(--k9); border-left: 3px solid var(--k); border-radius: 0 3mm 3mm 0; padding: 2mm 3mm; font-size: 9.2pt; line-height: 1.3; }
+.wiedza h2 { font-size: 12.5pt; color: var(--k); margin-bottom: 1mm; display: flex; align-items: center; gap: 1.8mm; }
+.wiedza h2 span { background: var(--k); color: #fff; border-radius: 99px; min-width: 5.5mm; height: 5.5mm; font-size: 10pt; display: inline-flex; align-items: center; justify-content: center; }
+.wiedza p + p { margin-top: 1mm; }
+.wiedza .przedmiot { display: block; width: 100%; max-height: 28mm; object-fit: contain; margin-top: 2mm; background: #fff; }
+.zad + .zad { margin-top: 1.8mm; }
+.pol { font-weight: 800; }
+.pol .nr { display: inline-block; background: var(--k); color: #fff; border-radius: 99px; padding: 0 1.8mm; font-size: 8.5pt; margin-right: .5mm; }
+.linie { margin: .6mm 0 0 2mm; line-height: 2; }
+.wiersz { margin: 1.2mm 0 1mm 8mm; padding: .5mm 0 .5mm 4mm; border-left: 2px solid var(--k45); font-size: 10.5pt; line-height: 1.55; font-style: italic; }
+.wiersz .przerwa { height: 2mm; }
+.pyt { display: grid; grid-template-columns: max-content 1fr; column-gap: 3mm; row-gap: 1mm; align-items: end; margin: .6mm 0 0 2mm; line-height: 1.9; }
+.pyt .p { font-weight: 700; }
+.pyt .o .luka { display: block; min-width: 0 !important; max-width: 95mm; margin: 0; }
+.linie.k2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4mm; }
+.linie.k3 { display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 3mm; }
+.linie.k4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 3mm; }
+.luka { display: inline-block; border-bottom: 1.3px dotted #8d7b6b; height: 5.2mm; vertical-align: -1.2mm; text-align: center; margin: 0 .8mm; position: relative; }
+.luka.dluga { min-width: 0 !important; display: block; margin: .3mm 0 0 0; }
+.l:has(.luka.dluga) { margin-bottom: .6mm; }
+.pis { font-family: 'Caveat'; font-weight: 700; font-size: 14.5pt; color: var(--czerw); line-height: 1; white-space: nowrap; padding: 0 1mm; }
+.luka.dluga .pis { white-space: normal; }
+.wybor { display: inline-flex; flex-wrap: wrap; gap: 1.2mm 1.5mm; margin-left: .5mm; }
+.opc { white-space: nowrap; padding: 0 1.6mm; border: 1.5px solid transparent; border-radius: 99px; background: #f6efe4; line-height: 1.5; }
+.opc.zakr { border-color: var(--czerw); background: #fff; }
+.podkr { text-decoration: underline 2px var(--czerw); text-underline-offset: 2px; }
+.podkr.fal, .podkr.zyg { text-decoration: none; padding-bottom: 5px; background-repeat: repeat-x; background-position: left bottom; }
+.podkr.fal { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6'%3E%3Cpath d='M0 3 Q3 0 6 3 T12 3' fill='none' stroke='%23D62828' stroke-width='1.5'/%3E%3C/svg%3E"); }
+.podkr.zyg { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='7'%3E%3Cpolyline points='0,6 4,1 8,6' fill='none' stroke='%23D62828' stroke-width='1.5' stroke-linejoin='miter'/%3E%3C/svg%3E"); }
+.tab { margin: 1mm 0 0 2mm; border-collapse: collapse; }
+.tab th { background: var(--k); color: #fff; font-family: 'Baloo 2'; font-size: 9.5pt; padding: .4mm 2.5mm; text-align: left; }
+.tab td { border: 1px solid var(--ramka); padding: .3mm 1.5mm; height: 7mm; }
+.tab:not(:has(thead)) td { min-width: 28mm; }
+.tab:not(:has(thead)) tr:first-child td { background: var(--k12); }
+.tab td .luka { border-bottom: none; }
+.tab td .luka.litera, .luka.litera { border-bottom: 1.5px solid #6b5a4b; margin: 0 .4mm; }
+.wiedza p.przyp { margin-top: .2mm; }
+.tab .wybor { flex-wrap: nowrap; }
+.tab .opc { font-size: 9pt; padding: 0 1.3mm; }
+.tab td:first-child { white-space: nowrap; }
+.stopka { margin-top: 2mm; text-align: center; font-size: 8.5pt; color: var(--szary); }
+.arkusz + .arkusz { break-before: page; }
+.gora .grupa { margin-left: auto; font-family: 'Baloo 2'; font-weight: 800; font-size: 15pt; color: #fff; background: var(--roz); border-radius: 2mm; padding: 0 3mm; line-height: 1.35; align-self: center; white-space: nowrap; }
+.gora .rozw + .grupa { margin-left: 0; }
+.dane { display: grid; grid-template-columns: 3fr 1.2fr 1.3fr; gap: 6mm; margin-top: 2mm; font-size: 9.5pt; color: var(--szary); }
+.dane span { border-bottom: 1px dotted var(--szary); padding-bottom: .5mm; }
+.temat.bez-wiedzy { display: block; break-inside: auto; padding: 1.8mm 0; }
+.para { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; border-bottom: 1px dashed var(--ramka); break-inside: avoid; }
+.para > .temat { border-bottom: 0; min-width: 0; }
+.sprawdzian .linie { line-height: 1.8; }
+.temat.bez-wiedzy .zad { break-inside: avoid; }
+.temat.bez-wiedzy > h2 { break-after: avoid; font-size: 12.5pt; color: var(--k); display: flex; align-items: center; gap: 1.8mm; margin-bottom: .6mm; }
+.temat.bez-wiedzy > h2 span { background: var(--k); color: #fff; border-radius: 99px; min-width: 5.5mm; height: 5.5mm; font-size: 10pt; display: inline-flex; align-items: center; justify-content: center; }
+.pol .pkt.ocena { display: inline-flex; align-items: center; gap: 1mm; font-size: 9.5pt; color: var(--ciemny); border: 0; padding: 0; line-height: 1.2; }
+.pol .pkt .kratka { display: inline-block; width: 8mm; height: 4.4mm; border: 1.3px solid var(--ciemny); border-radius: 1mm; background: #fff; }
+.pol .pkt { float: right; font-weight: 700; font-size: 8.5pt; color: var(--szary); border: 1px solid var(--ramka); border-radius: 2mm; padding: 0 1.5mm; margin-left: 2mm; }
+.lin { border-bottom: 1px solid #b9a894; height: 8mm; margin-left: 2mm; }
+.pisanie-ilustracja { display: grid; grid-template-columns: minmax(0, 1fr) 50mm; gap: 4mm; align-items: start; }
+.pisanie-ilustracja img { display: block; width: 100%; height: 58mm; object-fit: contain; }
+.rozwiazania .pisanie-ilustracja img { height: 45mm; }
+.pisanie-ilustracja.mala { grid-template-columns: minmax(0, 1fr) 40mm; }
+.pisanie-ilustracja.mala img { height: 35mm; }
+.sprawdzian .tab td { height: 6.5mm; }
+.wzor { margin: 1mm 0 0 2mm; font-family: 'Caveat'; font-weight: 700; font-size: 15pt; color: var(--czerw); line-height: 1.35; }
+.kryt { margin: 1mm 0 0 2mm; font-size: 9pt; color: var(--szary); }
+.kolko { border: 1.8px solid var(--czerw); border-radius: 50%; padding: 0 1.2mm; }
+.dane .wynik { border-bottom: 0; text-align: right; font-family: 'Baloo 2'; font-size: 12pt; font-weight: 800; color: var(--ciemny); }
+:root { --czerw: #D62828; }
+
+.duza { font-size: 12pt; line-height: 1.35; }
+.duza.sprawdzian .linie { line-height: 1.95; }
+.duza .temat.bez-wiedzy { padding: 2.4mm 0; break-inside: avoid; }
+.duza .temat.bez-wiedzy > h2 { font-size: 14pt; }
+.duza.sprawdzian .tab td { height: 9mm; }
+.duza .tab th { font-size: 11pt; }
+.duza .tab .opc, .duza .pol .pkt { font-size: 10.5pt; }
+.duza .luka { height: 6.5mm; }
+.duza .zad + .zad { margin-top: 3mm; }
+
+
+body.ekran { background: #e9e3d8; }
+.ekran .arkusz { width: 210mm; margin: 4mm auto 10mm; background: #fff; padding: 8mm 10mm; box-shadow: 0 1mm 4mm rgba(0,0,0,.15); }
+.ekran .temat { break-inside: auto; }
+.ekran .zadania { min-width: 0; }
+.ekran .tab .wybor { flex-wrap: wrap; }
+.ekran .luka { cursor: text; outline: none; font-family: 'Caveat'; font-weight: 700; font-size: 15pt; color: var(--nieb); line-height: 1; padding: 0 1mm; white-space: nowrap; }
+.ekran .luka.dluga { white-space: normal; height: auto; min-height: 5.2mm; }
+.ekran .luka:focus { background: #fff6cf; }
+.ekran .luka.odp { color: var(--ziel); }
+.ekran .podp { font-family: 'Caveat'; font-weight: 700; font-size: 14pt; color: var(--ziel); margin-left: 1.5mm; }
+.ekran .opc, .ekran .sl { cursor: pointer; user-select: none; }
+.ekran .opc.zakr { border-color: var(--nieb); background: #fff; }
+.ekran .sl.podkr { text-decoration: underline 2px var(--nieb); text-underline-offset: 2px; }
+.ekran .opc.dobrze { border-color: var(--ziel); background: #fff; }
+.ekran .opc.zle { border-color: var(--czerw); text-decoration: line-through; }
+.ekran .sl.dobrze { text-decoration: underline 2px var(--ziel); text-underline-offset: 2px; }
+.ekran .sl.zle { text-decoration: line-through 2px var(--czerw); }
+.ekran .pisz { margin-left: 2mm; outline: none; padding: 0 2mm; font-family: 'Caveat'; font-weight: 700; font-size: 17pt; color: var(--nieb); line-height: 8mm; overflow: hidden;
+  background: repeating-linear-gradient(transparent 0, transparent calc(8mm - 1px), #b9a894 calc(8mm - 1px), #b9a894 8mm); }
+.ekran .wzor { color: var(--ziel); }
+.ekran .wzor .podkr { text-decoration-color: var(--ziel); }
+.ekran .wzor .kolko { border-color: var(--ziel); }
+.ekran .pokaz { float: right; margin-left: 2mm; font: 700 8.5pt 'Nunito', sans-serif; color: var(--szary); background: #fff; border: 1px solid var(--ramka); border-radius: 2mm; padding: .3mm 2mm; cursor: pointer; }
+.ekran .pokaz.wl { color: #fff; background: var(--ziel); border-color: var(--ziel); }
+.pasek { width: 210mm; margin: 3mm auto 0; display: flex; justify-content: flex-end; gap: 2mm; }
+.pasek button { font: 700 10pt 'Nunito', sans-serif; background: #fff; color: var(--ciemny); border: 1px solid var(--ramka); border-radius: 2mm; padding: 1.5mm 3mm; cursor: pointer; box-shadow: 0 .5mm 2mm rgba(0,0,0,.12); }
+.pasek button.wl { background: var(--ziel); border-color: var(--ziel); color: #fff; }
+.pasek .odstep { flex: 1; }
+.pasek .grupa-btn.wl { background: var(--roz); border-color: var(--roz); color: #fff; }
+.ekran .arkusz[hidden] { display: none; }
+.ekran .info-btn { float: right; margin-left: 2mm; font: 700 8.5pt 'Nunito', sans-serif; color: var(--k); background: #fff; border: 1px solid var(--k45); border-radius: 2mm; padding: .3mm 2mm; cursor: pointer; }
+.ekran .info-btn.wl { color: #fff; background: var(--k); border-color: var(--k); }
+.ekran .info[hidden] { display: none; }
+/* Okno „Info”: reguła + jeden przykład rozwijany krok po kroku (zakreślacz przeciąga się po ==ważnych== słowach). */
+#okno[hidden] { display: none; }
+#okno { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding: 5vh 2mm 0; }
+.okno-tlo { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(40, 30, 20, .45); }
+.okno-karta { position: relative; width: 150mm; max-width: 96vw; background: #fff; border-radius: 4mm; border-top: 2.5mm solid var(--k); padding: 4mm 6mm 4mm; box-shadow: 0 2mm 8mm rgba(0,0,0,.25); animation: okno-wjazd .25s ease-out; }
+@keyframes okno-wjazd { from { opacity: 0; transform: translateY(-4mm); } }
+.okno-x { position: absolute; top: 2mm; right: 3mm; border: 0; background: none; font-size: 18pt; line-height: 1; color: var(--szary); cursor: pointer; }
+.okno-tytul { font-family: 'Baloo 2'; font-weight: 800; font-size: 16pt; color: var(--k); line-height: 1.15; }
+.okno-pol { font-weight: 800; font-size: 10.5pt; margin-top: .5mm; padding-right: 6mm; }
+.okno-pol .nr { display: inline-block; background: var(--k); color: #fff; border-radius: 99px; padding: 0 1.8mm; font-size: 8.5pt; margin-right: .5mm; }
+.okno-info { margin-top: 2mm; padding: 1.5mm 3mm; background: var(--k9); border-left: 3px solid var(--k); border-radius: 0 2mm 2mm 0; font-size: 10.5pt; }
+.okno-info:empty { display: none; }
+.okno-kroki { margin-top: 2.5mm; font-size: 13.5pt; line-height: 1.45; cursor: pointer; }
+.okno-kroki:empty { display: none; }
+.krok { opacity: 0; transform: translateY(2.5mm); transition: opacity .45s, transform .45s, border-color .3s; padding: .8mm 0 .8mm 3mm; border-left: 3px solid transparent; }
+.krok.widac { opacity: 1; transform: none; }
+.krok.teraz { border-left-color: var(--k); }
+.krok mark { background: linear-gradient(#ffe066, #ffe066) no-repeat 0 0; background-size: 0% 100%; transition: background-size .7s .45s; }
+.krok.widac mark { background-size: 100% 100%; }
+.krok s { text-decoration-color: var(--czerw); text-decoration-thickness: 2px; color: var(--szary); }
+.okno-dol { display: flex; justify-content: flex-end; gap: 2mm; margin-top: 3mm; }
+.okno-dol button { font: 700 10pt 'Nunito', sans-serif; border-radius: 2mm; padding: 1.2mm 3.5mm; cursor: pointer; border: 1px solid var(--ramka); background: #fff; color: var(--ciemny); }
+.okno-dol .okno-zamknij { background: var(--k); border-color: var(--k); color: #fff; }
+.ekran .luka.dobrze { color: var(--ziel); background: #e9f7ef; }
+.ekran .luka.zle { color: var(--czerw); text-decoration: line-through; }
+.ekran .wstep { margin: 2mm 0 1mm; padding: 2mm 3mm; background: #fff6cf; border-radius: 2mm; font-size: 10pt; }
+.pasek a.druk { font: 700 10pt 'Nunito', sans-serif; background: #fff; color: var(--ciemny); border: 1px solid var(--ramka); border-radius: 2mm; padding: 1.5mm 3mm; text-decoration: none; box-shadow: 0 .5mm 2mm rgba(0,0,0,.12); }
+/* Telefon (ćwiczenia do domu): kartka bez szerokości A4, jedna kolumna, nic nie wystaje w bok. */
+@media (max-width: 760px) {
+  .ekran .arkusz { width: auto; margin: 2mm 0 6mm; padding: 4mm 3mm; }
+  .pasek { width: auto; margin: 2mm 2mm 0; flex-wrap: wrap; }
+  .ekran .gora { flex-wrap: wrap; }
+  .ekran .gora h1, .ekran .gora .pod { white-space: normal; }
+  .ekran .temat { grid-template-columns: 1fr; gap: 2mm; }
+  .ekran .linie.k2, .ekran .linie.k3, .ekran .linie.k4 { grid-template-columns: 1fr; }
+  .ekran .tab { display: block; overflow-x: auto; margin-left: 0; }
+  .ekran .tab td .luka { min-width: 16mm !important; }
+  .ekran .tab th { padding: .4mm 1.5mm; white-space: normal; }
+  .ekran .opc { white-space: normal; }
+  .ekran .luka.dluga, .ekran .pyt .o .luka { max-width: none; }
+}
+@media print { .pasek, .pokaz, .info-btn, .info, #okno { display: none; } body.ekran { background: #fff; } .ekran .arkusz { box-shadow: none; margin: 0; padding: 0; width: auto; } }
+
+
+</style></head><body class="ekran">
+<div class="pasek"><span class="odstep"></span><a class="druk" href="../klasa5-dzial3-domowe.pdf" target="_blank" rel="noreferrer">Wersja do druku (PDF)</a><button type="button" id="wyczysc">Wyczyść kartę</button></div>
+<main id="karta"><section class="arkusz">
+<div class="gora"><h1>Poćwicz przed sprawdzianem</h1><div class="pod">Klasa 5 · Dział 3 - Ideały, autorytety, idole</div>
+</div>
+<p class="wstep">Przy każdym temacie najpierw przeczytaj kolorową ramkę z regułą, potem zrób zadania. Wpisuj w luki i klikaj odpowiedzi. Nie wiesz, jak zacząć? Kliknij <b>Info</b> przy zadaniu. Kiedy skończysz zadanie, kliknij <b>Sprawdź</b>: zielone jest dobrze, czerwone pokaże poprawną odpowiedź. Tam, gdzie piszesz coś od siebie, zobaczysz przykład do porównania. Na sprawdzianie będą bardzo podobne zadania!</p>
+
+<section class="temat" style="--k:#8A4FD0;--k9:#f4effb;--k12:#f1eaf9;--k45:#cab0ea">
+      <div class="wiedza"><h2><span>1</span>Epitet</h2><p><b>Epitet</b> to wyraz, który określa rzeczownik. Odpowiada na pytanie <b>jaki? jaka? jakie?</b>: <mark>polne</mark> kwiaty, <mark>zimny</mark> wiatr.</p><p>Dobry epitet pokazuje coś konkretnego. „Fajny”, „ładny”, „dobry” pasują do wszystkiego, więc mówią mało.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">1.1</span> Kliknij epitet w każdym zdaniu.</div>
+        <div class="info" hidden>Znajdź rzeczownik i zapytaj o niego: jaki? jaka? jakie? Wyraz, który odpowiada, to epitet.</div>
+        <template class="przyklad"><div class="krok">Na stole leżał czerwony długopis.</div><div class="krok">Rzeczownik: <mark>długopis</mark>. Jaki długopis? <mark>czerwony</mark>.</div><div class="krok">Epitet: <b>czerwony</b>.</div></template>
+        
+        <div class="linie"><div class="l"><span class="sl">Na</span> <span class="sl">łące</span> <span class="sl">rosły</span> <span class="sl" data-ok="1">polne</span> <span class="sl">kwiaty</span>.</div><div class="l"><span class="sl">Mama</span> <span class="sl">zaparzyła</span> <span class="sl" data-ok="1">gorącą</span> <span class="sl">herbatę</span>.</div><div class="l"><span class="sl">Za</span> <span class="sl">oknem</span> <span class="sl">wył</span> <span class="sl" data-ok="1">lodowaty</span> <span class="sl">wiatr</span>.</div><div class="l"><span class="sl">Kupiłem</span> <span class="sl" data-ok="1">niebieski</span> <span class="sl">zeszyt</span>.</div><div class="l"><span class="sl">Pod</span> <span class="sl">drzewem</span> <span class="sl">leżały</span> <span class="sl" data-ok="1">brązowe</span> <span class="sl">kasztany</span>.</div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">1.2</span> Zamień słowo w nawiasie na trafniejszy epitet.</div>
+        <div class="info" hidden>Zapytaj: jaki naprawdę jest ten przedmiot? Jak wygląda, jak smakuje, jak brzmi, co czujesz? Wpisz jedno słowo, które to pokaże.</div>
+        <template class="przyklad"><div class="krok">(fajna) piosenka</div><div class="krok">Jaka naprawdę? <mark>wesoła</mark>, <mark>spokojna</mark>, <mark>głośna</mark>.</div><div class="krok"><b>wesoła piosenka</b> - od razu wiadomo, o jaką chodzi.</div></template>
+        
+        <div class="linie"><div class="l">(ładna) <span class="luka" style="min-width:30mm" contenteditable="true" spellcheck="false" data-odp="np. kwiecista / długa"></span> sukienka</div><div class="l">(dobry) <span class="luka" style="min-width:30mm" contenteditable="true" spellcheck="false" data-odp="np. pyszny / pomidorowy"></span> sos</div><div class="l">(fajny) <span class="luka" style="min-width:30mm" contenteditable="true" spellcheck="false" data-odp="np. pomocny / zabawny"></span> kolega</div></div>
+        
+        
+        
+      </div></div>
+    </section><section class="temat" style="--k:#1FA58A;--k9:#ebf7f4;--k12:#e4f4f1;--k45:#9ad7ca">
+      <div class="wiedza"><h2><span>2</span>Autorytet, idol, dedykacja</h2><p><b>Autorytet</b> to ktoś, kogo szanujemy i od kogo uczymy się, <b>jak postępować</b>: jest mądry, uczciwy, pomaga. <b>Idol</b> to ktoś, kogo podziwiamy, często za <b>sławę, wygląd, styl</b>.</p><p><b>Dedykacja</b> to krótki zapis przed tekstem utworu. Mówi, <b>komu autor poświęca</b> swoje dzieło: Mamie, Dla Kasi.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">2.1</span> Autorytet czy idol? Zakreśl.</div>
+        <div class="info" hidden>Zapytaj: za co podziwiamy tę osobę? Za to, jak postępuje (uczciwość, pomoc, mądrość)? Autorytet. Za sławę, wygląd, styl? Idol.</div>
+        <template class="przyklad"><div class="krok">Pan od WF-u, który zawsze gra fair i chwali też przeciwników.</div><div class="krok">Podziwiamy go za <mark>to, jak postępuje</mark> ➜ <b>autorytet</b>.</div><div class="krok">Aktorka, której fryzurę chcą mieć wszystkie koleżanki.</div><div class="krok">Podziwiamy ją za <mark>wygląd</mark> ➜ <b>idol</b>.</div></template>
+        
+        <div class="linie"><div class="l">Strażak, który uczy dzieci, jak zachować się w czasie pożaru. <span class="wybor"><span class="opc" data-ok="1">autorytet</span><span class="opc">idol</span></span></div><div class="l">Influencerka, której ubrania kopiują nastolatki. <span class="wybor"><span class="opc">autorytet</span><span class="opc" data-ok="1">idol</span></span></div><div class="l">Bibliotekarka, która cierpliwie pomaga każdemu znaleźć książkę. <span class="wybor"><span class="opc" data-ok="1">autorytet</span><span class="opc">idol</span></span></div><div class="l">Zespół, którego zdjęcia mam na piórniku. <span class="wybor"><span class="opc">autorytet</span><span class="opc" data-ok="1">idol</span></span></div><div class="l">Tata, który umie przyznać się do błędu i przeprosić. <span class="wybor"><span class="opc" data-ok="1">autorytet</span><span class="opc">idol</span></span></div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">2.2</span> Czy to dedykacja? Zakreśl.</div>
+        <div class="info" hidden>Dedykacja mówi, komu autor poświęca utwór. Tytuł rozdziału, spis treści czy podpis pod obrazkiem to nie dedykacja.</div>
+        <template class="przyklad"><div class="krok">Dziadkowi Józefowi, który opowiadał mi bajki</div><div class="krok">Mówi, <mark>komu</mark> autor poświęca książkę ➜ <b>dedykacja</b>.</div></template>
+        
+        <div class="linie"><div class="l">Dla mojej siostry Hani <span class="wybor"><span class="opc" data-ok="1">tak</span><span class="opc">nie</span></span></div><div class="l">Rozdział pierwszy. Tajemniczy list <span class="wybor"><span class="opc">tak</span><span class="opc" data-ok="1">nie</span></span></div><div class="l">Mamie i Tacie - za wszystko <span class="wybor"><span class="opc" data-ok="1">tak</span><span class="opc">nie</span></span></div><div class="l">Spis treści <span class="wybor"><span class="opc">tak</span><span class="opc" data-ok="1">nie</span></span></div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">2.3</span> Napisz dedykację do książki, którą chcesz podarować komuś ważnemu.</div>
+        <div class="info" hidden>Dedykacja jest krótka. Napisz, komu ją dajesz (Dla... albo imię w celowniku: Babci, Kubie) i możesz dodać, dlaczego.</div>
+        <template class="przyklad"><div class="krok">Komu? <mark>Cioci Ewie</mark>. Dlaczego? <mark>bo zabrała mnie pierwszy raz w góry</mark>.</div><div class="krok">Cioci Ewie, która pokazała mi góry.</div></template>
+        
+        
+        
+        <div class="pisz" contenteditable="true" spellcheck="false" style="height:8mm"></div><template><div class="wzor">np. Dla Babci Zosi, która nauczyła mnie kochać książki.</div></template>
+        
+      </div></div>
+    </section><section class="temat" style="--k:#E0679A;--k9:#fcf1f6;--k12:#fbedf3;--k45:#f1bbd2">
+      <div class="wiedza"><h2><span>3</span>Tekst publicystyczny</h2><p><b>Tekst publicystyczny</b> mówi o sprawach ważnych dla ludzi. Znajdziesz go w prasie, radiu, telewizji i internecie. Najczęstsze to <b>artykuł</b> (pisze dziennikarz) i <b>wywiad</b> (rozmowa: pytania i odpowiedzi).</p><p><b>Informację</b> da się sprawdzić. <b>Opinia</b> to czyjaś ocena. Opinię zdradzają słowa: <mark>moim zdaniem, sądzę, chyba, najlepszy, wszyscy, nikt</mark>.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">3.1</span> Informacja czy opinia? Zakreśl.</div>
+        <div class="info" hidden>Zapytaj: czy da się to sprawdzić (policzyć, zobaczyć w kalendarzu, w cenniku)? Informacja. Czy to czyjaś ocena albo przypuszczenie? Opinia.</div>
+        <template class="przyklad"><div class="krok">Pociąg odjechał o 8.15.</div><div class="krok">Da się <mark>sprawdzić</mark> w rozkładzie ➜ <b>informacja</b>.</div><div class="krok">To najwygodniejszy pociąg w Polsce.</div><div class="krok"><mark>najwygodniejszy</mark> to czyjaś ocena ➜ <b>opinia</b>.</div></template>
+        
+        <div class="linie"><div class="l">W szkolnej bibliotece jest 3000 książek. <span class="wybor"><span class="opc" data-ok="1">informacja</span><span class="opc">opinia</span></span></div><div class="l">Najciekawsze książki są o smokach. <span class="wybor"><span class="opc">informacja</span><span class="opc" data-ok="1">opinia</span></span></div><div class="l">Spektakl trwał dwie godziny. <span class="wybor"><span class="opc" data-ok="1">informacja</span><span class="opc">opinia</span></span></div><div class="l">Sądzę, że aktorzy grali znakomicie. <span class="wybor"><span class="opc">informacja</span><span class="opc" data-ok="1">opinia</span></span></div><div class="l">Wszyscy uczniowie uwielbiają matematykę. <span class="wybor"><span class="opc">informacja</span><span class="opc" data-ok="1">opinia</span></span></div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">3.2</span> Kliknij trzy słowa, które zdradzają opinię.</div>
+        <div class="info" hidden>Szukaj słów, które oceniają (najlepszy, najciekawszy), mówią o czyimś zdaniu (moim zdaniem, sądzę) albo przesadnie uogólniają (wszyscy, nikt, zawsze).</div>
+        <template class="przyklad"><div class="krok">Moim zdaniem nikt nie gra lepiej od niej.</div><div class="krok"><mark>Moim zdaniem</mark> - czyjeś zdanie, <mark>nikt</mark> - przesada.</div></template>
+        
+        <div class="linie"><div class="l"><span class="sl" data-ok="1">Moim zdaniem</span> <span class="sl">to</span> <span class="sl" data-ok="1">najciekawsza</span> <span class="sl">wystawa</span> <span class="sl">w</span> <span class="sl">mieście</span> <span class="sl">i</span> <span class="sl" data-ok="1">wszyscy</span> <span class="sl">powinni</span> <span class="sl">ją</span> <span class="sl">zobaczyć</span>.</div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">3.3</span> Artykuł czy wywiad? Zakreśl.</div>
+        <div class="info" hidden>Wywiad to rozmowa: dziennikarz zadaje pytania, rozmówca odpowiada. Artykuł pisze sam dziennikarz.</div>
+        <template class="przyklad"><div class="krok">Reporter pyta piekarza, o której wstaje, a piekarz odpowiada.</div><div class="krok">Są <mark>pytania i odpowiedzi</mark> ➜ <b>wywiad</b>.</div></template>
+        
+        <div class="linie"><div class="l">Dziennikarka pyta pływaczkę o treningi, a ta odpowiada. <span class="wybor"><span class="opc">artykuł</span><span class="opc" data-ok="1">wywiad</span></span></div><div class="l">Dziennikarz opisuje otwarcie nowej biblioteki na osiedlu. <span class="wybor"><span class="opc" data-ok="1">artykuł</span><span class="opc">wywiad</span></span></div></div>
+        
+        
+        
+      </div></div>
+    </section><section class="temat" style="--k:#D98A1F;--k9:#fcf4eb;--k12:#faf1e4;--k45:#eeca9a">
+      <div class="wiedza"><h2><span>4</span>Odmiana przymiotnika</h2><p>Przymiotnik odmienia się przez <b>przypadki, liczby i rodzaje</b> - dopasowuje się do rzeczownika: mały kot, z małym kotem, małe koty.</p><p>W liczbie mnogiej są dwa rodzaje: <b>męskoosobowy</b> (oni: mili panowie, mili koledzy) i <b>niemęskoosobowy</b> (one: miłe panie, miłe psy, miłe dzieci).</p><p>Przymiotniki na <b>-cy, -dzy</b> w rodzaju męskoosobowym się nie zmieniają: obcy ludzie, cudzy goście. Wyjątek: duży - <mark>duzi</mark>.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">4.1</span> Wpisz przymiotnik z nawiasu w dobrej formie.</div>
+        <div class="info" hidden>Zapytaj, z kim się łączy: oni czy one? Mężczyźni albo grupa z co najmniej jednym mężczyzną - oni (mili). Kobiety, dzieci, zwierzęta, rzeczy - one (miłe). Potem dopasuj przypadek.</div>
+        <template class="przyklad"><div class="krok">(mądry) ... lekarze</div><div class="krok">lekarze to <mark>oni</mark> ➜ forma męskoosobowa</div><div class="krok"><b>mądrzy</b> lekarze</div></template>
+        
+        <div class="linie"><div class="l">Na lekcję przyszli (nowy) <span class="luka" style="min-width:20mm" contenteditable="true" spellcheck="false" data-odp="nowi"></span> uczniowie.</div><div class="l">W lesie rosły (wysoki) <span class="luka" style="min-width:20mm" contenteditable="true" spellcheck="false" data-odp="wysokie"></span> sosny.</div><div class="l">Bawię się z (mały) <span class="luka" style="min-width:20mm" contenteditable="true" spellcheck="false" data-odp="małym"></span> kotkiem.</div><div class="l">Do drzwi zapukali (obcy) <span class="luka" style="min-width:20mm" contenteditable="true" spellcheck="false" data-odp="obcy"></span> ludzie.</div><div class="l">Przy stole siedzieli (duży) <span class="luka" style="min-width:20mm" contenteditable="true" spellcheck="false" data-odp="duzi"></span> synowie sąsiadki.</div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">4.2</span> Oni czy one? Zakreśl.</div>
+        <div class="info" hidden>Uwaga na pułapki! Dzieci to one, nawet gdy są w grupie chłopcy. Brat i siostra razem to oni - wystarczy jeden mężczyzna.</div>
+        <template class="przyklad"><div class="krok">grzeczni chłopcy ➜ <mark>oni</mark></div><div class="krok">grzeczne dzieci ➜ <mark>one</mark> (dzieci zawsze: one)</div></template>
+        
+        <div class="linie k2"><div class="l">grzeczne dzieci <span class="wybor"><span class="opc">oni</span><span class="opc" data-ok="1">one</span></span></div><div class="l">mądrzy nauczyciele <span class="wybor"><span class="opc" data-ok="1">oni</span><span class="opc">one</span></span></div><div class="l">zmęczone konie <span class="wybor"><span class="opc">oni</span><span class="opc" data-ok="1">one</span></span></div><div class="l">brat i siostra <span class="wybor"><span class="opc" data-ok="1">oni</span><span class="opc">one</span></span></div></div>
+        
+        
+        
+      </div></div>
+    </section><section class="temat" style="--k:#2A8C9E;--k9:#ecf5f6;--k12:#e5f1f3;--k45:#9fcbd3">
+      <div class="wiedza"><h2><span>5</span>Stopniowanie przymiotników</h2><p>Przymiotnik ma trzy stopnie: <b>równy</b> (ciepły), <b>wyższy</b> (cieplejszy), <b>najwyższy</b> (najcieplejszy).</p><p>Stopniujemy: <b>regularnie</b> (-szy / -ejszy: miły - milszy), <b>nieregularnie</b> (zmienia się cały wyraz: dobry - lepszy, zły - gorszy, mały - mniejszy, duży - większy), <b>opisowo</b> (bardziej, najbardziej zadowolony).</p><p>Nie stopniujemy przymiotników, które mówią, <b>z czego coś jest</b>: drewniany, jedwabny.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">5.1</span> Uzupełnij brakujące stopnie.</div>
+        <div class="info" hidden>Spróbuj dodać -szy albo -ejszy. Brzmi dziwnie? Stopniuj opisowo: bardziej, najbardziej. Pamiętaj o czterech nieregularnych: dobry, zły, mały, duży.</div>
+        <template class="przyklad"><div class="krok">jasny ➜ <mark>jaśniejszy</mark> ➜ <mark>najjaśniejszy</mark> (regularnie)</div><div class="krok">zadowolony ➜ „zadowoleńszy”? dziwnie ➜ <mark>bardziej zadowolony</mark></div></template>
+        
+        
+        <table class="tab"><thead><tr><th>stopień równy</th><th>stopień wyższy</th><th>stopień najwyższy</th></tr></thead>
+  <tbody><tr><td><b>łatwy</b></td><td><span class="luka" style="min-width:30mm" contenteditable="true" spellcheck="false" data-odp="łatwiejszy"></span></td><td><span class="luka" style="min-width:34mm" contenteditable="true" spellcheck="false" data-odp="najłatwiejszy"></span></td></tr><tr><td><span class="luka" style="min-width:30mm" contenteditable="true" spellcheck="false" data-odp="duży"></span></td><td><b>większy</b></td><td><span class="luka" style="min-width:34mm" contenteditable="true" spellcheck="false" data-odp="największy"></span></td></tr><tr><td><b>zainteresowany</b></td><td><span class="luka" style="min-width:42mm" contenteditable="true" spellcheck="false" data-odp="bardziej zainteresowany"></span></td><td><span class="luka" style="min-width:46mm" contenteditable="true" spellcheck="false" data-odp="najbardziej zainteresowany"></span></td></tr><tr><td><span class="luka" style="min-width:30mm" contenteditable="true" spellcheck="false" data-odp="zły"></span></td><td><span class="luka" style="min-width:30mm" contenteditable="true" spellcheck="false" data-odp="gorszy"></span></td><td><b>najgorszy</b></td></tr></tbody></table>
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">5.2</span> Jak stopniujemy ten przymiotnik? Zakreśl.</div>
+        <div class="info" hidden>Najpierw sprawdź, czy w ogóle się stopniuje (dodaj „bardziej”). Potem: -szy / -ejszy - regularnie; zupełnie inny wyraz - nieregularnie; bardziej / najbardziej - opisowo.</div>
+        <template class="przyklad"><div class="krok">gruby ➜ <mark>grubszy</mark> ➜ <b>regularnie</b></div><div class="krok">srebrny ➜ „bardziej srebrny łańcuszek”? <mark>bez sensu</mark> ➜ <b>nie stopniujemy</b></div></template>
+        
+        <div class="linie"><div class="l">słodki <span class="wybor"><span class="opc" data-ok="1">regularnie</span><span class="opc">nieregularnie</span><span class="opc">opisowo</span><span class="opc">nie stopniujemy</span></span></div><div class="l">mały <span class="wybor"><span class="opc">regularnie</span><span class="opc" data-ok="1">nieregularnie</span><span class="opc">opisowo</span><span class="opc">nie stopniujemy</span></span></div><div class="l">zachwycony <span class="wybor"><span class="opc">regularnie</span><span class="opc">nieregularnie</span><span class="opc" data-ok="1">opisowo</span><span class="opc">nie stopniujemy</span></span></div><div class="l">jedwabny <span class="wybor"><span class="opc">regularnie</span><span class="opc">nieregularnie</span><span class="opc">opisowo</span><span class="opc" data-ok="1">nie stopniujemy</span></span></div></div>
+        
+        
+        
+      </div></div>
+    </section><section class="temat" style="--k:#B5562B;--k9:#f8f0ec;--k12:#f6ebe6;--k45:#deb3a0">
+      <div class="wiedza"><h2><span>6</span>Ludzie filmu i rodzaje filmów</h2><p>Na planie filmowym pracują: <b>reżyser</b> (kieruje całą ekipą), <b>aktor</b>, <b>scenarzysta</b> (pisze scenariusz), <b>operator</b> (filmuje), <b>scenograf</b> (projektuje dekoracje), <b>charakteryzator</b> (zmienia wygląd aktorów), <b>kaskader</b>, <b>realizator dźwięku</b>, <b>montażysta</b> (skleja nagrane sceny), <b>producent</b> (zdobywa pieniądze na film).</p><p>Film <b>fabularny</b> - wymyślona historia grana przez aktorów. <b>Dokumentalny</b> - prawdziwe wydarzenia i ludzie. <b>Animowany</b> - rysunki, lalki, grafika komputerowa.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">6.1</span> Kto to robi? Wpisz nazwę zawodu.</div>
+        <div class="info" hidden>Zapytaj: co dokładnie robi ta osoba? Gra? Skleja sceny? Zdobywa pieniądze? Każda praca przy filmie ma swoją nazwę - zajrzyj do ramki.</div>
+        <template class="przyklad"><div class="krok">Robi aktorowi bliznę i doczepia długie włosy.</div><div class="krok">Zmienia <mark>wygląd aktora</mark> ➜ <b>charakteryzator</b>.</div></template>
+        
+        <div class="linie"><div class="l">Skleja nagrane sceny w jedną całość. ➜ <span class="luka" style="min-width:36mm" contenteditable="true" spellcheck="false" data-odp="montażysta"></span></div><div class="l">Zdobywa pieniądze na film i pilnuje wydatków. ➜ <span class="luka" style="min-width:36mm" contenteditable="true" spellcheck="false" data-odp="producent"></span></div><div class="l">Gra rolę bohatera filmu. ➜ <span class="luka" style="min-width:36mm" contenteditable="true" spellcheck="false" data-odp="aktor"></span></div><div class="l">Projektuje dekoracje, np. statek piratów. ➜ <span class="luka" style="min-width:36mm" contenteditable="true" spellcheck="false" data-odp="scenograf"></span></div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">6.2</span> Jaki to film? Zakreśl.</div>
+        <div class="info" hidden>Prawdziwi ludzie i zwierzęta, prawdziwe zdarzenia? Dokumentalny. Wymyślona historia z aktorami? Fabularny. Postacie narysowane albo z plasteliny? Animowany.</div>
+        <template class="przyklad"><div class="krok">Film o tym, jak naprawdę budowano most w Gdańsku.</div><div class="krok"><mark>prawdziwa</mark> budowa ➜ <b>dokumentalny</b></div></template>
+        
+        <div class="linie"><div class="l">Film o prawdziwej podróży polarnika na biegun. <span class="wybor"><span class="opc">fabularny</span><span class="opc" data-ok="1">dokumentalny</span><span class="opc">animowany</span></span></div><div class="l">Kreskówka o przygodach rudego kota. <span class="wybor"><span class="opc">fabularny</span><span class="opc">dokumentalny</span><span class="opc" data-ok="1">animowany</span></span></div><div class="l">Aktorzy grają rycerzy, którzy szukają skarbu. <span class="wybor"><span class="opc" data-ok="1">fabularny</span><span class="opc">dokumentalny</span><span class="opc">animowany</span></span></div></div>
+        
+        
+        
+      </div></div>
+    </section><section class="temat" style="--k:#D6336C;--k9:#fbedf2;--k12:#fae7ed;--k45:#eda3bd">
+      <div class="wiedza"><h2><span>7</span>Sprawozdanie z filmu</h2><p><b>Wstęp</b>: kiedy, gdzie i z kim oglądałem film, tytuł, czasem reżyser i gatunek.</p><p><b>Rozwinięcie</b>: krótko, o czym jest film (<b>bez zdradzania zakończenia!</b>) i co zrobiło wrażenie: gra aktorów, muzyka, efekty specjalne, kostiumy, scenografia.</p><p><b>Zakończenie</b>: moja ocena i <b>dlaczego</b> taka. Mogę polecić film innym.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">7.1</span> Z której części sprawozdania jest zdanie? Jedno nie pasuje do sprawozdania.</div>
+        <div class="info" hidden>Wstęp: fakty o seansie (kiedy, gdzie, tytuł). Rozwinięcie: o czym film i co zrobiło wrażenie. Zakończenie: ocena. Zdanie zdradza zakończenie filmu? Nie pasuje - psuje innym oglądanie.</div>
+        <template class="przyklad"><div class="krok">W poniedziałek z klasą obejrzałam w kinie film „Zielony balon”.</div><div class="krok">Mówi <mark>kiedy, gdzie, z kim, tytuł</mark> ➜ <b>wstęp</b>.</div></template>
+        
+        <div class="linie"><div class="l">W sobotę z babcią poszliśmy do kina Bajka na film „Mały wynalazca”. <span class="wybor"><span class="opc" data-ok="1">wstęp</span><span class="opc">rozwinięcie</span><span class="opc">zakończenie</span><span class="opc">nie pasuje</span></span></div><div class="l">Film opowiada o chłopcu, który buduje robota. <span class="wybor"><span class="opc">wstęp</span><span class="opc" data-ok="1">rozwinięcie</span><span class="opc">zakończenie</span><span class="opc">nie pasuje</span></span></div><div class="l">Świetne były efekty specjalne, szczególnie latający robot. <span class="wybor"><span class="opc">wstęp</span><span class="opc" data-ok="1">rozwinięcie</span><span class="opc">zakończenie</span><span class="opc">nie pasuje</span></span></div><div class="l">Na samym końcu robot ratuje miasto przed powodzią. <span class="wybor"><span class="opc">wstęp</span><span class="opc">rozwinięcie</span><span class="opc">zakończenie</span><span class="opc" data-ok="1">nie pasuje</span></span></div><div class="l">Polecam ten film, bo uczy, że warto się nie poddawać. <span class="wybor"><span class="opc">wstęp</span><span class="opc">rozwinięcie</span><span class="opc" data-ok="1">zakończenie</span><span class="opc">nie pasuje</span></span></div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">7.2</span> Napisz zakończenie sprawozdania z filmu, który lubisz (2 zdania): ocena i dlaczego.</div>
+        <div class="info" hidden>Zakończenie to twoja opinia. Napisz, czy film ci się podobał, i podaj powód. Możesz dodać, komu go polecasz.</div>
+        <template class="przyklad"><div class="krok">Ocena: <mark>bardzo mi się podobał</mark>. Dlaczego? <mark>bo był zabawny i wzruszający</mark>.</div><div class="krok">Film bardzo mi się podobał, bo był zabawny i wzruszający. Polecam go całym rodzinom.</div></template>
+        
+        
+        
+        <div class="pisz" contenteditable="true" spellcheck="false" style="height:16mm"></div><template><div class="wzor">np. Uważam, że to jeden z najlepszych filmów, jakie widziałem, bo trzyma w napięciu do ostatniej minuty. Polecam go wszystkim, którzy lubią przygody.</div></template>
+        
+      </div></div>
+    </section><section class="temat" style="--k:#2F7D5B;--k9:#ecf3f0;--k12:#e6efeb;--k45:#a1c5b5">
+      <div class="wiedza"><h2><span>8</span>Liczebnik główny i porządkowy</h2><p><b>Liczebnik</b> określa liczbę albo kolejność. <b>Główny</b> odpowiada na pytanie <b>ile?</b> (dwadzieścia osób). <b>Porządkowy</b> - <b>który? która? które?</b> (dwudziesty uczeń).</p><p>Z mężczyznami mówimy <b>dwaj</b> (albo dwóch) panowie, z kobietami <b>dwie</b> panie, z pozostałymi <b>dwa</b>: dwa psy, dwa stoły, dwa okna.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">8.1</span> Główny czy porządkowy? Zakreśl.</div>
+        <div class="info" hidden>Zadaj pytanie: ile? - główny. Który? Która? Które? - porządkowy (mówi o kolejności).</div>
+        <template class="przyklad"><div class="krok">pięć jabłek ➜ <mark>ile?</mark> ➜ <b>główny</b></div><div class="krok">piąta klasa ➜ <mark>która?</mark> ➜ <b>porządkowy</b></div></template>
+        
+        <div class="linie k2"><div class="l">dwadzieścia osób <span class="wybor"><span class="opc" data-ok="1">główny</span><span class="opc">porządkowy</span></span></div><div class="l">pierwsze miejsce <span class="wybor"><span class="opc">główny</span><span class="opc" data-ok="1">porządkowy</span></span></div><div class="l">sześćdziesiąt sekund <span class="wybor"><span class="opc" data-ok="1">główny</span><span class="opc">porządkowy</span></span></div><div class="l">dziesiąta rocznica <span class="wybor"><span class="opc">główny</span><span class="opc" data-ok="1">porządkowy</span></span></div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">8.2</span> Napisz słowami liczebnik porządkowy.</div>
+        <div class="info" hidden>Zapytaj: które? którym? Liczebnik porządkowy odmienia się jak przymiotnik: czwarte piętro, na czwartym piętrze.</div>
+        <template class="przyklad"><div class="krok">Jadę na (3) ... wycieczkę.</div><div class="krok">Na którą? <mark>trzecią</mark> wycieczkę.</div></template>
+        
+        <div class="linie"><div class="l">Mieszkam na (4) <span class="luka" style="min-width:24mm" contenteditable="true" spellcheck="false" data-odp="czwartym"></span> piętrze.</div><div class="l">To moja (2) <span class="luka" style="min-width:24mm" contenteditable="true" spellcheck="false" data-odp="druga"></span> wizyta w zoo.</div><div class="l">Siedzę w (7) <span class="luka" style="min-width:24mm" contenteditable="true" spellcheck="false" data-odp="siódmej"></span> ławce.</div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">8.3</span> Wpisz: dwa, dwie albo dwaj.</div>
+        <div class="info" hidden>Kto to? Mężczyźni (oni) - dwaj. Kobiety albo rzeczowniki rodzaju żeńskiego - dwie. Wszystko inne - dwa.</div>
+        <template class="przyklad"><div class="krok">... siostry ➜ <mark>dwie</mark> siostry</div><div class="krok">... rycerze ➜ <mark>dwaj</mark> rycerze</div></template>
+        
+        <div class="linie k2"><div class="l"><span class="luka" style="min-width:14mm" contenteditable="true" spellcheck="false" data-odp="dwaj"></span> chłopcy</div><div class="l"><span class="luka" style="min-width:14mm" contenteditable="true" spellcheck="false" data-odp="dwie"></span> wiewiórki</div><div class="l"><span class="luka" style="min-width:14mm" contenteditable="true" spellcheck="false" data-odp="dwa"></span> okna</div><div class="l"><span class="luka" style="min-width:14mm" contenteditable="true" spellcheck="false" data-odp="dwaj"></span> sąsiedzi</div></div>
+        
+        
+        
+      </div></div>
+    </section><section class="temat" style="--k:#1B6E8F;--k9:#eaf2f5;--k12:#e4eef2;--k45:#98becd">
+      <div class="wiedza"><h2><span>9</span>Liczebnik zbiorowy. Lata</h2><p><b>Liczebniki zbiorowe</b>: dwoje, troje, czworo, pięcioro... Łączymy je z <b>dziećmi i młodymi zwierzętami</b> (czworo kociąt), z grupą, w której są <b>kobiety i mężczyźni</b> (dwoje sąsiadów = pani i pan), i z wyrazami tylko w liczbie mnogiej (troje drzwi).</p><p>Odmiana: <mark>dwoje, dwojga, dwojgu, dwojgiem, o dwojgu</mark>.</p><p>Rok czytamy tak: odmieniamy tylko <b>dwa ostatnie wyrazy</b> - w tysiąc dziewięćset <mark>dziewięćdziesiątym dziewiątym</mark> roku.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">9.1</span> Wpisz liczebnik zbiorowy w dobrej formie.</div>
+        <div class="info" hidden>Najpierw sprawdź, kto to jest. Potem zadaj pytanie: ile? - dwoje, troje; kogo? czego? - dwojga; komu? - dwojgu; z kim? - dwojgiem.</div>
+        <template class="przyklad"><div class="krok">Pani pomogła (2) ... dzieciom.</div><div class="krok">Pomogła (komu?) <mark>dwojgu</mark> dzieciom.</div></template>
+        
+        <div class="linie"><div class="l">Ciocia ma (3) <span class="luka" style="min-width:24mm" contenteditable="true" spellcheck="false" data-odp="troje"></span> dzieci.</div><div class="l">Kotka urodziła (4) <span class="luka" style="min-width:24mm" contenteditable="true" spellcheck="false" data-odp="czworo"></span> kociąt.</div><div class="l">Rozmawiałam z (2) <span class="luka" style="min-width:24mm" contenteditable="true" spellcheck="false" data-odp="dwojgiem"></span> sąsiadów: panią Anią i panem Tomkiem.</div><div class="l">Na próbę nie przyszło (5) <span class="luka" style="min-width:24mm" contenteditable="true" spellcheck="false" data-odp="pięcioro"></span> uczniów: chłopcy i dziewczynki.</div><div class="l">Nie widzę tu (2) <span class="luka" style="min-width:24mm" contenteditable="true" spellcheck="false" data-odp="dwojga"></span> dzieci.</div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">9.2</span> Dokończ zapis roku słowami.</div>
+        <div class="info" hidden>Pierwsze wyrazy (tysiąc dziewięćset, dwa tysiące) się nie zmieniają. Odmieniasz tylko dwa ostatnie, jak przymiotnik: w którym roku?</div>
+        <template class="przyklad"><div class="krok">1980 ➜ w tysiąc dziewięćset <mark>osiemdziesiątym</mark> roku</div></template>
+        
+        <div class="linie"><div class="l">1999 ➜ w tysiąc dziewięćset <span class="luka" style="min-width:56mm" contenteditable="true" spellcheck="false" data-odp="dziewięćdziesiątym dziewiątym"></span> roku</div><div class="l">2024 ➜ w dwa tysiące <span class="luka" style="min-width:46mm" contenteditable="true" spellcheck="false" data-odp="dwudziestym czwartym"></span> roku</div></div>
+        
+        
+        
+      </div></div>
+    </section><section class="temat" style="--k:#C2410C;--k9:#faeee9;--k12:#f8e8e2;--k45:#e4aa92">
+      <div class="wiedza"><h2><span>10</span>Kropka a liczby. Daty</h2><p>Gdy całą datę zapisujemy <b>cyframi arabskimi</b>, stawiamy kropki: <mark>15.08.2027</mark>.</p><p>Gdy miesiąc jest <b>słowem</b> albo <b>cyfrą rzymską</b>, kropek nie ma: 15 sierpnia 2027, <mark>15 VIII 2027</mark>.</p><p>Kropkę stawiamy po liczebniku <b>porządkowym</b> zapisanym cyfrą: na 2. piętrze, 1. miejsce. Ale nie przy dniu z nazwą miesiąca: 9 marca.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">10.1</span> Zapisz datę na dwa inne sposoby.</div>
+        <div class="info" hidden>Cyframi arabskimi: dzień.miesiąc.rok z kropkami. Z rzymską: miesiąc cyfrą rzymską (I, II, III... XII), bez kropek.</div>
+        <template class="przyklad"><div class="krok">4 lutego 2027 r.</div><div class="krok">arabskimi: <mark>4.02.2027</mark></div><div class="krok">z rzymską: <mark>4 II 2027</mark></div></template>
+        
+        
+        <table class="tab"><thead><tr><th>miesiąc słowem</th><th>cyframi arabskimi</th><th>miesiąc cyfrą rzymską</th></tr></thead>
+  <tbody><tr><td>15 sierpnia 2027 r.</td><td><span class="luka" style="min-width:34mm" contenteditable="true" spellcheck="false" data-odp="15.08.2027"></span></td><td><span class="luka" style="min-width:34mm" contenteditable="true" spellcheck="false" data-odp="15 VIII 2027"></span></td></tr><tr><td>31 października 2026 r.</td><td><span class="luka" style="min-width:34mm" contenteditable="true" spellcheck="false" data-odp="31.10.2026"></span></td><td><span class="luka" style="min-width:34mm" contenteditable="true" spellcheck="false" data-odp="31 X 2026"></span></td></tr><tr><td>1 stycznia 2028 r.</td><td><span class="luka" style="min-width:34mm" contenteditable="true" spellcheck="false" data-odp="1.01.2028 / 01.01.2028"></span></td><td><span class="luka" style="min-width:34mm" contenteditable="true" spellcheck="false" data-odp="1 I 2028"></span></td></tr></tbody></table>
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">10.2</span> Dobrze czy źle zapisana data? Zakreśl.</div>
+        <div class="info" hidden>Same cyfry arabskie - z kropkami. Rzymska cyfra albo nazwa miesiąca - bez kropek.</div>
+        <template class="przyklad"><div class="krok">9.III.2027 ➜ cyfra rzymska z kropkami ➜ <mark>źle</mark></div><div class="krok">Dobrze: <mark>9 III 2027</mark> albo <mark>9.03.2027</mark></div></template>
+        
+        <div class="linie k2"><div class="l">12.V.2027 <span class="wybor"><span class="opc">dobrze</span><span class="opc" data-ok="1">źle</span></span></div><div class="l">7.06.2026 <span class="wybor"><span class="opc" data-ok="1">dobrze</span><span class="opc">źle</span></span></div><div class="l">7 czerwca 2026 <span class="wybor"><span class="opc" data-ok="1">dobrze</span><span class="opc">źle</span></span></div><div class="l">7. czerwca 2026 <span class="wybor"><span class="opc">dobrze</span><span class="opc" data-ok="1">źle</span></span></div><div class="l">30 IX 2026 <span class="wybor"><span class="opc" data-ok="1">dobrze</span><span class="opc">źle</span></span></div></div>
+        
+        
+        
+      </div><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">10.3</span> Czy w miejscu ▢ trzeba postawić kropkę? Zakreśl.</div>
+        <div class="info" hidden>Przeczytaj liczbę na głos. Brzmi „drugie”, „pierwszy” (który?) - kropka. Brzmi „dziewięć” (ile?) - bez kropki. Przy dniu z nazwą miesiąca kropki nie ma.</div>
+        <template class="przyklad"><div class="krok">Wysiadam na 4▢ przystanku.</div><div class="krok">Czytam: na <mark>czwartym</mark> przystanku (którym?) ➜ <b>kropka</b>: na 4. przystanku</div></template>
+        
+        <div class="linie"><div class="l">Wjechaliśmy windą na 2▢ piętro. <span class="wybor"><span class="opc" data-ok="1">tak</span><span class="opc">nie</span></span></div><div class="l">Oddaj książkę przed 9▢ marca. <span class="wybor"><span class="opc">tak</span><span class="opc" data-ok="1">nie</span></span></div><div class="l">Do końca lekcji zostało 9▢ minut. <span class="wybor"><span class="opc">tak</span><span class="opc" data-ok="1">nie</span></span></div><div class="l">To mój 1▢ wiersz w życiu. <span class="wybor"><span class="opc" data-ok="1">tak</span><span class="opc">nie</span></span></div></div>
+        
+        
+        
+      </div></div>
+    </section><section class="temat" style="--k:#8A4FD0;--k9:#f4effb;--k12:#f1eaf9;--k45:#cab0ea">
+      <div class="wiedza"><h2><span>11</span>Ó i u. Zdrobnienia</h2><p><b>Ó</b> piszemy, gdy w innej formie albo w wyrazie z rodziny jest <b>o, e, a</b>: sokół - sokoły, twój - twoja. Także w końcówkach <b>-ów, -ówka, -ówna</b>: dziadków, sznurówka.</p><p><b>U</b> piszemy w końcówkach <b>-unek, -us, -usz, -uch, -ura, -ulec, -uje</b>: opatrunek, maluch.</p><p>W zdrobnieniach piszemy <b>u</b>: <mark>-uszek, -uszka, -utki, -uchny, -uś, -usia</mark>: kwiatuszek, leciutki, babusia.</p></div>
+      <div class="zadania"><div class="zad">
+        <div class="pol"><button type="button" class="pokaz">Sprawdź</button><button type="button" class="info-btn">Info</button><span class="nr">11.1</span> Wpisz ó albo u. Obok napisz dowód: wyraz z o albo końcówkę.</div>
+        <div class="info" hidden>Odmień wyraz albo poszukaj wyrazu z rodziny. Pojawia się o? Piszesz ó. Nie ma? Sprawdź końcówkę: -unek, -uch, -utki, -uś, -usia to zawsze u.</div>
+        <template class="przyklad"><div class="krok">pok…j</div><div class="krok">Odmieniam: <mark>pokoje</mark> - jest o ➜ pok<b>ó</b>j.</div><div class="krok">dzbanek ➜ dzban…szek</div><div class="krok">Zdrobnienie na <mark>-uszek</mark> ➜ dzban<b>u</b>szek.</div></template>
+        
+        <div class="linie k2"><div class="l">sok<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="ó"></span>ł ➜ <span class="luka" style="min-width:22mm" contenteditable="true" spellcheck="false" data-odp="sokoły"></span></div><div class="l">tw<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="ó"></span>j ➜ <span class="luka" style="min-width:22mm" contenteditable="true" spellcheck="false" data-odp="twoja"></span></div><div class="l">dziadk<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="ó"></span>w ➜ <span class="luka" style="min-width:22mm" contenteditable="true" spellcheck="false" data-odp="-ów"></span></div><div class="l">opatr<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>nek ➜ <span class="luka" style="min-width:22mm" contenteditable="true" spellcheck="false" data-odp="-unek"></span></div><div class="l">kwiat<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>szek ➜ <span class="luka" style="min-width:22mm" contenteditable="true" spellcheck="false" data-odp="-uszek"></span></div><div class="l">leci<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>tki ➜ <span class="luka" style="min-width:22mm" contenteditable="true" spellcheck="false" data-odp="-utki"></span></div><div class="l">bab<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>sia ➜ <span class="luka" style="min-width:22mm" contenteditable="true" spellcheck="false" data-odp="-usia"></span></div><div class="l">mal<span class="luka litera" style="min-width:6mm" contenteditable="true" spellcheck="false" data-odp="u"></span>ch ➜ <span class="luka" style="min-width:22mm" contenteditable="true" spellcheck="false" data-odp="-uch"></span></div></div>
+        
+        
+        
+      </div></div>
+    </section>
+</section></main>
+<div id="okno" hidden><div class="okno-tlo"></div><div class="okno-karta">
+<button type="button" class="okno-x" aria-label="Zamknij">×</button>
+<div class="okno-tytul">Jak to zrobić?</div><div class="okno-pol"></div><div class="okno-info"></div><div class="okno-kroki"></div>
+<div class="okno-dol"><button type="button" class="okno-znowu">Jeszcze raz</button><button type="button" class="okno-zamknij">Rozumiem</button></div>
+</div></div>
+<script>
+var karta = document.getElementById('karta'), KLUCZ_ZAPISU = 'karta:klasa5-dzial3-domowe:42363';
+// Kartka A4 (210 mm = 794 px) + marginesy rozciągnięta na szerokość ekranu.
+function dopasuj() { document.body.style.zoom = Math.max(1, Math.min(2.6, document.documentElement.clientWidth / 840)); }
+window.addEventListener('resize', dopasuj); dopasuj();
+try { var zapis = localStorage.getItem(KLUCZ_ZAPISU); if (zapis) karta.innerHTML = zapis; } catch (e) {}
+var czas;
+function zapisz() { clearTimeout(czas); czas = setTimeout(function () { try { localStorage.setItem(KLUCZ_ZAPISU, karta.innerHTML); } catch (e) {} }, 300); }
+function norm(t) { return t.replace(/^np\.\s*/i, '').replace(/[\s.,!?…]+/g, ' ').trim().toLowerCase(); }
+// „pszczoła / mrówka” - każda z odpowiedzi jest dobra.
+function pasuje(wpis, odp) { return odp.split(' / ').concat([odp]).some(function (o) { return norm(wpis) === norm(o); }); }
+function pokaz(zad, wl) {
+  zad.querySelector('.pokaz').classList.toggle('wl', wl);
+  zad.querySelectorAll('.luka').forEach(function (l) {
+    var nast = l.nextSibling;
+    if (nast && nast.classList && nast.classList.contains('podp')) nast.remove();
+    if (l.classList.contains('odp')) { l.textContent = ''; l.classList.remove('odp'); }
+    l.classList.remove('dobrze', 'zle');
+    if (!wl) return;
+    var odp = l.getAttribute('data-odp'), wpis = l.textContent.trim();
+    if (!wpis) { l.textContent = odp; l.classList.add('odp'); }
+    else if (pasuje(wpis, odp)) l.classList.add('dobrze');
+    else {
+      // Przy „np. ...” wpis nie jest błędem - obok tylko przykładowa odpowiedź do porównania.
+      if (!/^np\./i.test(odp)) l.classList.add('zle');
+      var s = document.createElement('span'); s.className = 'podp'; s.textContent = odp; l.after(s);
+    }
+  });
+  zad.querySelectorAll('.opc, .sl').forEach(function (o) {
+    var ok = o.hasAttribute('data-ok'), wybrane = o.classList.contains('zakr') || o.classList.contains('podkr');
+    o.classList.toggle('dobrze', wl && ok);
+    o.classList.toggle('zle', wl && !ok && wybrane);
+  });
+  var w = zad.querySelector(':scope > .wzor');
+  if (w) w.remove();
+  var t = zad.querySelector('template');
+  if (wl && t) zad.appendChild(t.content.cloneNode(true));
+}
+karta.addEventListener('click', function (e) {
+  var b = e.target.closest('.pokaz');
+  if (b) { pokaz(b.closest('.zad'), !b.classList.contains('wl')); zapisz(); return; }
+  var ib = e.target.closest('.info-btn');
+  if (ib) { otworzInfo(ib.closest('.zad')); return; }
+  var o = e.target.closest('.opc');
+  if (o) { o.classList.toggle('zakr'); zapisz(); return; }
+  var s = e.target.closest('.sl');
+  if (s) { s.classList.toggle('podkr'); zapisz(); }
+});
+karta.addEventListener('input', zapisz);
+// Okno „Info”: reguła i przykład krok po kroku. Kroki wchodzą same co chwilę, kliknięcie w nie przyspiesza.
+var okno = document.getElementById('okno'), kroki = okno.querySelector('.okno-kroki'), zegar;
+function nastepny() {
+  clearTimeout(zegar);
+  var ukryty = kroki.querySelector('.krok:not(.widac)');
+  if (!ukryty) return;
+  kroki.querySelectorAll('.teraz').forEach(function (k) { k.classList.remove('teraz'); });
+  ukryty.classList.add('widac', 'teraz');
+  if (kroki.querySelector('.krok:not(.widac)')) zegar = setTimeout(nastepny, 2200);
+}
+function odtworz() {
+  kroki.querySelectorAll('.krok').forEach(function (k) { k.classList.remove('widac', 'teraz'); });
+  clearTimeout(zegar); zegar = setTimeout(nastepny, 500);
+}
+function otworzInfo(zad) {
+  var sekcja = zad.closest('.temat'), st = getComputedStyle(sekcja);
+  okno.style.setProperty('--k', st.getPropertyValue('--k'));
+  okno.style.setProperty('--k9', st.getPropertyValue('--k9'));
+  var pol = zad.querySelector('.pol').cloneNode(true);
+  pol.querySelectorAll('button, .pkt').forEach(function (b) { b.remove(); });
+  okno.querySelector('.okno-pol').innerHTML = pol.innerHTML;
+  var inf = zad.querySelector('.info');
+  okno.querySelector('.okno-info').innerHTML = inf ? inf.innerHTML : '';
+  var t = zad.querySelector('template.przyklad');
+  kroki.innerHTML = '';
+  if (t) kroki.appendChild(t.content.cloneNode(true));
+  okno.querySelector('.okno-znowu').hidden = !t;
+  okno.hidden = false;
+  odtworz();
+}
+function zamknijInfo() { okno.hidden = true; clearTimeout(zegar); }
+kroki.addEventListener('click', nastepny);
+okno.querySelector('.okno-znowu').onclick = odtworz;
+okno.querySelector('.okno-x').onclick = zamknijInfo;
+okno.querySelector('.okno-zamknij').onclick = zamknijInfo;
+okno.querySelector('.okno-tlo').onclick = zamknijInfo;
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !okno.hidden) zamknijInfo(); });
+karta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.classList.contains('luka')) e.preventDefault(); });
+var wszystko = document.getElementById('wszystko');
+if (wszystko) wszystko.onclick = function () {
+  var wl = !this.classList.contains('wl');
+  this.classList.toggle('wl', wl); this.textContent = wl ? 'Ukryj odpowiedzi' : 'Pokaż wszystkie odpowiedzi';
+  karta.querySelectorAll('.zad').forEach(function (z) { pokaz(z, wl); }); zapisz();
+};
+// Sprawdzian: na ekranie jedna grupa naraz.
+var grupy = document.querySelectorAll('.grupa-btn');
+function grupa(g) {
+  grupy.forEach(function (b) { b.classList.toggle('wl', b.getAttribute('data-grupa') === g); });
+  karta.querySelectorAll('.arkusz[data-grupa]').forEach(function (a) { a.hidden = a.getAttribute('data-grupa') !== g; });
+  try { localStorage.setItem(KLUCZ_ZAPISU + ':grupa', g); } catch (e) {}
+}
+grupy.forEach(function (b) { b.onclick = function () { grupa(b.getAttribute('data-grupa')); window.scrollTo(0, 0); }; });
+if (grupy.length) { var g0 = null; try { g0 = localStorage.getItem(KLUCZ_ZAPISU + ':grupa'); } catch (e) {} grupa(g0 || grupy[0].getAttribute('data-grupa')); }
+document.getElementById('wyczysc').onclick = function () {
+  if (!confirm('Wyczyścić wszystko, co jest wpisane?')) return;
+  try { localStorage.removeItem(KLUCZ_ZAPISU); } catch (e) {}
+  location.reload();
+};
+</script>
+</body></html>

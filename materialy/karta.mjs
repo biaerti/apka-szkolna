@@ -363,6 +363,8 @@ body.ekran { background: #e9e3d8; }
   .ekran .temat { grid-template-columns: 1fr; gap: 2mm; }
   .ekran .linie.k2, .ekran .linie.k3, .ekran .linie.k4 { grid-template-columns: 1fr; }
   .ekran .tab { display: block; overflow-x: auto; margin-left: 0; }
+  .ekran .tab td .luka { min-width: 16mm !important; }
+  .ekran .tab th { padding: .4mm 1.5mm; white-space: normal; }
   .ekran .opc { white-space: normal; }
   .ekran .luka.dluga, .ekran .pyt .o .luka { max-width: none; }
 }
