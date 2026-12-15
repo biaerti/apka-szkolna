@@ -61,6 +61,7 @@ export const CZYTANKI: Czytanka[] = [
   { id: '8-plus-2-i-domek-w-lesie', lekcja: '39', temat: 'Co już wiesz? Co umiesz?', title: '8 + 2 i domek w lesie (fragment)', author: 'Anne-Catharina Vestly', pages: '120-122' },
   // Klasa 4, rozdzial IV "Nasze korzenie" (src/data/textbook4rozdzial4.ts).
   { id: 'legenda-o-lechu', lekcja: '41', temat: 'Legendarne początki naszego państwa', title: 'Legenda o Lechu, Czechu i Rusie (fragmenty)', author: 'Wanda Chotomska', pages: '127-129' },
+  { id: 'mazurek-dabrowskiego', lekcja: '46', temat: 'Do hymnu! O czym pisał Józef Wybicki?', title: 'Mazurek Dąbrowskiego', author: 'Józef Wybicki', pages: '146' },
   // Klasa 5, dzial 3 "Ideały, autorytety, idole" (src/data/textbook5dzial3.ts).
   { id: 'rece', lekcja: 'V.30', temat: 'Epitet', title: 'Ręce', author: 'Jan Twardowski', pages: '108' },
   { id: 'lewy', lekcja: 'V.31', temat: 'Autorytet czy idol? Dedykacja', title: 'Lewy. Chłopak, który zachwycił świat (fragmenty)', author: 'Yvette Żółtowska-Darska', pages: '110-113' },

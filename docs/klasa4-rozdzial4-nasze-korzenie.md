@@ -267,15 +267,16 @@ Prompty do ChatGPT i lista prawdziwych zdjęć: [klasa4-rozdzial4-obrazki.md](kl
 - **Filmy**: 9 scenariuszy w `filmiki/<nazwa>/scenariusz.py` (generator `filmiki/kl5d3/zbuduj.py`, wspólne
   ustawienia klasy 4 w `filmiki/kl5d3/kl4r4.py`: zadania na głos, bez zeszytu). Audio wszystkich 9 gotowe
   (8 z jednorazowego klucza ElevenLabs Bartka, zużyte ok. 5100 z 10 000), wszystkie przechodzą `--sprawdz` i kontrolę układu.
-- **Lekcja 41 w apce** (`src/data/textbook4rozdzial4.ts`, karty `cwiczenia4rozdzial4.ts`): plansza gród →
-  s. 126 zacznijmy → model (kroki 1-3) → tekst Chotomskiej ze screenów s. 127-129 (połówki stron, bucket
-  `czytanki`, `r4-s127-tekst-1` ...) → pytania po czytance → plansza orle gniazdo → film → 3 karty → notatka.
-  Czytanka z lektorem jeszcze nie nagrana - na razie czytamy ze slajdów.
+- **Lekcje 41-49 w apce** (`src/data/textbook4rozdzial4.ts`, karty `cwiczenia4rozdzial4.ts`, po 2-3 karty na lekcję).
+  Czytanki z lektorką: Chotomska (41, 6:14) i „Mazurek Dąbrowskiego” (46, 0:45). Komiks o Piaście (42) ze
+  screenów s. 132-136 pociętych na połówki. Screeny `r4-sNNN-*` w buckecie `czytanki`, wycina je
+  `tmp/gwo/wytnij-r4.py` (ramki z `triggers.json` albo własne procenty, poza repo). Lekcja 44 nie ma strony
+  w podręczniku - `textbookPage: 141`, żeby lista trzymała kolejność.
 - **Model** `public/prezentacje/mapa-legend.html`: 8 kroków (plemiona, Polanie, Gniezno, Kruszwica, Warszawa,
   Kraków, wszystkie legendy, dziś). Lekcja bierze swoje kroki parametrem `?od=N&do=M`.
 - **Plansze** z ChatGPT: PNG w `materialy/klasa4-rozdzial4/obrazki/` (poza repo), webp 1280 px w
   `public/obrazki/klasa4-rozdzial4/`.
-- Do zrobienia: lekcje 42-49 w apce (filmy już są), czytanka Chotomskiej i hymn z lektorem, zeszyt, sprawdzian.
+- Do zrobienia: zeszyt powtórzeniowy, sprawdzian (A-D w szacie karty), karta pracy, ewentualnie kahoot.
 
 ## Do decyzji Bartka
 
