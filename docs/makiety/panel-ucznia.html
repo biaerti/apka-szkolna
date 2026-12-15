@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makieta - panel ucznia (zadania domowe)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tlo: #f6f5f1; --tekst: #1d1d1f; --szary: #5b5b57; --jasny: #8a8a85; --linia: #e3e2dc;
+    --ziel: #22a95b; --zielC: #17803f; --zielJ: #e7f7ec;
+    --zloto: #f39a2d; --zlotoC: #c9751a; --zlotoJ: #fff1dc;
+    --fiolet: #6c4bd8; --fioletJ: #efeafd; --czer: #c0362c;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  ::selection { background: #ffd9a8; }
+  body { background: #e9e7df; font-family: Nunito, system-ui, sans-serif; color: var(--tekst); padding: 40px 32px 80px; }
+  h1.strona { font-size: 2rem; font-weight: 900; }
+  p.opis { color: var(--szary); margin-top: 6px; max-width: 70ch; font-size: 1.05rem; }
+  .rzad { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 36px; align-items: flex-start; }
+  figure { width: 360px; }
+  figcaption { margin-top: 12px; font-size: .95rem; color: var(--szary); line-height: 1.4; }
+  figcaption b { color: var(--tekst); display: block; font-size: 1.05rem; }
+  .tel { width: 360px; height: 760px; background: var(--tlo); border-radius: 44px; border: 10px solid #1d1d1f; overflow: hidden; position: relative; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+  .ekr { padding: 22px 18px 100px; height: 100%; overflow: hidden; }
+  .karta { background: #fff; border-radius: 24px; padding: 16px; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.14); }
+  .gora { display: flex; justify-content: space-between; align-items: center; }
+  .pigu { background: #fff; border-radius: 99px; padding: 5px 12px; font-weight: 800; font-size: .85rem; color: var(--szary); box-shadow: 0 2px 0 var(--linia); }
+  .pigu span { font-weight: 600; color: var(--jasny); }
+  .poziom { display: flex; align-items: center; gap: 6px; background: var(--fioletJ); color: var(--fiolet); border-radius: 99px; padding: 5px 12px 5px 6px; font-weight: 800; font-size: .85rem; }
+  .poziom i { width: 22px; height: 22px; border-radius: 50%; background: var(--fiolet); color: #fff; font-style: normal; display: grid; place-items: center; font-size: .75rem; }
+  h2 { font-size: 1.75rem; font-weight: 900; line-height: 1.1; margin-top: 18px; }
+  .male { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--jasny); }
+  .pasek { height: 14px; border-radius: 99px; background: #efe6d6; overflow: hidden; }
+  .pasek > div { height: 100%; border-radius: 99px; background: linear-gradient(180deg, #f8b052, var(--zloto)); }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 16px; font-weight: 800; font-size: 1.1rem; border: 0; width: 100%; font-family: inherit; }
+  .btn.ziel { background: var(--ziel); color: #fff; box-shadow: 0 4px 0 var(--zielC); }
+  .btn.zlot { background: var(--zloto); color: #fff; box-shadow: 0 4px 0 var(--zlotoC); }
+  .btn.bial { background: #fff; border: 2px solid var(--linia); box-shadow: 0 4px 0 var(--linia); color: var(--tekst); }
+  .tag { display: inline-flex; align-items: center; gap: 5px; border-radius: 99px; padding: 3px 10px; font-weight: 800; font-size: .78rem; }
+  .tag.czer { background: #fde8e6; color: var(--czer); }
+  .tag.ziel { background: var(--zielJ); color: var(--zielC); }
+  .tag.zlot { background: var(--zlotoJ); color: var(--zlotoC); }
+  .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background: #fff; border-top: 1px solid var(--linia); display: flex; justify-content: space-around; align-items: center; padding-bottom: 8px; }
+  .nav a { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: .75rem; font-weight: 800; color: var(--jasny); text-decoration: none; }
+  .nav a.on { color: var(--ziel); }
+  .nav svg { width: 26px; height: 26px; }
+  .kropki { display: flex; gap: 8px; }
+  .kropki b { flex: 1; height: 34px; border-radius: 10px; background: #efeee9; display: grid; place-items: center; }
+  .kropki b.ok { background: var(--ziel); box-shadow: 0 3px 0 var(--zielC); }
+  .kropki b svg { width: 18px; height: 18px; }
+  /* mapa */
+  .dzial { border-radius: 18px; padding: 12px 14px; color: #fff; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
+  .sciezka { position: relative; height: 470px; margin-top: 8px; }
+  .wezel { position: absolute; width: 74px; text-align: center; }
+  .kolo { width: 66px; height: 62px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; }
+  .kolo svg { width: 28px; height: 28px; }
+  .kolo.ok { background: var(--ziel); box-shadow: 0 6px 0 var(--zielC); color: #fff; }
+  .kolo.teraz { background: var(--zloto); box-shadow: 0 6px 0 var(--zlotoC), 0 0 0 7px #ffe3bd; color: #fff; }
+  .kolo.zam { background: #e4e3dd; box-shadow: 0 6px 0 #cfcec7; color: #a9a8a2; }
+  .gw { display: flex; justify-content: center; gap: 1px; margin-top: 9px; }
+  .gw svg { width: 15px; height: 15px; }
+  .podpis { font-size: .72rem; font-weight: 800; color: var(--szary); margin-top: 3px; line-height: 1.15; }
+  .dymek { position: absolute; background: var(--tekst); color: #fff; font-weight: 800; font-size: .8rem; border-radius: 12px; padding: 7px 11px; white-space: nowrap; }
+  .dymek::after { content: ""; position: absolute; left: 50%; bottom: -6px; margin-left: -6px; border: 6px solid transparent; border-bottom: 0; border-top-color: var(--tekst); }
+  .dymek.bok::after { left: -6px; top: 50%; bottom: auto; margin: -6px 0 0; border: 6px solid transparent; border-left: 0; border-right-color: var(--tekst); }
+  /* lekcja */
+  .krok { display: flex; gap: 12px; align-items: center; padding: 14px; }
+  .krok + .krok { border-top: 1px solid #f0efea; }
+  .ikona { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; }
+  .ikona svg { width: 24px; height: 24px; }
+  .krok p { font-weight: 800; }
+  .krok small { display: block; color: var(--jasny); font-weight: 600; font-size: .85rem; }
+  .film { height: 170px; border-radius: 20px; background: #fdf1e3; position: relative; overflow: hidden; display: grid; place-items: center; }
+  .play { width: 64px; height: 64px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 6px 16px -6px rgba(0,0,0,.3); }
+  /* wynik / skrzynka */
+  .srodek { text-align: center; }
+  .wielkieGw { display: flex; justify-content: center; gap: 6px; margin-top: 30px; }
+  .wielkieGw svg { width: 66px; height: 66px; }
+  .wielkieGw svg:nth-child(2) { transform: translateY(-14px); width: 78px; height: 78px; }
+  .rzadkosc { display: inline-block; margin-top: 14px; }
+  .kartaNagrody { margin: 18px auto 0; width: 230px; border-radius: 26px; background: #fff; padding: 18px 16px; box-shadow: 0 0 0 3px var(--zloto), 0 18px 40px -16px rgba(201,117,26,.55); }
+  /* plecak */
+  .nagroda { display: flex; gap: 12px; align-items: center; }
+  .nagroda + .nagroda { margin-top: 12px; padding-top: 12px; border-top: 1px solid #f0efea; }
+  .ile { margin-left: auto; font-weight: 900; font-size: 1.2rem; }
+  .kolekcja { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .kolekcja div { aspect-ratio: 1; border-radius: 14px; background: var(--fioletJ); display: grid; place-items: center; color: var(--fiolet); font-weight: 900; }
+  .kolekcja div.nie { background: #efeee9; color: #c4c3bc; }
+  /* nauczyciel */
+  .desk { width: 560px; background: #fff; border-radius: 18px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); overflow: hidden; font-family: system-ui, sans-serif; }
+  .desk .pole { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid #ecebe6; font-size: 1.1rem; }
+  .desk .mik { width: 36px; height: 36px; border-radius: 50%; background: #6c3cc5; display: grid; place-items: center; color: #fff; flex-shrink: 0; }
+  .desk .wynik { padding: 18px; }
+  .desk .wiersz { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: #f7f6f2; }
+  .desk .wiersz + .wiersz { margin-top: 8px; }
+  .desk button { font-family: inherit; font-weight: 700; border-radius: 10px; padding: 9px 14px; border: 0; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="gw" viewBox="0 0 24 24"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5L2.6 9.4l6.5-.8z" stroke-linejoin="round"/></symbol>
+    <symbol id="ptaszek" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="klodka" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+    <symbol id="olowek" viewBox="0 0 24 24"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="dom" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20H4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="mapa" viewBox="0 0 24 24"><path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z M9 4.5v13 M15 6.5v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="plecak" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0v11H6z M9 4.5V3h6v1.5 M9 14h6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="graj" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="ksiazka" viewBox="0 0 24 24"><path d="M4 5.5c3-1 5.5-.8 8 1 2.5-1.8 5-2 8-1V19c-3-1-5.5-.8-8 1-2.5-1.8-5-2-8-1z M12 6.5V20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="mikro" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0012 0 M12 17v4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <!-- skrzynka: zastepcza, docelowo obrazek z ChatGPT -->
+    <symbol id="skrzynka" viewBox="0 0 120 100">
+      <rect x="12" y="44" width="96" height="48" rx="8" fill="#b9682a" stroke="#4a2a12" stroke-width="4"/>
+      <path d="M12 46c0-22 18-36 48-36s48 14 48 36z" fill="#d98a3c" stroke="#4a2a12" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="12" y="42" width="96" height="10" fill="#f3b04a" stroke="#4a2a12" stroke-width="4"/>
+      <rect x="50" y="40" width="20" height="26" rx="4" fill="#ffd27a" stroke="#4a2a12" stroke-width="4"/>
+      <circle cx="60" cy="53" r="3.5" fill="#4a2a12"/>
+      <path d="M28 14v78 M92 14v78" stroke="#f3b04a" stroke-width="6" opacity=".55"/>
+    </symbol>
+    <symbol id="joker" viewBox="0 0 120 120">
+      <rect x="22" y="12" width="76" height="98" rx="12" fill="#fff" stroke="#4a2a12" stroke-width="4" transform="rotate(-6 60 60)"/>
+      <circle cx="60" cy="66" r="24" fill="#fff1dc" stroke="#4a2a12" stroke-width="4"/>
+      <path d="M60 42v48 M36 66h48 M43 49l34 34 M77 49L43 83" stroke="#f39a2d" stroke-width="4"/>
+      <circle cx="60" cy="66" r="6" fill="#22a95b" stroke="#4a2a12" stroke-width="3"/>
+      <path d="M34 30l12 10 14-16 14 16 12-10-4 16H38z" fill="#6c4bd8" stroke="#4a2a12" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<h1 class="strona">Panel ucznia - makieta</h1>
+<p class="opis">Szkic do projektu <code>docs/zadania-domowe-semestr2.md</code>. Świat portalu bez zmian (jasne tło, białe karty, zielona akcja); nagrody mają jeden ciepły kolor - złoto. Skrzynka i joker to zastępcze rysunki, docelowo obrazki z ChatGPT w jednym stylu.</p>
+
+<div class="rzad">
+
+<!-- 1 START -->
+<figure>
+<div class="tel"><div class="ekr">
+  <div class="gora">
+    <span class="pigu">lis27 <span>· IV A</span></span>
+    <span class="poziom"><i>4</i>Przecinek</span>
+  </div>
+  <h2>Cześć!</h2>
+
+  <div class="karta" style="margin-top:16px; display:flex; gap:12px; align-items:center;">
+    <svg style="width:74px;height:62px;flex-shrink:0"><use href="#skrzynka"/></svg>
+    <div style="flex:1">
+      <p style="font-weight:900">Do skrzynki</p>
+      <div class="pasek" style="margin-top:8px"><div style="width:72%"></div></div>
+      <p style="margin-top:6px;font-size:.85rem;color:var(--szary);font-weight:700">72 / 100 · jeszcze jedna lekcja</p>
+    </div>
+  </div>
+
+  <p class="male" style="margin-top:22px">Zrób teraz</p>
+  <div class="karta" style="margin-top:8px">
+    <span class="tag czer">Nie było cię - nadrób</span>
+    <p style="font-size:1.25rem;font-weight:900;margin-top:8px;line-height:1.2">Legenda o Lechu, Czechu i Rusie</p>
+    <p style="color:var(--jasny);font-weight:600;font-size:.9rem;margin-top:2px">lekcja 13.01 · film 4 min · 10 zadań</p>
+    <button class="btn ziel" style="margin-top:14px">Zaczynam</button>
+  </div>
+
+  <div class="karta" style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <p style="font-weight:900">Wyzwanie tygodnia</p>
+      <p style="font-size:.82rem;color:var(--jasny);font-weight:700">jeszcze 4 dni</p>
+    </div>
+    <div class="kropki" style="margin-top:10px">
+      <b class="ok" style="color:#fff"><svg><use href="#ptaszek"/></svg></b><b class="ok" style="color:#fff"><svg><use href="#ptaszek"/></svg></b><b class="ok" style="color:#fff"><svg><use href="#ptaszek"/></svg></b><b></b><b style="background:var(--zlotoJ)"><svg style="width:26px;height:22px"><use href="#skrzynka"/></svg></b>
+    </div>
+    <p style="font-size:.85rem;color:var(--szary);font-weight:700;margin-top:8px">5 zadań w tygodniu = skrzynka</p>
+  </div>
+</div>
+<nav class="nav"><a class="on"><svg><use href="#dom"/></svg>Start</a><a><svg><use href="#mapa"/></svg>Lekcje</a><a><svg><use href="#plecak"/></svg>Plecak</a></nav>
+</div>
+<figcaption><b>1. Start</b>Trzy rzeczy: ile do skrzynki, jedna lekcja do zrobienia teraz, tydzień. Nieobecny widzi „nadrób”.</figcaption>
+</figure>
+
+<!-- 2 MAPA -->
+<figure>
+<div class="tel"><div class="ekr" style="padding-top:18px">
+  <h2 style="margin-top:0">Lekcje</h2>
+  <p style="color:var(--szary);font-weight:600;margin-top:2px">Otwierają się po każdej lekcji w klasie.</p>
+  <div class="dzial" style="background:#d9822b;margin-top:14px">Rozdział IV · Nasze korzenie <span style="font-size:.85rem;opacity:.9">5/9</span></div>
+  <div class="sciezka">
+    <svg width="324" height="470" style="position:absolute;left:0;top:0" fill="none"><path d="M70 40 C 200 40, 250 90, 250 120 S 90 170, 90 210 S 240 280, 240 300 S 110 370, 110 400" stroke="#dcdad2" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/></svg>
+    <div class="wezel" style="left:33px;top:6px"><div class="kolo ok"><svg><use href="#ptaszek"/></svg></div><div class="gw"><svg fill="#f5b72b"><use href="#gw"/></svg><svg fill="#f5b72b"><use href="#gw"/></svg><svg fill="#f5b72b"><use href="#gw"/></svg></div><p class="podpis">Skąd się wzięły legendy?</p></div>
+    <div class="wezel" style="left:213px;top:86px"><div class="kolo ok"><svg><use href="#ptaszek"/></svg></div><div class="gw"><svg fill="#f5b72b"><use href="#gw"/></svg><svg fill="#f5b72b"><use href="#gw"/></svg><svg fill="#dcdad2"><use href="#gw"/></svg></div><p class="podpis">Rzeczownik</p></div>
+    <div class="wezel" style="left:53px;top:176px"><div class="dymek bok" style="left:84px;top:17px">Zrób teraz</div><div class="kolo teraz"><svg><use href="#olowek"/></svg></div><div class="gw"><svg fill="#dcdad2"><use href="#gw"/></svg><svg fill="#dcdad2"><use href="#gw"/></svg><svg fill="#dcdad2"><use href="#gw"/></svg></div><p class="podpis">Legenda o Lechu</p></div>
+    <div class="wezel" style="left:203px;top:266px"><div class="kolo ok" style="background:#fff;color:var(--ziel);box-shadow:0 6px 0 var(--linia), inset 0 0 0 3px var(--ziel)"><svg><use href="#olowek"/></svg></div><div class="gw"><svg fill="#f5b72b"><use href="#gw"/></svg><svg fill="#dcdad2"><use href="#gw"/></svg><svg fill="#dcdad2"><use href="#gw"/></svg></div><p class="podpis">Mazurek Dąbrowskiego</p></div>
+    <div class="wezel" style="left:73px;top:366px"><div class="kolo zam"><svg><use href="#klodka"/></svg></div><p class="podpis" style="color:var(--jasny);margin-top:12px">Po kolejnej lekcji</p></div>
+  </div>
+</div>
+<nav class="nav"><a><svg><use href="#dom"/></svg>Start</a><a class="on"><svg><use href="#mapa"/></svg>Lekcje</a><a><svg><use href="#plecak"/></svg>Plecak</a></nav>
+</div>
+<figcaption><b>2. Lekcje (mapa)</b>Cały semestr klasy po działach. Gwiazdki z najlepszego wyniku, przyszłe lekcje pod kłódką i bez tytułu.</figcaption>
+</figure>
+
+<!-- 3 LEKCJA -->
+<figure>
+<div class="tel"><div class="ekr" style="padding-top:18px">
+  <p style="font-weight:800;color:var(--szary)">← Lekcje</p>
+  <h2 style="margin-top:10px">Legenda o Lechu, Czechu i Rusie</h2>
+  <p style="color:var(--jasny);font-weight:600;margin-top:4px">lekcja 13.01 · Rozdział IV</p>
+  <div class="film" style="margin-top:16px">
+    <svg viewBox="0 0 320 170" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMid slice"><circle cx="270" cy="30" r="60" fill="#ffe1bf"/><path d="M0 140 Q 80 100 160 130 T 320 120 V170 H0z" fill="#f7cfa0"/></svg>
+    <div class="play" style="position:relative;color:var(--zloto)"><svg style="width:30px;height:30px"><use href="#graj"/></svg></div>
+    <span class="tag" style="position:absolute;right:12px;bottom:12px;background:rgba(29,29,31,.75);color:#fff">4:52</span>
+  </div>
+  <div class="karta" style="margin-top:14px;padding:4px">
+    <div class="krok"><span class="ikona" style="background:var(--zlotoJ);color:var(--zloto)"><svg><use href="#graj"/></svg></span><p>Obejrzyj film<small>+5 do paska</small></p></div>
+    <div class="krok"><span class="ikona" style="background:var(--fioletJ);color:var(--fiolet)"><svg><use href="#ksiazka"/></svg></span><p>Przypomnij sobie<small>notatka z lekcji</small></p></div>
+    <div class="krok"><span class="ikona" style="background:var(--zielJ);color:var(--ziel)"><svg><use href="#olowek"/></svg></span><p>Ćwiczenia<small>10 zadań · ok. 10 minut · do 40 do paska</small></p></div>
+  </div>
+  <button class="btn ziel" style="margin-top:16px">Zacznij od filmu</button>
+</div></div>
+<figcaption><b>3. Lekcja</b>Film, notatka, ćwiczenia - każde można pominąć. Dla nieobecnego to cała lekcja w kwadrans.</figcaption>
+</figure>
+
+<!-- 4 WYNIK -->
+<figure>
+<div class="tel"><div class="ekr srodek" style="padding-top:40px">
+  <div class="wielkieGw">
+    <svg fill="#f5b72b" stroke="#c9751a" stroke-width="1.2"><use href="#gw"/></svg>
+    <svg fill="#f5b72b" stroke="#c9751a" stroke-width="1.2"><use href="#gw"/></svg>
+    <svg fill="#e4e3dd"><use href="#gw"/></svg>
+  </div>
+  <h2 style="margin-top:20px">Dobra robota!</h2>
+  <p style="color:var(--szary);font-weight:700;font-size:1.1rem;margin-top:4px">8 z 10 dobrze</p>
+  <div class="karta" style="margin-top:26px;text-align:left">
+    <div style="display:flex;justify-content:space-between;font-weight:900"><span>Pasek do skrzynki</span><span style="color:var(--zlotoC)">+28</span></div>
+    <div class="pasek" style="margin-top:10px;height:18px"><div style="width:100%"></div></div>
+    <p style="margin-top:8px;font-size:.88rem;color:var(--szary);font-weight:700">Im lepiej, tym więcej. Za 10/10 byłoby +40.</p>
+  </div>
+  <svg style="width:150px;height:125px;margin-top:22px"><use href="#skrzynka"/></svg>
+  <p style="font-weight:900;font-size:1.2rem">Skrzynka gotowa!</p>
+  <div style="position:absolute;left:18px;right:18px;bottom:28px">
+    <button class="btn zlot">Otwórz skrzynkę</button>
+    <button class="btn bial" style="margin-top:12px">Popraw na 3 gwiazdki</button>
+  </div>
+</div></div>
+<figcaption><b>4. Wynik</b>Gwiazdki i pasek ładujący się proporcjonalnie do wyniku. Pełny pasek = skrzynka od razu.</figcaption>
+</figure>
+
+<!-- 5 SKRZYNKA -->
+<figure>
+<div class="tel" style="background:#2b1d12"><div class="ekr srodek" style="padding-top:44px;color:#fff">
+  <p class="male" style="color:#e9c79c">Skrzynka otwarta</p>
+  <div class="kartaNagrody" style="color:var(--tekst)">
+    <svg style="width:150px;height:150px"><use href="#joker"/></svg>
+    <p style="font-size:1.5rem;font-weight:900;margin-top:4px">Joker na kole</p>
+    <span class="tag zlot rzadkosc">Rzadkie</span>
+    <p style="color:var(--szary);font-weight:600;margin-top:10px;line-height:1.35">Raz nie odpowiadasz, koło losuje kogoś innego.</p>
+  </div>
+  <p style="margin-top:22px;font-weight:700;color:#e9c79c;line-height:1.4;padding:0 14px">Powiedz panu na lekcji, że chcesz go użyć. Joker czeka w plecaku.</p>
+  <div style="position:absolute;left:18px;right:18px;bottom:28px">
+    <button class="btn zlot">Do plecaka</button>
+  </div>
+</div></div>
+<figcaption><b>5. Skrzynka</b>Najczęściej pusta (z żartem), czasem ciekawostka, rzadko nagroda. Ciemne tło tylko na tę chwilę.</figcaption>
+</figure>
+
+<!-- 6 PLECAK -->
+<figure>
+<div class="tel"><div class="ekr" style="padding-top:18px">
+  <h2 style="margin-top:0">Plecak</h2>
+  <p style="color:var(--szary);font-weight:600;margin-top:2px">Chcesz użyć? Powiedz panu na lekcji.</p>
+  <div class="karta" style="margin-top:16px">
+    <div class="nagroda"><svg style="width:48px;height:48px;flex-shrink:0"><use href="#joker"/></svg><p style="font-weight:900">Joker na kole<small style="display:block;color:var(--jasny);font-weight:600">z 14.01</small></p><span class="ile">1</span></div>
+    <div class="nagroda"><span class="ikona" style="background:var(--zielJ);color:var(--ziel)"><svg><use href="#ksiazka"/></svg></span><p style="font-weight:900">Notatka do wklejenia<small style="display:block;color:var(--jasny);font-weight:600">dostajesz wydruk zamiast pisać</small></p><span class="ile">1</span></div>
+    <div class="nagroda" style="opacity:.55"><span class="ikona" style="background:#efeee9;color:#a9a8a2"><svg><use href="#klodka"/></svg></span><p style="font-weight:900">Poprowadź lekcję<small style="display:block;font-weight:600">bardzo rzadkie</small></p><span class="ile">0</span></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:22px">
+    <p class="male">Ciekawostki</p><p style="font-size:.85rem;font-weight:800;color:var(--fiolet)">4 / 40</p>
+  </div>
+  <div class="kolekcja"><div>?!</div><div>Ą</div><div>31</div><div>Ż</div><div class="nie">?</div><div class="nie">?</div><div class="nie">?</div><div class="nie">?</div></div>
+  <div class="karta" style="margin-top:16px;background:var(--fioletJ);box-shadow:none">
+    <p style="font-weight:900;color:var(--fiolet)">Poziom 4 · Przecinek</p>
+    <div class="pasek" style="margin-top:8px;background:#ddd3fa"><div style="width:40%;background:var(--fiolet)"></div></div>
+    <p style="font-size:.85rem;font-weight:700;color:#5a45a8;margin-top:6px">Następny poziom: Wykrzyknik + nowa ciekawostka</p>
+  </div>
+</div>
+<nav class="nav"><a><svg><use href="#dom"/></svg>Start</a><a><svg><use href="#mapa"/></svg>Lekcje</a><a class="on"><svg><use href="#plecak"/></svg>Plecak</a></nav>
+</div>
+<figcaption><b>6. Plecak</b>Nagrody (bez przycisku „użyj”), kolekcja ciekawostek z awansów, postęp poziomu.</figcaption>
+</figure>
+
+<!-- 7 NAUCZYCIEL -->
+<figure style="width:560px">
+<div class="desk">
+  <div class="pole"><span class="mik"><svg style="width:20px;height:20px"><use href="#mikro"/></svg></span><span>Maks z 4c, joker</span></div>
+  <div class="wynik">
+    <div class="wiersz">
+      <svg style="width:44px;height:44px;flex-shrink:0"><use href="#joker"/></svg>
+      <div style="flex:1"><b>Maks K. · IV C</b><div style="color:#6b6b66;font-size:.92rem">Joker na kole: <b style="color:#17803f">ma 1</b> (z 14.01)</div></div>
+      <button style="background:#6c3cc5;color:#fff">Użyj</button>
+    </div>
+    <div class="wiersz" style="background:#fff;border:1px dashed #dcdad2">
+      <div style="flex:1;color:#6b6b66;font-size:.92rem">Inny Maks? <b>Maksymilian W. · IV C</b> - jokera nie ma (użył 9.01)</div>
+    </div>
+    <p style="margin-top:14px;color:#6b6b66;font-size:.9rem">Ctrl+K w apce albo w pływającym panelu. Mówisz albo piszesz; „tak” albo Enter = użyte, znika z plecaka.</p>
+  </div>
+</div>
+<figcaption><b>7. Asystent nagród (nauczyciel)</b>Uczeń nic nie klika. Ty mówisz „Maks z 4c, joker”, apka sprawdza plecak i po „tak” odznacza.</figcaption>
+</figure>
+
+</div>
+</body>
+</html>
