@@ -337,6 +337,7 @@ describe('buildTextbook4', () => {
       for (const slide of lesson.slides) {
         if (slide.kind === 'video') expect(filmikById(slide.videoId)).toBeTruthy();
         if (slide.kind === 'cwiczenie') expect(cwiczenieById(slide.cwiczenieId)).toBeTruthy();
+        if (slide.kind === 'czytanka') expect(czytankaById(slide.czytankaId)).toBeTruthy();
       }
     }
     const kolo = rozdzial4[0].slides[1];

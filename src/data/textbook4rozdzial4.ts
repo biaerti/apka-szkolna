@@ -4,13 +4,13 @@
 // Format jak w rozdziale III: temat -> kolo z poprzedniej lekcji -> [zacznijmy,
 // czytanka, pytania po czytance] -> film ok. 7-8 min (3 zadania z minuta) ->
 // karty "Ćwiczymy razem" -> notatka. Dwa teksty na rozdzial: Chotomska (41)
-// i hymn (46). Screeny r4-* leza w prywatnym buckecie "czytanki" (wyciete
-// z JPG stron multibooka, tmp/gwo/strony), obrazki do pogadanek (ChatGPT,
+// i hymn (46), z lektorka (audio-czytanki/, czytanki.ts). Screeny r4-* leza w
+// prywatnym buckecie "czytanki" (wyciete z JPG stron multibooka, tmp/gwo/strony), obrazki do pogadanek (ChatGPT,
 // docs/klasa4-rozdzial4-obrazki.md) w public/obrazki/klasa4-rozdzial4/.
 
 import { newId } from './id';
 import type { Slide, StudentAction } from './types';
-import { plan, slideNote, slideTextbookImage, slideTextbookTask, slideTopic, slideVideo, type Topic } from './textbook5slides';
+import { plan, slideCzytanka, slideNote, slideTextbookImage, slideTextbookTask, slideTopic, slideVideo, type Topic } from './textbook5slides';
 
 export const ROZDZIAL_4 = 'Rozdział IV. Nasze korzenie';
 
@@ -57,7 +57,7 @@ export const ROZDZIAL4_TOPICS: Topic[] = [
     topic: 'Legenda',
     textbookPage: 126,
     teacherPlan: plan(
-      ['Co dziś', 'Pierwsza lekcja rozdziału IV i pierwsza z dwóch z tekstem: Wanda Chotomska, „Legenda o Lechu, Czechu i Rusie” (s. 127-129). Nagrania lektora jeszcze nie ma (kredyty ElevenLabs od 19.12), więc czytamy ze slajdów: Ty na głos albo dzieci po akapicie. Potem film: czym jest legenda, elementy realistyczne, fantastyczne i historyczne, legenda a baśń, znaczenia słowa „legenda”.'],
+      ['Co dziś', 'Pierwsza lekcja rozdziału IV i pierwsza z dwóch z tekstem: Wanda Chotomska, „Legenda o Lechu, Czechu i Rusie” (s. 127-129). Czytanka z lektorką (6:14) i podświetlaniem tekstu. Potem film: czym jest legenda, elementy realistyczne, fantastyczne i historyczne, legenda a baśń, znaczenia słowa „legenda”.'],
       ['Po lekcji uczeń', [
         '- wyjaśnia, czym jest legenda,',
         '- odróżnia w legendzie elementy realistyczne, fantastyczne i historyczne,',
@@ -68,7 +68,7 @@ export const ROZDZIAL4_TOPICS: Topic[] = [
         '**Temat + koło** (5 min) - 3 pytania z poprzedniej lekcji, 3 osoby.',
         '**Gród** (3 min) - plansza: co widzicie? Jak mieszkali dawni Słowianie, czym się zajmowali, jak się bronili?',
         '**Zacznijmy od... s. 126** (3 min) - wierzenia: Perun, Weles. Potem **model „Mapa legend”** (3 kroki strzałką: plemiona, Polanie, Gniezno; mapą można obracać myszą, „Z góry” pokazuje całość). Które plemię mieszkało koło Gniezna?',
-        '**Czytanie s. 127-129** (10 min) - na głos, przypisy wyjaśniamy po drodze (knieja, gniady, gród, kniaź, kronika).',
+        '**Czytanka „Legenda o Lechu, Czechu i Rusie”** (6 min z lektorką, s. 127-129) - trudne słowa z przypisów wyjaśniamy po drodze (knieja, gniady, gród, kniaź, kronika).',
         '**Pytania po czytance** (4 min) - ustnie, pytania wchodzą strzałką. Na koniec plansza z orlim gniazdem.',
         '**Film** „Legenda” (7:10) - przy zadaniu jest minuta, w razie potrzeby zatrzymaj film.',
         '**Ćwiczymy razem** (reszta lekcji): „Jaki to element legendy?”, „Legenda czy baśń?”, „Które znaczenie słowa legenda?”. Koło (K) losuje osobę do każdego przykładu.',
@@ -100,11 +100,7 @@ export const ROZDZIAL4_TOPICS: Topic[] = [
       plansza('41a-grod', 'Jak żyli dawni Słowianie?', 'Co widzicie? Jak mieszkali, czym się zajmowali, jak się bronili?'),
       screen('r4-s126-zacznij', 126, 'Zacznijmy od...', 'oral', 'Ustnie'),
       mapa(1, 3, 'Mapa legend: plemiona, Polanie, Gniezno'),
-      screen('r4-s127-tekst-1', 127, 'Wanda Chotomska, „Legenda o Lechu, Czechu i Rusie”'),
-      screen('r4-s127-tekst-2', 127, 'Legenda o Lechu, Czechu i Rusie'),
-      screen('r4-s128-tekst-1', 128, 'Legenda o Lechu, Czechu i Rusie'),
-      screen('r4-s128-tekst-2', 128, 'Legenda o Lechu, Czechu i Rusie'),
-      screen('r4-s129-tekst', 129, 'Legenda o Lechu, Czechu i Rusie (zakończenie)'),
+      slideCzytanka('legenda-o-lechu'),
       poCzytance('Porozmawiajmy o legendzie', [
         'Gdzie mieszkali bracia? Co w ich osadzie było święte?',
         'Co dostali od kapłanów, zanim ruszyli w drogę?',
