@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>„Opowieść wigilijna” - gatunek, problematyka, motywy</title>
+<style>
+  :root {
+    --tlo: #faf6ee;
+    --tusz: #1f1a17;
+    --szary: #6b625a;
+    --czerwien: #9b2c2c;
+    --zielen: #2f5d46;
+    --zloto: #b7852f;
+    --karta: #ffffff;
+    --linia: #e3d9c8;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--tlo); color: var(--tusz); }
+  body { font-family: "Segoe UI", Arial, sans-serif; overflow: hidden; }
+  .slajd {
+    position: absolute; inset: 0; display: none;
+    padding: 5.5vh 6vw 9vh; flex-direction: column;
+  }
+  .slajd.aktywny { display: flex; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; margin: 0; line-height: 1.12; }
+  h1 { font-size: 7vh; }
+  h2 { font-size: 5.6vh; margin-bottom: 3.5vh; }
+  h2 small { display: block; font-family: "Segoe UI", Arial, sans-serif; font-size: 2.6vh; font-weight: 600; color: var(--czerwien); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 1vh; }
+  p, li { font-size: 3.3vh; line-height: 1.4; }
+  ul { margin: 0; padding-left: 1.2em; }
+  li { margin-bottom: 1.4vh; }
+  b { color: var(--czerwien); }
+  .krok { opacity: 0; transform: translateY(1.5vh); transition: opacity .35s, transform .35s; }
+  .krok.widoczny { opacity: 1; transform: none; }
+
+  /* tytul */
+  .tytul { justify-content: center; background: var(--czerwien); color: #fff; }
+  .tytul h1 { font-size: 9.5vh; max-width: 80vw; }
+  .tytul .autor { font-size: 3.6vh; margin-top: 2.5vh; opacity: .9; }
+  .tytul .temat { margin-top: 6vh; font-size: 3vh; padding-top: 2.5vh; border-top: 2px solid rgba(255,255,255,.4); max-width: 60vw; }
+
+  .dwie { display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; flex: 1; min-height: 0; }
+  .trzy { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
+  .karta { background: var(--karta); border: 1px solid var(--linia); border-radius: 1.4vh; padding: 3vh 2vw; }
+  .karta h3 { font-family: Georgia, serif; font-size: 3.6vh; margin: 0 0 1.6vh; }
+  .karta p { margin: 0; font-size: 2.9vh; }
+  .karta.real h3 { color: var(--zielen); }
+  .karta.fant h3 { color: var(--czerwien); }
+
+  .pytania { counter-reset: p; list-style: none; padding: 0; }
+  .pytania li { counter-increment: p; font-size: 4vh; margin-bottom: 3.2vh; padding-left: 7vh; position: relative; }
+  .pytania li::before { content: counter(p); position: absolute; left: 0; top: .1em; width: 5vh; height: 5vh; border-radius: 50%; background: var(--czerwien); color: #fff; font-size: 2.8vh; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+  .strofy { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2vw; }
+  .strofy .karta { padding: 2.4vh 1.2vw; }
+  .strofy .nr { font-family: Georgia, serif; font-size: 5vh; color: var(--zloto); line-height: 1; }
+  .strofy h3 { font-size: 2.8vh; margin: 1vh 0; }
+  .strofy p { font-size: 2.4vh; }
+
+  .tabela { width: 100%; border-collapse: collapse; font-size: 3vh; }
+  .tabela td { padding: 1.8vh 1.2vw; border-bottom: 1px solid var(--linia); vertical-align: top; }
+  .tabela td:first-child { font-weight: 700; width: 34%; }
+  .tabela tr.krok td:last-child { color: var(--szary); }
+
+  .os { display: grid; grid-template-columns: 1fr 9vw 1fr; align-items: stretch; gap: 1.5vw; flex: 1; min-height: 0; }
+  .os .karta h3 { font-size: 4vh; }
+  .os .strzalka { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-size: 2.4vh; color: var(--szary); }
+  .os .strzalka span { font-size: 9vh; color: var(--zloto); line-height: 1; }
+  .przed { border-top: 1vh solid #57534e; }
+  .po { border-top: 1vh solid var(--zielen); }
+
+  .kafle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6vw; }
+  .kafle .karta { padding: 2.4vh 1.6vw; }
+  .kafle h3 { font-size: 3.2vh; margin-bottom: 1vh; }
+  .kafle p { font-size: 2.5vh; color: var(--szary); }
+
+  .definicja { font-size: 3.6vh; background: var(--karta); border-left: 1.2vh solid var(--zloto); padding: 2.6vh 2vw; border-radius: 0 1.4vh 1.4vh 0; margin-bottom: 3.5vh; }
+
+  .notatka { background: #fff; border: 1px solid var(--linia); border-radius: 1.4vh; padding: 3vh 3vw; flex: 1; min-height: 0;
+    background-image: repeating-linear-gradient(transparent, transparent 4.6vh, #e8eef6 4.6vh, #e8eef6 calc(4.6vh + 1px)); }
+  .notatka p, .notatka li { font-size: 2.9vh; line-height: 4.6vh; margin: 0; }
+  .notatka ul { padding-left: 1.1em; }
+  .notatka li { margin: 0; }
+
+  .gra { justify-content: center; align-items: center; text-align: center; background: var(--zielen); color: #fff; }
+  .gra h2 { font-size: 8vh; }
+  .gra p { font-size: 4vh; }
+  .gra .adres { font-family: Consolas, monospace; font-size: 7vh; background: #fff; color: var(--zielen); padding: 1.5vh 3vw; border-radius: 1.4vh; margin: 3vh 0; display: inline-block; }
+  .gra a.przycisk { display: inline-block; margin-top: 3vh; background: var(--zloto); color: #fff; text-decoration: none; font-size: 3.4vh; font-weight: 700; padding: 2vh 3vw; border-radius: 1.2vh; }
+
+  .stopka { position: fixed; left: 6vw; right: 6vw; bottom: 3vh; display: flex; justify-content: space-between; font-size: 2vh; color: var(--szary); pointer-events: none; }
+  body.ciemny .stopka { color: rgba(255,255,255,.75); }
+  .podpowiedz { font-size: 2.3vh; color: var(--szary); margin-top: auto; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slajd tytul">
+  <h1>„Opowieść wigilijna”</h1>
+  <div class="autor">Charles Dickens</div>
+  <div class="temat">Temat: „Opowieść wigilijna” jako gatunek literacki. Problematyka i motywy utworu.</div>
+</section>
+
+<!-- 2 -->
+<section class="slajd">
+  <h2><small>Na rozgrzewkę</small>Przypomnijmy sobie</h2>
+  <ol class="pytania">
+    <li class="krok">Jaki był Ebenezer Scrooge na początku opowieści?</li>
+    <li class="krok">Kto odwiedził go w wigilijną noc i w jakiej kolejności?</li>
+    <li class="krok">Co zobaczył Scrooge z każdym z duchów?</li>
+    <li class="krok">Jak się zachowywał w świąteczny poranek?</li>
+  </ol>
+</section>
+
+<!-- 3 -->
+<section class="slajd">
+  <h2><small>Fabuła</small>Pięć „strof” - jak w kolędzie</h2>
+  <div class="strofy">
+    <div class="karta krok"><div class="nr">I</div><h3>Duch Marleya</h3><p>Wspólnik zakuty w łańcuch ostrzega Scrooge’a i zapowiada trzy duchy.</p></div>
+    <div class="karta krok"><div class="nr">II</div><h3>Przeszłość</h3><p>Samotne dzieciństwo, wesoły pan Fezziwig, utracona narzeczona.</p></div>
+    <div class="karta krok"><div class="nr">III</div><h3>Teraźniejszość</h3><p>Biedna, ale kochająca się rodzina Cratchitów, chory Tiny Tim, wigilia u Freda.</p></div>
+    <div class="karta krok"><div class="nr">IV</div><h3>Przyszłość</h3><p>Samotna śmierć, której nikt nie żałuje, i zaniedbany grób.</p></div>
+    <div class="karta krok"><div class="nr">V</div><h3>Przemiana</h3><p>Radosny poranek: indyk dla Cratchitów, datek dla biednych, obiad u Freda.</p></div>
+  </div>
+  <p class="podpowiedz krok">Dickens nazwał utwór „kolędą prozą” (<i>A Christmas Carol</i>), a jego części - strofami.</p>
+</section>
+
+<!-- 4 -->
+<section class="slajd">
+  <h2><small>Gatunek</small>To jest opowiadanie</h2>
+  <table class="tabela">
+    <tr class="krok"><td>pisane prozą</td><td>nie ma wersów ani rymów, zwykłe zdania</td></tr>
+    <tr class="krok"><td>niewielka objętość</td><td>krótsze niż powieść - pięć części</td></tr>
+    <tr class="krok"><td>jeden główny wątek</td><td>przemiana Scrooge’a</td></tr>
+    <tr class="krok"><td>niewielu bohaterów</td><td>Scrooge, duchy, Cratchitowie, Fred</td></tr>
+    <tr class="krok"><td>narrator</td><td>opowiada w 3. osobie, wie wszystko, czasem zwraca się do czytelnika</td></tr>
+  </table>
+</section>
+
+<!-- 5 -->
+<section class="slajd">
+  <h2><small>Świat przedstawiony</small>Realizm i fantastyka</h2>
+  <div class="dwie">
+    <div class="karta real krok">
+      <h3>Realistyczne</h3>
+      <ul>
+        <li>Londyn w XIX wieku, mróz i mgła</li>
+        <li>kantor, praca za marną pensję</li>
+        <li>bieda, głód, choroba dziecka</li>
+        <li>przygotowania do świąt</li>
+      </ul>
+    </div>
+    <div class="karta fant krok">
+      <h3>Fantastyczne</h3>
+      <ul>
+        <li>duch Marleya w łańcuchu</li>
+        <li>trzy duchy świąt</li>
+        <li>wędrówki w czasie</li>
+        <li>oglądanie przyszłości i własnego grobu</li>
+      </ul>
+    </div>
+  </div>
+  <p class="podpowiedz krok">Fantastyka jest tu po to, żeby pokazać prawdę o prawdziwym świecie.</p>
+</section>
+
+<!-- 6 -->
+<section class="slajd">
+  <h2><small>Gatunek</small>Opowiadanie z cechami przypowieści</h2>
+  <div class="definicja krok"><b>Przypowieść (parabola)</b> - prosta historia, pod którą kryje się ogólna nauka o życiu, ważna dla każdego człowieka.</div>
+  <ul>
+    <li class="krok">historia Scrooge’a to <b>przykład</b>, z którego każdy może wyciągnąć wnioski</li>
+    <li class="krok">ma wyraźne <b>przesłanie moralne</b>: ludzie są ważniejsi niż pieniądze</li>
+    <li class="krok">uczy, że <b>nigdy nie jest za późno</b>, żeby się zmienić</li>
+    <li class="krok">jak w baśni: dobro wygrywa, a bohater dostaje drugą szansę</li>
+  </ul>
+</section>
+
+<!-- 7 -->
+<section class="slajd">
+  <h2><small>Bohater</small>Scrooge - bohater dynamiczny</h2>
+  <div class="definicja krok"><b>Bohater dynamiczny</b> zmienia się w trakcie utworu: jego charakter, poglądy, zachowanie.</div>
+  <div class="os">
+    <div class="karta przed krok">
+      <h3>Przed</h3>
+      <ul>
+        <li>skąpy, chciwy</li>
+        <li>samotny, zimny, opryskliwy</li>
+        <li>o świętach: „Bzdura!”</li>
+        <li>odmawia datku na biednych</li>
+      </ul>
+    </div>
+    <div class="strzalka krok"><span>→</span>trzy duchy</div>
+    <div class="karta po krok">
+      <h3>Po</h3>
+      <ul>
+        <li>hojny, życzliwy</li>
+        <li>radosny, otwarty na ludzi</li>
+        <li>świętuje z Fredem</li>
+        <li>pomaga Cratchitom, „drugi ojciec” Tima</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slajd">
+  <h2><small>Środek artystyczny</small>Alegoria</h2>
+  <div class="definicja krok"><b>Alegoria</b> - obraz, postać albo przedmiot, który oprócz dosłownego ma ukryte, stałe znaczenie.</div>
+  <div class="dwie">
+    <div class="karta krok">
+      <h3>Łańcuch Marleya</h3>
+      <p>Kasetki, klucze, kłódki, księgi rachunkowe. Marley sam go „wykuł” za życia - to <b>kara za chciwość</b> i obojętność. Łańcuch Scrooge’a jest jeszcze dłuższy.</p>
+    </div>
+    <div class="karta krok">
+      <h3>Niewiedza i Nędza</h3>
+      <p>Dwoje wychudzonych dzieci pod płaszczem Ducha Obecnych Świąt. To <b>zło, które rośnie</b>, gdy bogaci odwracają się od biednych.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slajd">
+  <h2><small>O czym jest utwór?</small>Problematyka</h2>
+  <div class="kafle">
+    <div class="karta krok"><h3>Chciwość i skąpstwo</h3><p>pieniądze ważniejsze niż ludzie</p></div>
+    <div class="karta krok"><h3>Samotność</h3><p>Scrooge sam odsuwa od siebie bliskich</p></div>
+    <div class="karta krok"><h3>Bieda</h3><p>Cratchitowie, głodne dzieci Londynu</p></div>
+    <div class="karta krok"><h3>Obojętność</h3><p>Scrooge odsyła biednych do przytułków</p></div>
+    <div class="karta krok"><h3>Rodzina i miłość</h3><p>radość mimo biedy, ciepło domu</p></div>
+    <div class="karta krok"><h3>Sens świąt</h3><p>czas życzliwości i pomagania innym</p></div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slajd">
+  <h2><small>Co powraca w literaturze?</small>Motywy</h2>
+  <table class="tabela">
+    <tr class="krok"><td>motyw przemiany</td><td>najważniejszy: skąpiec staje się dobrym człowiekiem</td></tr>
+    <tr class="krok"><td>motyw skąpca</td><td>Scrooge - jego nazwisko w angielskim znaczy dziś „sknera”</td></tr>
+    <tr class="krok"><td>motyw świąt Bożego Narodzenia</td><td>wigilia, kolędy, wspólny stół, życzenia</td></tr>
+    <tr class="krok"><td>motyw ducha i snu</td><td>nocne wizje, wędrówka w czasie</td></tr>
+    <tr class="krok"><td>motyw dziecka</td><td>Tiny Tim, mały Scrooge w szkole, Niewiedza i Nędza</td></tr>
+    <tr class="krok"><td>motyw drugiej szansy</td><td>przyszłość można jeszcze zmienić</td></tr>
+  </table>
+</section>
+
+<!-- 11 -->
+<section class="slajd">
+  <h2><small>Porozmawiajmy</small>Co Dickens mówi nam dziś?</h2>
+  <ol class="pytania">
+    <li class="krok">Który duch najbardziej wpłynął na Scrooge’a? Dlaczego?</li>
+    <li class="krok">Czy człowiek naprawdę może się zmienić w jedną noc?</li>
+    <li class="krok">Kim mógłby być „Scrooge” dzisiaj?</li>
+  </ol>
+</section>
+
+<!-- 12 -->
+<section class="slajd">
+  <h2><small>Do zeszytu</small>Notatka</h2>
+  <div class="notatka">
+    <p><b>„Opowieść wigilijna”</b> Charlesa Dickensa to <b>opowiadanie</b> (proza, jeden główny wątek, niewielu bohaterów, narrator trzecioosobowy).</p>
+    <ul>
+      <li>Świat <b>realistyczny</b> (XIX-wieczny Londyn, bieda) łączy się z <b>fantastycznym</b> (duchy, wędrówki w czasie).</li>
+      <li>Ma cechy <b>przypowieści (paraboli)</b>: uczy, że ludzie są ważniejsi niż pieniądze i nigdy nie jest za późno na zmianę.</li>
+      <li>Scrooge to <b>bohater dynamiczny</b>: ze skąpca staje się hojny i życzliwy.</li>
+      <li><b>Alegorie</b>: łańcuch Marleya (kara za chciwość), Niewiedza i Nędza.</li>
+      <li><b>Problematyka</b>: chciwość, samotność, bieda, obojętność, rodzina, sens świąt.</li>
+      <li><b>Motywy</b>: przemiany, skąpca, świąt, ducha, dziecka, drugiej szansy.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slajd gra">
+  <h2>Gramy!</h2>
+  <p>Wyciągnijcie telefony i wejdźcie na</p>
+  <div class="adres">szkola.klippi.pl/gra</div>
+  <p>PIN pojawi się na tablicy.</p>
+  <a class="przycisk" href="/quiz/klasa7-opowiesc-wigilijna">Zacznij quiz →</a>
+</section>
+
+<div class="stopka"><span>„Opowieść wigilijna” · kl. 7</span><span id="licznik"></span></div>
+
+<script>
+  var slajdy = document.querySelectorAll('.slajd');
+  var nr = 0;
+
+  function kroki(s) { return s.querySelectorAll('.krok'); }
+
+  function pokaz(n, wszystkieKroki) {
+    if (n < 0 || n >= slajdy.length) return;
+    slajdy[nr].classList.remove('aktywny');
+    nr = n;
+    var s = slajdy[nr];
+    s.classList.add('aktywny');
+    var k = kroki(s);
+    for (var i = 0; i < k.length; i++) k[i].classList.toggle('widoczny', !!wszystkieKroki);
+    document.body.classList.toggle('ciemny', s.classList.contains('tytul') || s.classList.contains('gra'));
+    document.getElementById('licznik').textContent = (nr + 1) + ' / ' + slajdy.length;
+    history.replaceState(null, '', '#' + (nr + 1));
+  }
+
+  function dalej() {
+    var ukryte = slajdy[nr].querySelectorAll('.krok:not(.widoczny)');
+    if (ukryte.length) ukryte[0].classList.add('widoczny');
+    else pokaz(nr + 1);
+  }
+
+  function wstecz() {
+    var widoczne = slajdy[nr].querySelectorAll('.krok.widoczny');
+    if (widoczne.length) widoczne[widoczne.length - 1].classList.remove('widoczny');
+    else pokaz(nr - 1, true);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') { e.preventDefault(); dalej(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') { e.preventDefault(); wstecz(); }
+    else if (e.key === 'Home') pokaz(0);
+    else if (e.key === 'End') pokaz(slajdy.length - 1, true);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    }
+  });
+
+  // Klik: prawa polowa ekranu = dalej (od razu nastepny slajd), lewa = wstecz.
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    if (e.clientX > window.innerWidth / 2) pokaz(nr + 1 < slajdy.length ? nr + 1 : nr, false);
+    else wstecz();
+  });
+
+  var start = parseInt(location.hash.slice(1), 10);
+  slajdy[0].classList.add('aktywny');
+  pokaz(start > 0 ? start - 1 : 0, start > 1);
+</script>
+</body>
+</html>

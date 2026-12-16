@@ -27,12 +27,24 @@ export function Gry() {
                     .join(', ')}
                 </p>
               </div>
+              <div className="flex shrink-0 items-center gap-2">
+              {z.prezentacja && (
+                <a
+                  href={z.prezentacja}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="rounded-md border border-gray-300 px-3.5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                >
+                  Lekcja
+                </a>
+              )}
               <Link
                 to={`/quiz/${folder}`}
                 className="shrink-0 rounded-md bg-accent-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-accent-700"
               >
                 Zacznij quiz
               </Link>
+              </div>
             </li>
           );
         })}
