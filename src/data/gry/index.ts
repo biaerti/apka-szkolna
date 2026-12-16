@@ -6,6 +6,8 @@ import { PYTANIA as KLASA4_R3 } from './klasa4-rozdzial3';
 import { PYTANIA as KLASA5_D3 } from './klasa5-dzial3';
 import { PYTANIA as KLASA8_EGZAMIN } from './klasa8-egzamin';
 import { PYTANIA as KLASA7_OPOWIESC } from './klasa7-opowiesc-wigilijna';
+import { PYTANIA as KLASA6B_GRUDZIEN } from './klasa6b-grudzien';
+import { PYTANIA as KLASA5_DZIALY_1_3 } from './klasa5-dzialy1-3';
 
 /** `prezentacja` = link do lekcji na projektor (np. na zastepstwo), pokazuje sie w zakladce Gra. */
 export type ZestawGry = { tytul: string; pytania: PytanieGry[]; prezentacja?: string };
@@ -19,4 +21,6 @@ export const ZESTAWY_GIER: Record<string, ZestawGry> = {
     pytania: KLASA7_OPOWIESC,
     prezentacja: '/materialy/zastepstwa/7a-opowiesc-wigilijna.html',
   },
+  'klasa6b-grudzien': { tytul: 'Klasa 6B. Zaimki, telewizja, telefon, bajki Krasickiego', pytania: KLASA6B_GRUDZIEN },
+  'klasa5-dzialy1-3': { tytul: 'Klasa 5. Powtórka działów 1-3 i „Lew, czarownica i stara szafa”', pytania: KLASA5_DZIALY_1_3 },
 };
