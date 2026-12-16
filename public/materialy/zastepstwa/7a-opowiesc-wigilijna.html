@@ -92,6 +92,25 @@
   .stopka { position: fixed; left: 6vw; right: 6vw; bottom: 3vh; display: flex; justify-content: space-between; font-size: 2vh; color: var(--szary); pointer-events: none; }
   body.ciemny .stopka { color: rgba(255,255,255,.75); }
   .podpowiedz { font-size: 2.3vh; color: var(--szary); margin-top: auto; }
+
+  /* Skrypt dla prowadzacego: ?skrypt - po lewej co mowic, po prawej slajd jak na rzutniku */
+  .skrypt { display: none; }
+  body.tryb-skrypt { overflow: auto; background: #f1ece3; }
+  body.tryb-skrypt .slajd, body.tryb-skrypt .stopka { display: none !important; }
+  .widok { max-width: 1500px; margin: 0 auto; padding: 28px 32px 60px; font-size: 17px; line-height: 1.55; }
+  .widok header { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 18px; }
+  .widok header h1 { font-size: 30px; }
+  .widok header a { color: var(--czerwien); font-weight: 600; }
+  .widok .wstep { background: #fff; border: 1px solid var(--linia); border-radius: 10px; padding: 18px 24px; margin-bottom: 28px; border-top: 0; }
+  .widok .wstep h2 { font-size: 22px; margin: 0 0 8px; }
+  .widok .wstep p { font-size: 17px; margin: 0 0 8px; }
+  .wiersz { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: start; padding: 22px 0; border-top: 1px solid var(--linia); }
+  .wiersz .tekst h3 { font-family: Georgia, serif; font-size: 21px; margin: 0 0 8px; }
+  .wiersz .tekst p, .wiersz .tekst li { font-size: 17px; line-height: 1.55; margin: 0 0 8px; }
+  .wiersz .tekst ul, .wiersz .tekst ol { padding-left: 1.3em; margin: 0 0 8px; }
+  .wiersz .czas { display: inline-block; font-size: 13px !important; font-weight: 700; color: var(--zielen); background: #e4efe8; border-radius: 99px; padding: 2px 10px; }
+  .wiersz iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--linia); border-radius: 8px; background: var(--tlo); pointer-events: none; position: sticky; top: 16px; }
+  @media (max-width: 900px) { .wiersz { grid-template-columns: 1fr; } .wiersz iframe { position: static; } }
 </style>
 </head>
 <body>
@@ -101,6 +120,11 @@
   <h1>„Opowieść wigilijna”</h1>
   <div class="autor">Charles Dickens</div>
   <div class="temat">Temat: „Opowieść wigilijna” jako gatunek literacki. Problematyka i motywy utworu.</div>
+  <aside class="skrypt">
+<p class="czas">ok. 1 min</p>
+<p>Przedstaw się krótko: jesteś na zastępstwie za panią Ewę, bo prosiła, żeby domknąć „Opowieść wigilijną” przed piątkowym wypracowaniem. Podaj plan: pół lekcji rozmawiamy, potem quiz na telefonach. Telefony zostają w plecakach do slajdu „Gramy!”.</p>
+<p>Temat zapisują od razu do zeszytu.</p>
+  </aside>
 </section>
 
 <!-- 2 -->
@@ -112,6 +136,16 @@
     <li class="krok">Co zobaczył Scrooge z każdym z duchów?</li>
     <li class="krok">Jak się zachowywał w świąteczny poranek?</li>
   </ol>
+  <aside class="skrypt">
+<p class="czas">ok. 3 min</p>
+<p>Pytania wchodzą po kolei strzałką. Odpowiadają ustnie, wystarczy kilka osób.</p>
+<ol>
+<li><b>Jaki był Scrooge?</b> Bogaty kupiec z Londynu, właściciel kantoru. Skąpy, zimny, mrukliwy. Swojemu urzędnikowi Bobowi każe pracować w lodowatym pokoju przy jednym węgielku. Na święta mówi „Bzdura!”.</li>
+<li><b>Kto go odwiedził?</b> Najpierw duch wspólnika, Jakuba Marleya, który umarł w Wigilię siedem lat wcześniej. Potem trzej duchy: Wigilijnej Przeszłości, Obecnych Świąt i Przyszłych Świąt.</li>
+<li><b>Co zobaczył?</b> Szczegóły są na następnym slajdzie, tu wystarczą hasła: swoje dzieciństwo, święta biednych Cratchitów, własny grób.</li>
+<li><b>Jak się zachowywał rano?</b> Cieszy się jak dziecko. Kupuje indyka dla Cratchitów, daje pieniądze na biednych, idzie na obiad do siostrzeńca.</li>
+</ol>
+  </aside>
 </section>
 
 <!-- 3 -->
@@ -125,6 +159,18 @@
     <div class="karta krok"><div class="nr">V</div><h3>Przemiana</h3><p>Radosny poranek: indyk dla Cratchitów, datek dla biednych, obiad u Freda.</p></div>
   </div>
   <p class="podpowiedz krok">Dickens nazwał utwór „kolędą prozą” (<i>A Christmas Carol</i>), a jego części - strofami.</p>
+  <aside class="skrypt">
+<p class="czas">ok. 3 min</p>
+<p>Klikaj karty po kolei i przy każdej dopowiedz jedno, dwa zdania. Gdyby ktoś pytał o szczegóły:</p>
+<ul>
+<li><b>I.</b> Wigilia w kantorze. Fred zaprasza wuja na świąteczny obiad i słyszy odmowę. Dwóch panów zbiera datki dla ubogich, a Scrooge odpowiada, że od tego są więzienia i przytułki, a jak biedni wolą umrzeć, to „zmniejszą nadmiar ludności”. W nocy kołatka na drzwiach zamienia się w twarz Marleya, potem przychodzi sam duch.</li>
+<li><b>II.</b> Duch Przeszłości świeci jak płomień. Pokazuje małego Ebenezera samego w szkole w święta i siostrę Fan (matkę Freda), która przyjeżdża zabrać go do domu. Potem bal u pana Fezziwiga, pierwszego szefa Scrooge’a, który za drobne pieniądze umiał dać ludziom dużo radości. Na koniec narzeczona Bella zrywa zaręczyny, bo pieniądze stały się dla niego ważniejsze od niej.</li>
+<li><b>III.</b> Duch Obecnych Świąt to wesoły olbrzym w zielonej szacie. Cratchitowie mają małą gęś i pudding, a cieszą się, jakby to była uczta. Tiny Tim chodzi o kuli i mówi: „Niech Bóg błogosławi nas wszystkich”. Duch zapowiada, że jeśli nic się nie zmieni, przy kominku zostanie puste krzesełko. U Freda goście grają w zgadywanki, a zagadką okazuje się sam Scrooge.</li>
+<li><b>IV.</b> Duch Przyszłości milczy i tylko wskazuje ręką. Kupcy obojętnie rozmawiają o czyjejś śmierci, złodzieje sprzedają rzeczy zmarłego, nawet zasłony z łóżka. U Cratchitów Tima już nie ma. Na zaniedbanym grobie Scrooge czyta własne nazwisko.</li>
+<li><b>V.</b> Budzi się w świąteczny poranek: wszystko zdarzyło się w jedną noc. Przez chłopca z ulicy posyła Cratchitom największego indyka, nie mówiąc, od kogo. Obiecuje dużą sumę panu od datków, idzie do Freda. Następnego dnia udaje, że zbeszta Boba za spóźnienie, i podnosi mu pensję. Tim żyje, a Scrooge zostaje dla niego „drugim ojcem”.</li>
+</ul>
+<p>Na dole: oryginalny tytuł to <i>A Christmas Carol</i>, czyli kolęda. Dlatego części nazywają się strofami.</p>
+  </aside>
 </section>
 
 <!-- 4 -->
@@ -137,6 +183,13 @@
     <tr class="krok"><td>niewielu bohaterów</td><td>Scrooge, duchy, Cratchitowie, Fred</td></tr>
     <tr class="krok"><td>narrator</td><td>opowiada w 3. osobie, wie wszystko, czasem zwraca się do czytelnika</td></tr>
   </table>
+  <aside class="skrypt">
+<p class="czas">ok. 2 min</p>
+<p>Zanim pokażesz tabelę, zapytaj: „Wiersz czy proza? Długie czy krótkie? Ile wątków?”. Potem odkrywaj wiersze i potwierdzaj ich odpowiedzi.</p>
+<p>Dickens wydał tę książkę w 1843 roku. Spokojnie przeczyta się ją w jeden, dwa wieczory, a powieść miałaby wiele wątków i dziesiątki postaci.</p>
+<p>Narrator mówi w trzeciej osobie i wie wszystko o bohaterach. Czasem zwraca się wprost do czytelnika, prawie jak ktoś, kto opowiada historię przy kominku.</p>
+<p>Jeśli ktoś przeczytał w opracowaniu, że to nowela albo powieść: w szkole zwykle przyjmujemy opowiadanie. Nie ma co się o to spierać, ważne, żeby umieli uzasadnić.</p>
+  </aside>
 </section>
 
 <!-- 5 -->
@@ -163,6 +216,12 @@
     </div>
   </div>
   <p class="podpowiedz krok">Fantastyka jest tu po to, żeby pokazać prawdę o prawdziwym świecie.</p>
+  <aside class="skrypt">
+<p class="czas">ok. 2 min</p>
+<p>Zapytaj: „Co w tej książce mogło się wydarzyć naprawdę, a co nie?”. Niech podadzą po dwa przykłady, potem odkryj obie kolumny.</p>
+<p>Dickens opisywał Londyn, który znał. Jako dziecko sam pracował w fabryce pasty do butów, kiedy jego ojca zamknięto w więzieniu za długi. Bieda Cratchitów była prawdziwa dla tysięcy rodzin.</p>
+<p>Zdanie na dole jest najważniejsze na tym slajdzie: duchy są wymyślone, ale pokazują prawdę o samotności, chciwości i biedzie.</p>
+  </aside>
 </section>
 
 <!-- 6 -->
@@ -175,6 +234,13 @@
     <li class="krok">uczy, że <b>nigdy nie jest za późno</b>, żeby się zmienić</li>
     <li class="krok">jak w baśni: dobro wygrywa, a bohater dostaje drugą szansę</li>
   </ul>
+  <aside class="skrypt">
+<p class="czas">ok. 2 min</p>
+<p>Zapytaj, czy znają jakąś przypowieść. W pierwszym dziale podręcznika mieli przypowieść o synu marnotrawnym (Ewangelia według św. Łukasza), mogą też pamiętać miłosiernego Samarytanina z religii.</p>
+<p>Definicję niech zapiszą. Przypowieść to prosta historia, a pod spodem ukryta nauka, która pasuje do każdego człowieka.</p>
+<p>Zapytaj: „Czego uczy historia Scrooge’a? Komu może się przydać?”. Dobrze, jeśli padnie, że każdemu, bo każdy bywa czasem samolubny.</p>
+<p>Ostatni punkt dodaje elementy baśni: dobro wygrywa, bohater dostaje drugą szansę, jest szczęśliwe zakończenie.</p>
+  </aside>
 </section>
 
 <!-- 7 -->
@@ -202,6 +268,12 @@
       </ul>
     </div>
   </div>
+  <aside class="skrypt">
+<p class="czas">ok. 2 min</p>
+<p>Najpierw definicja. Bohater statyczny przez cały utwór jest taki sam. Dynamiczny się zmienia.</p>
+<p>Zapytaj, jaki był Scrooge przed, i dopiero potem odkryj kartę. To samo z kartą „Po”.</p>
+<p>Pytanie dodatkowe: „Co go zmieniło?”. Każdy duch dołożył coś innego. Przeszłość przypomniała mu, że kiedyś umiał kochać i cieszyć się świętami. Teraźniejszość pokazała, jak żyją inni, a najbardziej poruszył go Tim. Przyszłość wystraszyła go samotną śmiercią.</p>
+  </aside>
 </section>
 
 <!-- 8 -->
@@ -218,6 +290,12 @@
       <p>Dwoje wychudzonych dzieci pod płaszczem Ducha Obecnych Świąt. To <b>zło, które rośnie</b>, gdy bogaci odwracają się od biednych.</p>
     </div>
   </div>
+  <aside class="skrypt">
+<p class="czas">ok. 2 min</p>
+<p>Alegoria to nowe pojęcie w tym dziale. Wyjaśnij na prostym przykładzie: waga oznacza sprawiedliwość, gołąb pokój. Widzimy przedmiot, a myślimy o czymś innym, i to znaczenie jest stałe.</p>
+<p>Łańcuch Marleya: duch mówi, że sam go wykuł za życia, ogniwo po ogniwie. Łańcuch Scrooge’a już wtedy był dłuższy. Zapytaj, co oznaczają kasetki i księgi rachunkowe (pieniądze i interesy, przez które nie widział ludzi).</p>
+<p>Niewiedza i Nędza wychodzą spod szaty Ducha Obecnych Świąt na końcu III strofy. Scrooge pyta, czy nie mają schronienia, a duch odpowiada jego własnymi słowami o więzieniach i przytułkach. Dickens ostrzega tu dorosłych: jak zostawimy biedne dzieci bez pomocy i nauki, zło będzie rosło.</p>
+  </aside>
 </section>
 
 <!-- 9 -->
@@ -231,6 +309,19 @@
     <div class="karta krok"><h3>Rodzina i miłość</h3><p>radość mimo biedy, ciepło domu</p></div>
     <div class="karta krok"><h3>Sens świąt</h3><p>czas życzliwości i pomagania innym</p></div>
   </div>
+  <aside class="skrypt">
+<p class="czas">ok. 2 min</p>
+<p>Problematyka to po prostu odpowiedź na pytanie, o jakich ważnych sprawach jest utwór. Zanim odkryjesz kafle, niech sami podadzą dwie, trzy sprawy.</p>
+<p>Przy każdym kaflu jedno zdanie z przykładem:</p>
+<ul>
+<li>chciwość: Scrooge liczy pieniądze nawet w Wigilię, Bella odchodzi, bo przegrała z pieniędzmi,</li>
+<li>samotność: mieszka sam w ciemnym domu, nikt go nie zaczepia na ulicy, nawet psy przewodnicy odciągają niewidomych,</li>
+<li>bieda: Cratchitowie, chory Tim, ludzie w przytułkach,</li>
+<li>obojętność: odsyła biednych do przytułków, a w przyszłości nikt nie żałuje jego śmierci,</li>
+<li>rodzina: u Cratchitów jest biednie, ale ciepło, a u Freda wesoło i gościnnie,</li>
+<li>sens świąt: Fred mówi, że święta to jedyny czas w roku, kiedy ludzie otwierają serca dla innych.</li>
+</ul>
+  </aside>
 </section>
 
 <!-- 10 -->
@@ -244,6 +335,12 @@
     <tr class="krok"><td>motyw dziecka</td><td>Tiny Tim, mały Scrooge w szkole, Niewiedza i Nędza</td></tr>
     <tr class="krok"><td>motyw drugiej szansy</td><td>przyszłość można jeszcze zmienić</td></tr>
   </table>
+  <aside class="skrypt">
+<p class="czas">ok. 2 min</p>
+<p>Motyw to coś, co powraca w wielu utworach: postać, sytuacja, przedmiot. Przyda im się w piątek, bo w wypracowaniu będą pisać o motywach.</p>
+<p>Odkrywaj wiersze po kolei. Przy motywie skąpca możesz zapytać, czy znają innego skąpca z literatury albo z filmu (Sknerus McKwacz z „Kaczych opowieści” po angielsku nazywa się Scrooge McDuck, właśnie od Dickensa).</p>
+<p>Motyw przemiany jest najważniejszy, bo cała fabuła prowadzi do niej. Duchy przychodzą po to, żeby Scrooge się zmienił.</p>
+  </aside>
 </section>
 
 <!-- 11 -->
@@ -254,6 +351,15 @@
     <li class="krok">Czy człowiek naprawdę może się zmienić w jedną noc?</li>
     <li class="krok">Kim mógłby być „Scrooge” dzisiaj?</li>
   </ol>
+  <aside class="skrypt">
+<p class="czas">ok. 4 min</p>
+<p>Krótka rozmowa, nie trzeba wszystkich trzech pytań. Nie ma tu złych odpowiedzi, chodzi o uzasadnienie.</p>
+<ol>
+<li>Najczęściej wybierają Ducha Przyszłości, bo wystraszył Scrooge’a. Warto dopytać o Teraźniejszość i Tima: dopiero tam Scrooge pierwszy raz martwi się o kogoś innego.</li>
+<li>Jeśli powiedzą, że w jedną noc to niemożliwe, zgódź się, że w życiu zmiana trwa dłużej. Dickens skraca czas, bo to przypowieść. Ważne jest, że zmiana w ogóle jest możliwa.</li>
+<li>Np. ktoś, kto ma dużo, a nie pomaga. Szef, który nie szanuje pracowników. Ktoś, kto przez telefon i pracę nie ma czasu dla bliskich.</li>
+</ol>
+  </aside>
 </section>
 
 <!-- 12 -->
@@ -270,6 +376,11 @@
       <li><b>Motywy</b>: przemiany, skąpca, świąt, ducha, dziecka, drugiej szansy.</li>
     </ul>
   </div>
+  <aside class="skrypt">
+<p class="czas">ok. 4 min</p>
+<p>Niech przepiszą notatkę. Kto skończy, czeka na quiz i ma już telefon pod ręką.</p>
+<p>W tym czasie włącz quiz w apce (zakładka Gra albo przycisk na następnym slajdzie), żeby PIN był gotowy, zanim przejdziesz dalej.</p>
+  </aside>
 </section>
 
 <!-- 13 -->
@@ -279,7 +390,28 @@
   <div class="adres">szkola.klippi.pl/gra</div>
   <p>PIN pojawi się na tablicy.</p>
   <a class="przycisk" href="/quiz/klasa7-opowiesc-wigilijna">Zacznij quiz →</a>
+  <aside class="skrypt">
+<p class="czas">ok. 15-20 min</p>
+<p>Uczniowie wchodzą na szkola.klippi.pl/gra, wpisują PIN i nick (bez konta). Nicki niech będą rozpoznawalne, np. imię i pierwsza litera nazwiska.</p>
+<p>Quiz ma 23 pytania, tylko z tego, co było na lekcji. Dwa ostatnie pytania są otwarte (bohater dynamiczny i nauka z utworu), ocenia je AI, a punkty możesz poprawić kliknięciem.</p>
+<p>Jeśli zostanie czas, pokaż ranking i powiedz, że to przyda się w piątek.</p>
+  </aside>
 </section>
+
+
+<template id="przed-lekcja">
+  <header>
+    <h1>„Opowieść wigilijna” - skrypt dla prowadzącego</h1>
+    <a href="7a-opowiesc-wigilijna.html" target="_blank">Otwórz wersję na rzutnik →</a>
+  </header>
+  <div class="wstep">
+    <h2>Przed lekcją: o czym jest książka</h2>
+    <p>Charles Dickens, 1843. Londyn, Wigilia. Ebenezer Scrooge, bogaty i skąpy właściciel kantoru, nie znosi świąt. Jego urzędnik Bob Cratchit marznie za marną pensję, siostrzeniec Fred co roku zaprasza go na obiad i co roku słyszy „Bzdura!”. W nocy przychodzi duch Jakuba Marleya, wspólnika, który umarł siedem lat wcześniej. Dźwiga łańcuch wykuty za życia z chciwości i zapowiada trzy duchy.</p>
+    <p>Duch Wigilijnej Przeszłości pokazuje Scrooge’owi samotne dzieciństwo, siostrę Fan, wesoły bal u dawnego szefa Fezziwiga i narzeczoną Bellę, która odeszła, bo przegrała z pieniędzmi. Duch Obecnych Świąt pokazuje biedną, ale szczęśliwą Wigilię Cratchitów z chorym synkiem Timem i wesołe przyjęcie u Freda, a na koniec dwoje dzieci: Niewiedzę i Nędzę. Duch Przyszłych Świąt pokazuje śmierć, której nikt nie żałuje, rozkradzione rzeczy, smutek po śmierci Tima i grób z nazwiskiem Scrooge’a.</p>
+    <p>Rano Scrooge budzi się odmieniony: posyła Cratchitom indyka, daje pieniądze na biednych, idzie do Freda, podnosi Bobowi pensję i opiekuje się Timem, który żyje.</p>
+    <p><b>Plan:</b> ok. 25 minut rozmowy (slajdy 1-12), potem quiz na telefonach (23 pytania). Na rzutniku: strzałka w prawo pokazuje kolejny punkt, klik w prawą połowę ekranu przechodzi od razu do następnego slajdu, F to pełny ekran.</p>
+  </div>
+</template>
 
 <div class="stopka"><span>„Opowieść wigilijna” · kl. 7</span><span id="licznik"></span></div>
 
@@ -315,6 +447,7 @@
   }
 
   document.addEventListener('keydown', function (e) {
+    if (document.body.classList.contains('tryb-skrypt')) return;
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') { e.preventDefault(); dalej(); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp' || e.key === 'Backspace') { e.preventDefault(); wstecz(); }
     else if (e.key === 'Home') pokaz(0);
@@ -326,14 +459,45 @@
 
   // Klik: prawa polowa ekranu = dalej (od razu nastepny slajd), lewa = wstecz.
   document.addEventListener('click', function (e) {
+    if (document.body.classList.contains('tryb-skrypt')) return;
     if (e.target.closest('a')) return;
     if (e.clientX > window.innerWidth / 2) pokaz(nr + 1 < slajdy.length ? nr + 1 : nr, false);
     else wstecz();
   });
 
+
+  // Widok prowadzacego: ?skrypt
+  if (/[?&]skrypt/.test(location.search)) {
+    document.body.classList.add('tryb-skrypt');
+    var adres = location.pathname;
+    var w = document.createElement('div');
+    w.className = 'widok';
+    w.innerHTML = document.getElementById('przed-lekcja').innerHTML;
+    for (var j = 0; j < slajdy.length; j++) {
+      var tytul = slajdy[j].querySelector('h1, h2');
+      var wiersz = document.createElement('div');
+      wiersz.className = 'wiersz';
+      var tekst = document.createElement('div');
+      tekst.className = 'tekst';
+      var h = tytul ? tytul.cloneNode(true) : document.createElement('span');
+      var sm = h.querySelector && h.querySelector('small');
+      if (sm) sm.remove();
+      tekst.innerHTML = '<h3>' + (j + 1) + '. ' + h.textContent + '</h3>' + (slajdy[j].querySelector('.skrypt') || { innerHTML: '' }).innerHTML;
+      var ramka = document.createElement('iframe');
+      ramka.loading = 'lazy';
+      ramka.src = adres + '?podglad#' + (j + 1);
+      ramka.tabIndex = -1;
+      wiersz.appendChild(tekst);
+      wiersz.appendChild(ramka);
+      w.appendChild(wiersz);
+    }
+    document.body.appendChild(w);
+  }
+
   var start = parseInt(location.hash.slice(1), 10);
   slajdy[0].classList.add('aktywny');
-  pokaz(start > 0 ? start - 1 : 0, start > 1);
+  var podglad = /[?&]podglad/.test(location.search);
+  pokaz(start > 0 ? start - 1 : 0, start > 1 || podglad);
 </script>
 </body>
 </html>
