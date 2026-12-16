@@ -1,0 +1,53 @@
+// Zastepstwa: co przygotowane na lekcje za innych nauczycieli (zakladka "Zastępstwa", /zastepstwa).
+// Najnowsze na gorze. `quiz` = klucz zestawu z src/data/gry/index.ts, linki do prezentacji z public/.
+
+export type LekcjaZastepstwa = {
+  nr: number;
+  klasa: string;
+  sala?: string;
+  za?: string;
+  temat: string;
+  opis?: string;
+  prezentacja?: string;
+  skrypt?: string;
+  quiz?: string;
+};
+
+export type DzienZastepstw = { data: string; lekcje: LekcjaZastepstwa[] };
+
+export const ZASTEPSTWA: DzienZastepstw[] = [
+  {
+    data: '2026-12-16',
+    lekcje: [
+      {
+        nr: 3,
+        klasa: '7A',
+        sala: '34',
+        za: 'EB',
+        temat: '„Opowieść wigilijna” jako gatunek literacki. Problematyka i motywy utworu.',
+        opis: 'Ok. 25 min rozmowy ze slajdami, notatka do zeszytu, potem quiz na telefonach z tego, co było na lekcji (23 pytania). W piątek mają wypracowanie z lektury.',
+        prezentacja: '/materialy/zastepstwa/7a-opowiesc-wigilijna.html',
+        skrypt: '/materialy/zastepstwa/7a-opowiesc-wigilijna.html?skrypt',
+        quiz: 'klasa7-opowiesc-wigilijna',
+      },
+      {
+        nr: 4,
+        klasa: '6B',
+        sala: '34',
+        za: 'EB',
+        temat: 'Powtórka w formie quizu: zaimki, telewizja, telefon, dział 2, bajki Krasickiego.',
+        opis: 'Podręcznik „NOWE Słowa na start! 6”. Quiz z tematów [54]-[63] z dziennika, 67 pytań (ok. 35-40 min).',
+        quiz: 'klasa6b-grudzien',
+      },
+      {
+        nr: 6,
+        klasa: '5B',
+        sala: '31',
+        za: 'EA',
+        temat: 'Powtórka w formie quizu: działy 1-3 i „Lew, czarownica i stara szafa”.',
+        opis: 'NEON 5, jak nasze piątki. Dział 3 do ludzi filmu (bez sprawozdania i liczebników), 50 pytań.',
+        quiz: 'klasa5-dzialy1-3',
+      },
+    ],
+  },
+];
