@@ -24,10 +24,11 @@ export function Zastepstwa() {
               {dzien.lekcje.map((l) => {
                 const zestaw = l.quiz ? ZESTAWY_GIER[l.quiz] : undefined;
                 return (
-                  <li key={`${l.nr}-${l.klasa}`} className="flex flex-wrap items-start justify-between gap-3 px-4 py-4">
+                  <li key={`${l.nr ?? ''}-${l.klasa}`} className="flex flex-wrap items-start justify-between gap-3 px-4 py-4">
                     <div className="min-w-0 flex-1">
                       <p className="text-sm text-gray-500">
-                        {l.nr}. lekcja · <span className="font-semibold text-gray-900">{l.klasa}</span>
+                        {l.nr && <>{l.nr}. lekcja · </>}
+                        <span className="font-semibold text-gray-900">{l.klasa}</span>
                         {l.sala && <> · sala {l.sala}</>}
                         {l.za && <> · za {l.za}</>}
                       </p>

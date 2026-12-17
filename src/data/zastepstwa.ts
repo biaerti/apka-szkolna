@@ -2,7 +2,7 @@
 // Najnowsze na gorze. `quiz` = klucz zestawu z src/data/gry/index.ts, linki do prezentacji z public/.
 
 export type LekcjaZastepstwa = {
-  nr: number;
+  nr?: number;
   klasa: string;
   sala?: string;
   za?: string;
@@ -16,6 +16,17 @@ export type LekcjaZastepstwa = {
 export type DzienZastepstw = { data: string; lekcje: LekcjaZastepstwa[] };
 
 export const ZASTEPSTWA: DzienZastepstw[] = [
+  {
+    data: '2026-12-17',
+    lekcje: [
+      {
+        klasa: '7B',
+        temat: 'Historia: powtórka w formie quizu - XIX wiek (rozdziały I-IV).',
+        opis: 'Podręcznik Nowa Era „Wczoraj i dziś 7”. Ostatni temat w dzienniku: powtórzenie działów II i III (zjednoczenie Włoch i Niemiec, kolonializm, przemiany, postęp, powstanie styczniowe, po powstaniu, działalność polityczna). 49 pytań, połowa pisanych (wpisz albo własnymi słowami).',
+        quiz: 'klasa7b-historia',
+      },
+    ],
+  },
   {
     data: '2026-12-16',
     lekcje: [
