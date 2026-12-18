@@ -1,30 +1,36 @@
 // Quiz na zywo - klasa 6A (zastepstwo), podrecznik „NOWE Słowa na start! 6” (Nowa Era).
-// Tematy z dziennika [55]-[64]: koniec dzialu 2 (Sprawdz wiedze), charakterystyka, „Felix, Net i Nika...”,
+// Od poczatku roku: dzial 1 (swiat przedstawiony, czesci mowy, frazeologizmy, -dztwo/-ctwo...), poczatek dzialu 2,
+// potem tematy z dziennika [55]-[64]: koniec dzialu 2 (Sprawdz wiedze), charakterystyka, „Felix, Net i Nika...”,
 // dzial 3 do „Kompleksow”: Jacy jestesmy, bajki Krasickiego, Fredro, Brzechwa, slownik terminow literackich.
 // Ok. polowa pytan pisanych (wpisz / wlasnymi slowami). Przyklady wlasne.
 
 import type { PytanieGry } from '../../lib/gra';
 
 export const PYTANIA: PytanieGry[] = [
+  // Dzial 1: Inni, obcy, tacy sami?
+  { typ: 'wiele', t: 'Zaznacz WSZYSTKIE elementy świata przedstawionego.', o: ['bohaterowie', 'miejsce i czas akcji', 'wydarzenia', 'nazwisko wydawcy'], ok: [0, 1, 2], dlaczego: 'Świat przedstawiony to wszystko, co jest w utworze: bohaterowie, miejsce, czas i wydarzenia. Wydawca jest poza nim.' },
+  { typ: 'krotka', t: 'Jak nazywa się ciąg zdarzeń związanych z jedną postacią albo jedną sprawą?', ok: ['wątek'], dlaczego: 'Wątek. Powieść z kilkoma wątkami ma fabułę wielowątkową.' },
+  { typ: 'jeden', t: 'Która część mowy jest NIEODMIENNA?', o: ['rzeczownik', 'przymiotnik', 'przysłówek', 'liczebnik'], ok: 2, dlaczego: 'Przysłówek (np. szybko, wczoraj) się nie odmienia. Rzeczownik, przymiotnik, liczebnik, czasownik i zaimek - tak.' },
+  { typ: 'krotka', t: 'Wpisz końcówkę wyrazu „domami” (bez tematu).', ok: ['ami', '-ami'], dlaczego: 'Dom|ami: temat „dom” się nie zmienia, końcówka „-ami” zmienia się w odmianie (dom|u, dom|owi).' },
+  { typ: 'otwarta', t: 'Co znaczy „mieć muchy w nosie”? Ułóż zdanie z tym związkiem frazeologicznym.', wzor: 'Być w złym humorze, obrażać się. Np. Od rana Kuba ma muchy w nosie, bo przegrał mecz.', kryteria: '1 pkt: znaczenie - zły humor, obrażanie się, marudzenie. 1 pkt: zdanie, w którym związek jest użyty z tym znaczeniem.', maks: 2, czas: 90 },
+  { typ: 'otwarta', t: 'Podaj trzy wyrazy pokrewne do wyrazu „szkoła” (z jednej rodziny wyrazów).', wzor: 'Np. szkolny, szkolić, szkółka, szkolenie, przedszkole.', kryteria: '1 pkt za każdy z trzech poprawnych wyrazów pokrewnych (wspólny rdzeń szkoł-/szkol-/szkół-). Odmiana tego samego wyrazu (szkole, szkołą) się nie liczy.', maks: 3, czas: 90 },
+  { typ: 'jeden', t: 'Kto „mówi” w wierszu?', o: ['narrator', 'podmiot liryczny', 'adresat', 'zawsze autor'], ok: 1, dlaczego: 'Osoba mówiąca w wierszu to podmiot liryczny. Nie zawsze jest nią sam autor. Narrator opowiada w prozie.' },
+  { typ: 'jeden', t: 'Puenta to…', o: ['tytuł wiersza', 'zaskakujące zakończenie z najważniejszą myślą utworu', 'pierwsza zwrotka', 'rym na końcu wersu'], ok: 1, dlaczego: 'Puenta zamyka utwór i często zaskakuje. Ma ją wiersz Twardowskiego i wiele bajek.' },
+  { typ: 'krotka', t: 'Wpisz poprawnie cały wyraz: „sąsie…two” (od: sąsiad).', ok: ['sąsiedztwo'], dlaczego: 'Sąsiad kończy się na -d, więc piszemy -dztwo, -dzki: sąsiedztwo, sąsiedzki.' },
+  { typ: 'krotka', t: 'Wpisz rzeczownik od „bogaty” zakończony na -two.', ok: ['bogactwo'], dlaczego: 'Bogaty kończy się na -t, więc piszemy -ctwo: bogactwo (jak bractwo od brat).' },
+  { typ: 'jeden', t: 'Który słownik rozstrzygnie, czy mówić „w każdym razie”, czy „w każdym bądź razie”?', o: ['słownik poprawnej polszczyzny', 'słownik terminów literackich', 'słownik wyrazów obcych', 'słownik rymów'], ok: 0, dlaczego: 'Słownik poprawnej polszczyzny podpowiada, jak mówić i pisać poprawnie. Poprawnie: w każdym razie.' },
+  // Poczatek dzialu 2: Swiat Zofii, pytanie retoryczne, przyslowie, opis przezyc
+  { typ: 'krotka', t: 'Filozofia to dosłownie „umiłowanie…” (wpisz jeden wyraz)', ok: ['mądrości'], dlaczego: 'Z greckiego: philos - przyjaciel, sophia - mądrość.' },
+  { typ: 'jeden', t: 'Pytanie retoryczne to pytanie, …', o: ['na które nie czekamy na odpowiedź', 'które zadaje nauczyciel', 'na które są cztery odpowiedzi', 'zadawane w wywiadzie'], ok: 0, dlaczego: 'Np. „Czy jest coś piękniejszego niż wakacje?” - mówiący nie czeka na odpowiedź, chce coś podkreślić.' },
+  { typ: 'jeden', t: 'Które zdanie jest PRZYSŁOWIEM?', o: ['Jutro będzie padać.', 'Gdzie kucharek sześć, tam nie ma co jeść.', 'Mój brat lubi zupę.', 'Lekcje zaczynają się o ósmej.'], ok: 1, dlaczego: 'Przysłowie to krótkie, stałe zdanie z mądrością ludową: gdy wielu rządzi, nic się nie udaje.' },
+  { typ: 'otwarta', t: 'Opisz w dwóch zdaniach, co czujesz przed ważnym występem: nazwij uczucie i pokaż, jak reaguje ciało.', wzor: 'Np. Czuję tremę i niepokój. Serce bije mi jak młot, a dłonie robią się wilgotne.', kryteria: '1 pkt: nazwane uczucie (trema, strach, ekscytacja, niepokój...). 1 pkt: reakcja ciała albo zachowanie (serce, dłonie, nogi, głos...).', maks: 2, czas: 90 },
   // Dzial 2 - powtorka (Sprawdz wiedze i umiejetnosci)
-  { typ: 'jeden', t: 'Który wyraz jest zaimkiem przysłownym?', o: ['tamten', 'ktoś', 'dlaczego', 'ile'], ok: 2, dlaczego: 'Dlaczego zastępuje przysłówek (odpowiada na pytanie: dlaczego? po co?). Tamten - przymiotny, ktoś - rzeczowny, ile - liczebny.' },
   { typ: 'krotka', t: 'Wpisz zaimek: „Spotkałem Olę i dałem … książkę.”', ok: ['jej'], dlaczego: 'Dałem komu? Oli - zaimek: jej.' },
-  { typ: 'krotka', t: 'Popraw błąd: „Idę do jego.” Wpisz poprawny zaimek.', ok: ['niego', 'do niego'], dlaczego: 'Po przyimku (do, dla, od, z) piszemy niego, niej, nich.' },
-  { typ: 'jeden', t: 'Który czasownik jest NIEDOKONANY?', o: ['przeczytać', 'zjeść', 'pisać', 'narysować'], ok: 2, dlaczego: 'Pisać - co robić? Czynność trwa. Przeczytać, zjeść, narysować - co zrobić? Czynność zakończona.' },
-  { typ: 'krotka', t: 'Wpisz dokonaną parę czasownika „robić”.', ok: ['zrobić'], dlaczego: 'Robić (co robić?) - zrobić (co zrobić?).' },
   { typ: 'krotka', t: 'Zamień na stronę bierną: „Kot zjadł rybę.” → „Ryba została … przez kota.”', ok: ['zjedzona'], dlaczego: 'Strona bierna: zostać + imiesłów. Ryba została zjedzona przez kota.' },
-  { typ: 'jeden', t: 'Który czasownik jest PRZECHODNI?', o: ['spać', 'iść', 'budować', 'siedzieć'], ok: 2, dlaczego: 'Budować coś - można powiedzieć „dom został zbudowany”. Spać, iść, siedzieć nie mają strony biernej.' },
   { typ: 'krotka', t: 'Wpisz poprawny bezokolicznik: „Nie zapomnij (w…) parasola.”', ok: ['wziąć'], dlaczego: 'Poprawnie: wziąć. Forma „wziąść” to błąd.' },
-  { typ: 'jeden', t: 'Narrator mówi: „Tomek spojrzał na zegar i zbladł.” Jaka to narracja?', o: ['pierwszoosobowa', 'trzecioosobowa', 'wywiad', 'monolog'], ok: 1, dlaczego: 'Narrator opowiada o kimś innym (on spojrzał) - to narracja trzecioosobowa.' },
   { typ: 'otwarta', t: 'Czym jest fikcja literacka? Wyjaśnij jednym-dwoma zdaniami.', wzor: 'To świat wymyślony przez autora: bohaterowie i zdarzenia nie istniały naprawdę, choć mogą przypominać prawdziwe.', kryteria: '1 pkt: świat / historia wymyślona przez autora. 1 pkt: dopowiedzenie, że może przypominać rzeczywistość albo że czytelnik o tym wie / to nie jest kłamstwo.', maks: 2, czas: 90 },
-  { typ: 'wiele', t: 'Zaznacz WSZYSTKIE cechy powieści detektywistycznej.', o: ['zagadka albo przestępstwo', 'śledztwo i tropy', 'rozwiązanie na końcu', 'morał w ostatnim wersie'], ok: [0, 1, 2], dlaczego: 'Kryminał: zagadka, śledztwo, rozwiązanie. Morał w wersie ma bajka.' },
   { typ: 'krotka', t: 'Jak nazywa się powtórzenie tego samego wyrazu na początku kolejnych wersów?', ok: ['anafora'], dlaczego: 'Anafora wzmacnia ważną myśl i rytm wiersza.' },
-  { typ: 'jeden', t: 'Kto w telewizji projektuje dekoracje w studiu?', o: ['scenarzysta', 'scenograf', 'producent', 'prezenter'], ok: 1, dlaczego: 'Scenograf odpowiada za dekoracje i wygląd planu. Scenarzysta pisze tekst.' },
-  { typ: 'jeden', t: 'Uczestnicy odpowiadają na pytania i wygrywają nagrody. Jaki to program?', o: ['teleturniej', 'serwis informacyjny', 'reality show', 'magazyn sportowy'], ok: 0, dlaczego: 'Teleturniej to gra z pytaniami i nagrodami.' },
   { typ: 'krotka', t: 'Jak nazywa się uzależnienie od telefonu komórkowego?', ok: ['fonoholizm'], dlaczego: 'Fonoholizm: nie umiesz odłożyć telefonu, denerwujesz się bez niego, zaniedbujesz sen i ludzi.' },
-  { typ: 'jeden', t: 'Strach, że w sieci omija nas coś ważnego, to…', o: ['FOMO', 'hejt', 'trema', 'spam'], ok: 0, dlaczego: 'FOMO (ang. fear of missing out) - przez nie co chwilę sprawdzamy telefon.' },
-  { typ: 'jeden', t: 'Które zdanie jest OPINIĄ?', o: ['Szkoła ma 24 sale.', 'Lekcja trwa 45 minut.', 'To najnudniejszy program w telewizji.', 'Wiadomości zaczynają się o 19.30.'], ok: 2, dlaczego: '„Najnudniejszy” to czyjaś ocena - nie da się jej sprawdzić. Reszta to fakty.' },
-  { typ: 'otwarta', t: 'Napisz zdanie z opinią o ulubionym programie albo serialu. Użyj słowa, które zdradza opinię.', wzor: 'Np. Moim zdaniem to najzabawniejszy serial, jaki widziałem.', kryteria: '1 pkt: zdanie dotyczy programu lub serialu. 1 pkt: jest wyraźna ocena (moim zdaniem, uważam, najlepszy, nudny...).', maks: 2, czas: 60 },
   // Charakterystyka
   { typ: 'jeden', t: 'Od czego zaczynamy charakterystykę postaci?', o: ['od oceny postaci', 'od przedstawienia: kto to jest, skąd go znamy', 'od opisu ubrania', 'od zakończenia książki'], ok: 1, dlaczego: 'Wstęp: kim jest postać, z jakiego utworu, jaką rolę odgrywa. Ocena jest na końcu.' },
   { typ: 'jeden', t: 'Co piszemy w zakończeniu charakterystyki?', o: ['wygląd postaci', 'imię i nazwisko', 'ocenę postaci i swój stosunek do niej', 'streszczenie książki'], ok: 2, dlaczego: 'Na końcu oceniamy postać i mówimy, co o niej myślimy, z uzasadnieniem.' },
