@@ -22,7 +22,7 @@ export const ZASTEPSTWA: DzienZastepstw[] = [
       {
         klasa: '6A',
         temat: 'Powtórka w formie quizu: dział 2, charakterystyka, „Felix, Net i Nika”, bajki, słownik terminów literackich.',
-        opis: 'Podręcznik „NOWE Słowa na start! 6”. Tematy [55]-[64] z dziennika (do „Kompleksów”). Ok. połowa pytań pisanych.',
+        opis: 'Podręcznik „NOWE Słowa na start! 6”. Tematy [55]-[64] z dziennika (do „Kompleksów”), w tym bajki z ich podręcznika (Krasicki: „Kałamarz i pióro”, „Potok i rzeka”, „Syn i ojciec”; Fredro: „Dwa koguty”). 60 pytań, prawie połowa pisanych.',
         quiz: 'klasa6a-grudzien',
       },
     ],
