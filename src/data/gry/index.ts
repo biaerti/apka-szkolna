@@ -10,12 +10,14 @@ import { PYTANIA as KLASA6B_GRUDZIEN } from './klasa6b-grudzien';
 import { PYTANIA as KLASA5_DZIALY_1_3 } from './klasa5-dzialy1-3';
 import { PYTANIA as KLASA7B_HISTORIA } from './klasa7b-historia';
 import { PYTANIA as KLASA6A_GRUDZIEN } from './klasa6a-grudzien';
+import { PYTANIA as KLASA4C_LEGENDY } from './klasa4c-legendy-wigilia';
 
 /** `prezentacja` = link do lekcji na projektor (np. na zastepstwo), pokazuje sie w zakladce Gra. */
 export type ZestawGry = { tytul: string; pytania: PytanieGry[]; prezentacja?: string };
 
 export const ZESTAWY_GIER: Record<string, ZestawGry> = {
   'klasa4-rozdzial3': { tytul: 'Rozdział III. Od pomysłu do działania', pytania: KLASA4_R3 },
+  'klasa4c-legendy-wigilia': { tytul: 'Klasa 4C. Legendy (Lech, Piast, Wars i Sawa) i Wigilia', pytania: KLASA4C_LEGENDY },
   'klasa5-dzial3': { tytul: 'Dział 3. Ideały, autorytety, idole', pytania: KLASA5_D3 },
   'klasa8-egzamin': { tytul: 'Klasa 8. Przed egzaminem ósmoklasisty', pytania: KLASA8_EGZAMIN },
   'klasa7-opowiesc-wigilijna': {
