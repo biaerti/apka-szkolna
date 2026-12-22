@@ -4,9 +4,6 @@
 // (punkty liczy ta strona, otwarte ocenia AI, nauczyciel moze poprawic) -> ranking.
 // Stan gry jest w sessionStorage, wiec odswiezenie projektora nie psuje gry.
 // Klawisze: spacja / strzalka w prawo = glowny przycisk.
-// Zestaw z tematami (pole `temat` przy pytaniu): przed kazdym tematem slajd "Przypomnienie",
-// ktory nauczyciel omawia krok po kroku, i dopiero potem pytania na telefony. W bazie faza sie
-// wtedy nie zmienia (lobby / wyniki), `gra.temat` = numer pytania, ktore czeka za slajdem.
 // Przy starcie: czas na pytanie (osobno zamkniete i otwarte), autoodtwarzanie (Pauza w trakcie)
 // i ranking po kazdym pytaniu albo tylko na koncu; w trakcie pytania "+10 s".
 
@@ -14,9 +11,7 @@ import clsx from 'clsx';
 import qrcode from 'qrcode-generator';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { PrzypomnienieSlideView } from '../components/slides/PrzypomnienieSlideView';
 import { ZESTAWY_GIER } from '../data/gry';
-import { przypomnienieById } from '../data/przypomnienia';
 import { getSupabase, isSupabaseConfigured } from '../data/supabase';
 import {
   KOLORY_KAFLI,
@@ -27,7 +22,6 @@ import {
   czasPytania,
   nowyKod,
   ocenZamkniete,
-  podzielNaTematy,
   publiczne,
   punktyZaOtwarta,
   ranking,
@@ -41,7 +35,7 @@ import {
 import type { OcenaAI } from '../lib/graOcena';
 
 type Faza = 'lobby' | 'pytanie' | 'ocena' | 'wyniki' | 'koniec';
-type Gra = { id: string; kod: string; pytania: PytanieGry[]; nr: number; faza: Faza; koniec?: number; temat?: number; auto?: boolean; ranking?: boolean; poPisanych?: number };
+type Gra = { id: string; kod: string; pytania: PytanieGry[]; nr: number; faza: Faza; koniec?: number; auto?: boolean; ranking?: boolean; poPisanych?: number };
 
 /** Ustawienia startu gry (pamietane w przegladarce). 0 = czas jak w zestawie. */
 type Ustawienia = { czasZamkniete: number; czasOtwarte: number; auto: boolean; ranking: boolean; poPisanych: number; wyjasnienia: boolean };
@@ -130,31 +124,6 @@ function Kafel({ i, tekst, wygaszony, dobry, licznik, maks }: { i: number; tekst
   );
 }
 
-/** Slajd z wyjasnieniem na kartce 1280x720, dopasowanej do wolnego miejsca. */
-function SlajdTematu({ id, przypomnienieId }: { id: string; przypomnienieId: string }) {
-  const pole = useRef<HTMLDivElement>(null);
-  const [skala, setSkala] = useState(0);
-  useEffect(() => {
-    const el = pole.current;
-    if (!el) return;
-    const zmierz = () => setSkala(Math.min(el.clientWidth / 1280, el.clientHeight / 720));
-    zmierz();
-    const obserwator = new ResizeObserver(zmierz);
-    obserwator.observe(el);
-    return () => obserwator.disconnect();
-  }, []);
-  return (
-    <div ref={pole} className="relative min-h-0 flex-1 overflow-hidden">
-      <div
-        className="absolute left-1/2 top-1/2 h-[720px] w-[1280px] overflow-hidden rounded-3xl bg-gray-950 text-white"
-        style={{ transform: `translate(-50%, -50%) scale(${skala})` }}
-      >
-        <PrzypomnienieSlideView key={id} slide={{ id, kind: 'przypomnienie', przypomnienieId }} />
-      </div>
-    </div>
-  );
-}
-
 const btn =
   'inline-flex min-h-12 items-center justify-center rounded-xl px-6 text-lg font-bold transition-transform active:translate-y-[2px] disabled:cursor-not-allowed disabled:opacity-40';
 const btnGlowny = clsx(btn, 'bg-white text-[#1e2140] shadow-[0_4px_0_rgba(0,0,0,0.3)] hover:bg-[#f1f0ff]');
@@ -165,8 +134,6 @@ export function QuizNaZywo() {
   const z = ZESTAWY_GIER[zestaw];
   const navigate = useNavigate();
   const [ile, setIle] = useState(20);
-  const tematy = useMemo(() => podzielNaTematy(z?.pytania ?? []), [z]);
-  const [bezTematow, setBezTematow] = useState<string[]>([]);
   const [ust, setUst] = useState<Ustawienia>(wczytajUstawienia);
   const [pauza, setPauza] = useState(false);
   const [poprawiam, setPoprawiam] = useState(false);
@@ -231,7 +198,6 @@ export function QuizNaZywo() {
       setGra((g) => {
         if (!g) return g;
         const n = { ...g, ...zmiana };
-        if (zmiana.faza) n.temat = undefined;
         if (zmiana.faza === 'pytanie') n.koniec = Date.now() + czasPytania(n.pytania[n.nr]) * 1000;
         return n;
       });
@@ -246,8 +212,7 @@ export function QuizNaZywo() {
     const sb = getSupabase();
     // Gry zyja jeden dzien - stare kasujemy przy kazdej nowej.
     await sb.from('gra_sesje').delete().lt('utworzona', new Date(Date.now() - 86400000).toISOString());
-    const wybrane = tematy.length > 0 ? tematy.filter((t) => !bezTematow.includes(t.temat)).flatMap((t) => t.pytania) : wybierzPytania(z.pytania, ile);
-    const pytania = wybrane.map((q) => zCzasem(ust.wyjasnienia ? q : bezWyjasnien(q), ust));
+    const pytania = wybierzPytania(z.pytania, ile).map((q) => zCzasem(ust.wyjasnienia ? q : bezWyjasnien(q), ust));
     for (let proba = 0; proba < 5; proba++) {
       const kod = nowyKod();
       const { data, error } = await sb
@@ -369,45 +334,21 @@ export function QuizNaZywo() {
     setGra((g) => (g ? { ...g, pytania, koniec: (g.koniec ?? Date.now()) + 10000 } : g));
   }
 
-  /** Nastepne pytanie, a gdy zaczyna nowy temat - najpierw slajd z wyjasnieniem. */
-  async function doPytania(nr: number) {
-    if (!gra) return;
-    const temat = gra.pytania[nr].temat;
-    if (!temat || gra.temat === nr) {
-      setOdp([]);
-      await ustaw({ nr, faza: 'pytanie' });
-      return;
-    }
-    setGra((g) => (g ? { ...g, temat: nr } : g));
-    if (gra.nr >= 0) {
-      const pub = gra.pytania.map(publiczne);
-      pub[gra.nr] = { ...poWynikach(gra.pytania[gra.nr]), tablica: przypomnienieById(temat)?.tytul ?? 'nowy temat' };
-      await getSupabase().from('gra_sesje').update({ pytania: pub }).eq('id', gra.id);
-    }
-  }
-
-  /** Dzwonek w polowie powtorki: od razu podium. */
-  async function zakonczWczesniej() {
-    if (!window.confirm('Zakończyć quiz i pokazać podium?')) return;
-    await pobierzWszystkie();
-    await ustaw({ faza: 'koniec' });
-  }
-
   const dalej = useCallback(async () => {
     if (!gra || zajety.current) return;
     setPauza(false);
-    if (gra.temat !== undefined) {
-      await doPytania(gra.temat);
-    } else if (gra.faza === 'lobby') {
+    if (gra.faza === 'lobby') {
       if (gracze.length === 0) return;
-      await doPytania(0);
+      setOdp([]);
+      await ustaw({ nr: 0, faza: 'pytanie' });
     } else if (gra.faza === 'pytanie') {
       await ustaw({ faza: 'ocena' });
     } else if (gra.faza === 'wyniki' && widok === 'wyniki' && gra.ranking) {
       await pokazRanking();
     } else if (gra.faza === 'wyniki') {
       if (gra.nr + 1 < gra.pytania.length) {
-        await doPytania(gra.nr + 1);
+        setOdp([]);
+        await ustaw({ nr: gra.nr + 1, faza: 'pytanie' });
       } else {
         await pobierzWszystkie();
         await ustaw({ faza: 'koniec' });
@@ -420,15 +361,12 @@ export function QuizNaZywo() {
       if ((e.target as HTMLElement)?.tagName === 'INPUT') return;
       if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
-        // Strzalka wcisnieta o raz za duzo na slajdzie z wyjasnieniem nie moze od razu zakonczyc pytania.
-        const p = gra?.faza === 'pytanie' ? gra.pytania[gra.nr] : null;
-        if (e.repeat || (p && gra?.koniec && Date.now() < gra.koniec - czasPytania(p) * 1000 + 3000)) return;
         void dalej();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [dalej, gra]);
+  }, [dalej]);
 
   // Autoodtwarzanie: wyniki -> ranking -> nastepne pytanie bez klikania (Pauza zatrzymuje).
   // Po pytaniach pisanych (wpisz, wlasnymi slowami) gra domyslnie staje na wynikach (do omowienia, "Wznow" rusza dalej) albo czeka `poPisanych` sekund.
@@ -436,7 +374,7 @@ export function QuizNaZywo() {
   dalejRef.current = dalej;
   const zatrzymanoNr = useRef(-1);
   useEffect(() => {
-    if (!gra?.auto || pauza || gra.faza !== 'wyniki' || gra.temat !== undefined) {
+    if (!gra?.auto || pauza || gra.faza !== 'wyniki') {
       setAutoKoniec(null);
       return;
     }
@@ -451,7 +389,7 @@ export function QuizNaZywo() {
     setAutoKoniec(Date.now() + ms);
     const t = setTimeout(() => void dalejRef.current(), ms);
     return () => clearTimeout(t);
-  }, [gra?.auto, gra?.faza, gra?.nr, gra?.temat, gra?.poPisanych, widok, pauza]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [gra?.auto, gra?.faza, gra?.nr, gra?.poPisanych, widok, pauza]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (gra?.faza === 'koniec') void pobierzWszystkie();
@@ -479,7 +417,7 @@ export function QuizNaZywo() {
   const pasek = (
     <header className="flex items-center gap-4 px-6 py-4">
       <p className="text-lg font-bold text-white/70">{z.tytul}</p>
-      {gra && gra.temat === undefined && gra.nr >= 0 && gra.faza !== 'koniec' && (
+      {gra && gra.nr >= 0 && gra.faza !== 'koniec' && (
         <p className="text-lg font-bold">
           Pytanie {gra.nr + 1} / {gra.pytania.length}
         </p>
@@ -550,33 +488,8 @@ export function QuizNaZywo() {
           <p className="text-xl font-bold text-white/60">Quiz na żywo</p>
           <h1 className="mt-2 text-5xl font-black leading-tight">{z.tytul}</h1>
           <p className="mt-4 text-lg text-white/70">
-            Pytania w zestawie: {z.pytania.length} ({Object.entries(typy).map(([t, n]) => `${n} × ${NAZWY_TYPOW[t as PytanieGry['typ']]}`).join(', ')}).
+            {z.pytania.length} pytań w zestawie: {Object.entries(typy).map(([t, n]) => `${n} × ${NAZWY_TYPOW[t as PytanieGry['typ']]}`).join(', ')}.
           </p>
-          {tematy.length > 0 ? (
-            <>
-              <p className="mt-10 text-lg font-bold">
-                Tematy: {tematy.length - bezTematow.length} z {tematy.length}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {tematy.map((t) => {
-                  const jest = !bezTematow.includes(t.temat);
-                  return (
-                    <button
-                      key={t.temat}
-                      type="button"
-                      aria-pressed={jest}
-                      onClick={() => setBezTematow((b) => (jest ? [...b, t.temat] : b.filter((x) => x !== t.temat)))}
-                      className={clsx(btn, 'min-h-10 px-4 text-base', jest ? 'bg-white text-[#1e2140]' : 'bg-white/10 text-white/60 hover:bg-white/20')}
-                    >
-                      {przypomnienieById(t.temat)?.tytul ?? t.temat}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="mt-2 text-white/60">Przy każdym temacie najpierw slajd z wyjaśnieniem (strzałka odsłania kolejny krok), potem pytania na telefony. Kliknij temat, żeby go pominąć.</p>
-            </>
-          ) : (
-            <>
           <p className="mt-10 text-lg font-bold">Ile pytań w tej grze?</p>
           <div className="mt-3 flex flex-wrap gap-3">
             {opcje.map((n) => (
@@ -591,8 +504,6 @@ export function QuizNaZywo() {
             ))}
           </div>
           <p className="mt-2 text-white/60">Pytania losują się z całego zestawu, w kolejności tematów.</p>
-            </>
-          )}
 
           <p className="mt-8 text-lg font-bold">Czas na pytanie</p>
           <div className="mt-2 grid gap-2 sm:grid-cols-[11rem_1fr] sm:items-center">
@@ -641,11 +552,11 @@ export function QuizNaZywo() {
                   onClick={() => setUst((u) => ({ ...u, poPisanych: c, auto: u.auto || c > 0 }))}
                   className={clsx(btn, 'min-h-10 px-4 text-base', (ust.auto ? ust.poPisanych : 0) === c ? 'bg-white text-[#1e2140]' : 'bg-white/10 text-white hover:bg-white/20')}
                 >
-                  {c === 0 ? 'czekaj na kliknięcie' : `dalej po ${c} s`}
+                  {c === 0 ? 'czekaj na kliknięcie' : `${c} s`}
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-white/60">Ile widać wyniki po „wpisz” i „własnymi słowami”. Wybór czasu włącza autoodtwarzanie, po pytaniach A-D gra rusza po 7 s.</p>
+            <p className="mt-2 text-white/60">Ile widać wyniki po „wpisz” i „własnymi słowami”, zanim gra ruszy dalej. Wybór czasu włącza autoodtwarzanie, po pytaniach A-D gra rusza po 7 s.</p>
           </div>
 
           <button
@@ -680,39 +591,9 @@ export function QuizNaZywo() {
             </button>
           )}
 
-          <button type="button" className={clsx(btnGlowny, 'mt-10 mb-10 min-h-16 px-10 text-2xl')} disabled={tematy.length > 0 && bezTematow.length === tematy.length} onClick={() => void otworz()}>
+          <button type="button" className={clsx(btnGlowny, 'mt-10 mb-10 min-h-16 px-10 text-2xl')} onClick={() => void otworz()}>
             Otwórz grę
           </button>
-        </main>
-      </div>
-    );
-  }
-
-  // --- Wyjasnienie tematu przed pytaniami ---
-  if (gra.temat !== undefined && gra.faza !== 'koniec') {
-    const wGrze = podzielNaTematy(gra.pytania);
-    const temat = gra.pytania[gra.temat].temat ?? '';
-    const i = wGrze.findIndex((t) => t.temat === temat);
-    return (
-      <div className={clsx(tlo, 'flex h-screen flex-col')}>
-        {pasek}
-        {komunikat}
-        <main className="flex min-h-0 flex-1 flex-col px-6 pb-5">
-          <SlajdTematu id={`quiz-${gra.id}-${temat}`} przypomnienieId={temat} />
-          <div className="flex items-center gap-3 pt-4">
-            <p className="text-lg font-bold text-white/70">
-              Temat {i + 1} / {wGrze.length}
-            </p>
-            <span className="flex-1" />
-            {gra.nr >= 0 && (
-              <button type="button" className={btnCichy} onClick={() => void zakonczWczesniej()}>
-                Zakończ quiz
-              </button>
-            )}
-            <button type="button" className={clsx(btnGlowny, 'min-h-14 px-10 text-xl')} onClick={() => void dalej()}>
-              Pytania na telefony
-            </button>
-          </div>
         </main>
       </div>
     );
@@ -839,7 +720,7 @@ export function QuizNaZywo() {
           <div className="mt-8 flex items-center justify-end">
             {autoLicznik}
             <button type="button" className={clsx(btnGlowny, 'min-h-14 px-10 text-xl')} onClick={() => void dalej()}>
-              {ostatnie ? 'Wyniki końcowe' : gra.pytania[gra.nr + 1].temat ? 'Następny temat' : 'Następne pytanie'}
+              {ostatnie ? 'Wyniki końcowe' : 'Następne pytanie'}
             </button>
           </div>
         </main>
@@ -1035,7 +916,7 @@ export function QuizNaZywo() {
           )}
           {wyniki && (
             <button type="button" className={clsx(btnGlowny, 'min-h-14 px-10 text-xl')} onClick={() => void dalej()}>
-              {gra.ranking ? 'Ranking' : gra.nr + 1 >= gra.pytania.length ? 'Wyniki końcowe' : gra.pytania[gra.nr + 1].temat ? 'Następny temat' : 'Następne pytanie'}
+              {gra.ranking ? 'Ranking' : gra.nr + 1 >= gra.pytania.length ? 'Wyniki końcowe' : 'Następne pytanie'}
             </button>
           )}
         </div>
