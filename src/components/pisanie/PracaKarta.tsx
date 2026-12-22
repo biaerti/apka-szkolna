@@ -5,7 +5,7 @@ import { Input } from '../ui/Input';
 import { Select } from '../ui/Select';
 import { Textarea } from '../ui/Textarea';
 import { adresZdjecia, usunPrace, zapiszPrace } from '../../data/pracePisemne';
-import { CZESCI_LISTU, maCzesc, type Blad, type PracaPisemna } from '../../lib/pracePisemne';
+import { CZESCI_LISTU, czySprawdzian, maCzesc, type Blad, type PracaPisemna } from '../../lib/pracePisemne';
 import type { Student } from '../../data/types';
 
 function Zdjecie({ sciezka }: { sciezka: string }) {
@@ -60,6 +60,7 @@ export function PracaKarta({
   onChanged: () => void;
 }) {
   const d = praca.dane;
+  const sprawdzian = czySprawdzian(d);
   const [studentId, setStudentId] = useState(praca.studentId ?? '');
   const [ocena, setOcena] = useState(d.ocena);
   const [brawo, setBrawo] = useState(d.informacja_dla_ucznia.brawo.join('\n'));
@@ -155,6 +156,28 @@ export function PracaKarta({
               <Input value={ocena} onChange={(e) => setOcena(e.target.value)} />
             </label>
           </div>
+          {sprawdzian && d.zadania && (
+            <table className="w-full">
+              <tbody>
+                {d.zadania.map((z) => (
+                  <tr key={z.nr} className="border-t border-gray-100">
+                    <td className="w-10 py-0.5 text-gray-400">{z.nr}</td>
+                    <td className="py-0.5">{z.tytul}</td>
+                    <td className={`py-0.5 text-right tabular-nums ${z.punkty < z.maks / 2 ? 'font-semibold text-red-600' : ''}`}>
+                      {z.punkty} / {z.maks}
+                    </td>
+                  </tr>
+                ))}
+                <tr className="border-t border-gray-300 font-semibold">
+                  <td />
+                  <td className="py-1">Razem ({Math.round(((d.punkty ?? 0) / (d.maks || 1)) * 100)}%)</td>
+                  <td className="py-1 text-right tabular-nums">
+                    {d.punkty} / {d.maks}
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          )}
           {d.uzasadnienie_oceny && <p className="text-gray-500">{d.uzasadnienie_oceny}</p>}
           <label className="block">
             <span className="text-gray-600">Brawo (każdy punkt w osobnej linii)</span>
@@ -164,16 +187,24 @@ export function PracaKarta({
             <span className="text-gray-600">Popraw</span>
             <Textarea rows={3} value={popraw} onChange={(e) => setPopraw(e.target.value)} />
           </label>
+          {!sprawdzian && (
+            <label className="block">
+              <span className="text-gray-600">Następnym razem</span>
+              <Input value={nastepnym} onChange={(e) => setNastepnym(e.target.value)} />
+            </label>
+          )}
           <label className="block">
-            <span className="text-gray-600">Następnym razem</span>
-            <Input value={nastepnym} onChange={(e) => setNastepnym(e.target.value)} />
-          </label>
-          <label className="block">
-            <span className="text-gray-600">Opinia o pisaniu (dla Ciebie, nie drukuje się)</span>
+            <span className="text-gray-600">{sprawdzian ? 'Notatka' : 'Opinia o pisaniu'} (dla Ciebie, nie drukuje się)</span>
             <Textarea rows={4} value={opinia} onChange={(e) => setOpinia(e.target.value)} />
           </label>
           {blad && <p className="text-red-600">{blad}</p>}
 
+          {sprawdzian && d.uwagi && (
+            <p className="text-gray-500">
+              <span className="font-medium">Wątpliwości przy sprawdzaniu:</span> {d.uwagi}
+            </p>
+          )}
+          {!sprawdzian && (
           <details className="rounded border border-gray-200 p-3">
             <summary className="cursor-pointer font-medium">Szczegóły oceny</summary>
             <div className="mt-2 space-y-1.5 text-gray-700">
@@ -198,6 +229,7 @@ export function PracaKarta({
               {d.uwagi && <p className="text-gray-500"><span className="font-medium">Uwagi przy przepisywaniu:</span> {d.uwagi}</p>}
             </div>
           </details>
+          )}
           <details className="rounded border border-gray-200 p-3">
             <summary className="cursor-pointer font-medium">Przepisany tekst (z błędami ucznia)</summary>
             <p className="mt-2 whitespace-pre-wrap font-serif text-gray-800">{d.transkrypcja}</p>

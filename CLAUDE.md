@@ -80,3 +80,9 @@ Po filmach do całego działu robimy dwa PDF-y (wzór: `materialy/klasa5-dzial2/
 - **Kahoot** (`kahoot.mjs` → `node materialy/kahoot.mjs <folder>`, wzór: `klasa5-dzial1`): ok. 30 pytań A-D z własnymi przykładami, PDF w `output/kahoot/`. Bartek wrzuca go w Kahoocie przez „PDF na kahoota”. Skrypt pilnuje limitów (pytanie 120 znaków, odpowiedź 75).
 - Wspólny druk HTML → PDF: `materialy/pdf.mjs` (headless Chrome). Znaczniki w treści: `**pogrubienie**`, `==zaznaczenie==`, `__podkreślenie__`, `~~skreślenie~~`.
 - Podgląd stron: pymupdf → PNG, obejrzeć przed wysłaniem.
+
+## Sprawdzanie sprawdzianów ze zdjęć (od 2026-12-22)
+Bartek robi zdjęcia prac, Claude oddaje skan z naniesionym sprawdzeniem (złe skreślone, dobre dopisane, punkty przy każdym zadaniu, krótki komentarz „odręcznym” pismem) w kolejności zdjęć, do spięcia z oryginałem - na oryginale jest tylko ocena.
+- **Oceniamy przyjaźnie**: za ortografię odejmujemy mało, za dobre rozumowanie z pomyloną definicją jest część punktów. Ocena z progów WZO (`ocenaZPunktow`) to tylko propozycja, na skanie są same punkty.
+- **W apce**: Klasa → **Sprawdziany** (dawniej „Pisanie”, `src/components/pisanie/SprawdzianyKlasy.tsx`): kolumna na każdy sprawdzian i wypracowanie, w karcie ucznia skan, punkty za zadania i uwagi, „drukuj skany” w kolejności zdjęć. Typy: `src/lib/pracePisemne.ts` (`rodzaj: 'sprawdzian'`). Paczkę (`prace.json` + `zdjecia/<klasa>/`) importuje Bartek, bo dane są szyfrowane jego hasłem.
+- Skany, oceny i paczki z nazwiskami trzymamy **poza repo** (repo jest publiczne).

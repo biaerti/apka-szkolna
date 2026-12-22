@@ -1,4 +1,4 @@
-// Prace pisemne uczniow - typy i logika bez sieci (dopasowanie podpisu do ucznia,
+// Prace pisemne i sprawdziany uczniow - typy i logika bez sieci (dopasowanie podpisu do ucznia,
 // odczyt paczki importu). Dostep do Supabase: src/data/pracePisemne.ts.
 //
 // Paczke przygotowuje Claude z fotek Bartka: folder z `prace.json` i zdjeciami
@@ -13,6 +13,14 @@ export interface InformacjaDlaUcznia {
   brawo: string[];
   popraw: string[];
   nastepnym_razem: string;
+}
+
+export interface WynikZadania {
+  /** Numer z arkusza, np. "4.1". */
+  nr: string;
+  tytul: string;
+  punkty: number;
+  maks: number;
 }
 
 /** Wszystko, co mowi cos o dziecku - w chmurze zaszyfrowane jednym kawalkiem. */
@@ -35,6 +43,11 @@ export interface PracaDane {
   opinia_dla_nauczyciela: string;
   informacja_dla_ucznia: InformacjaDlaUcznia;
   uwagi?: string;
+  /** Sprawdzian na punkty: `zdjecia` to sprawdzone skany (przód, tył) do wydruku. Bez pola = wypracowanie. */
+  rodzaj?: 'sprawdzian';
+  punkty?: number;
+  maks?: number;
+  zadania?: WynikZadania[];
 }
 
 export interface PracaPisemna {
@@ -49,6 +62,27 @@ export interface PracaPisemna {
   dane: PracaDane;
   /** Ścieżki w buckecie "prace" (losowe nazwy, zaszyfrowane bajty). */
   zdjecia: string[];
+}
+
+export function czySprawdzian(dane: Pick<PracaDane, 'rodzaj'>): boolean {
+  return dane.rodzaj === 'sprawdzian';
+}
+
+/** Skala procentowa z WZO (src/data/dokumenty.ts): 31 / 51 / 73 / 86 / 97 %. */
+export function ocenaZPunktow(punkty: number, maks: number): string {
+  const procent = maks > 0 ? Math.round((punkty / maks) * 100) : 0;
+  const progi = [31, 51, 73, 86, 97];
+  return String(1 + progi.filter((p) => procent >= p).length);
+}
+
+/** Krótki wynik na przycisku: "62/91 · 3" albo sama ocena wypracowania. */
+export function krotkiWynik(dane: PracaDane): string {
+  return czySprawdzian(dane) && dane.punkty !== undefined ? `${dane.punkty}/${dane.maks} · ${dane.ocena}` : dane.ocena;
+}
+
+/** Numer pracy w paczce (kolejność, w jakiej Bartek robił zdjęcia) - z końcówki id. */
+export function numerPracy(id: string): number {
+  return Number(/-(\d+)$/.exec(id)?.[1] ?? 0);
 }
 
 // --- paczka importu ---------------------------------------------------------------

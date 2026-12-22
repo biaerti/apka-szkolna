@@ -1,6 +1,6 @@
 // Prace pisemne uczniow - tabela prace_pisemne i prywatny bucket "prace"
 // (0041_prace_pisemne.sql). Poza store i silnikiem sync: prace czyta sie dopiero
-// na zakladce "Pisanie" w klasie, a zdjecia pobiera na zadanie.
+// na zakladce "Sprawdziany" w klasie (dawniej "Pisanie"), a zdjecia pobiera na zadanie.
 //
 // Szyfrowanie: `dane` (JSON) i bajty zdjec ida przez src/lib/studentCrypto.ts -
 // chmura widzi tylko id klasy/ucznia, temat zadania, date i losowe nazwy plikow.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dopasujKlase, dopasujUcznia, kluczKlasy, punktyPodpisu } from './pracePisemne';
+import { dopasujKlase, dopasujUcznia, kluczKlasy, krotkiWynik, numerPracy, ocenaZPunktow, punktyPodpisu } from './pracePisemne';
 import type { Student } from '../data/types';
 
 const s = (id: string, firstName: string, lastName: string, number = 1): Student => ({
@@ -60,5 +60,23 @@ describe('podpisy z paczki', () => {
     const k = [s('z', 'Zuzanna', 'Malinowska'), s('a', 'Adam', 'Abacki'), s('p', 'Paweł', 'Nowak')];
     expect(dopasujUcznia('Zuzia (u góry: Zuzanna Malinowska 4A)', k)).toBe('z');
     expect(dopasujUcznia('Twój wnuk Paweł', k)).toBe('p');
+  });
+});
+
+describe('sprawdziany na punkty', () => {
+  it('ocena według progów z WZO', () => {
+    expect([27, 28, 46, 66, 67, 78, 87, 88, 91].map((p) => ocenaZPunktow(p, 91))).toEqual(['1', '2', '3', '4', '4', '5', '5', '6', '6']);
+    expect(ocenaZPunktow(0, 0)).toBe('1');
+  });
+
+  it('krótki wynik: punkty i ocena, a przy wypracowaniu sama ocena', () => {
+    const baza = { podpis: 'Ola', transkrypcja: '', opinia_dla_nauczyciela: '', informacja_dla_ucznia: { brawo: [], popraw: [], nastepnym_razem: '' } };
+    expect(krotkiWynik({ ...baza, ocena: '4', rodzaj: 'sprawdzian', punkty: 70, maks: 91 })).toBe('70/91 · 4');
+    expect(krotkiWynik({ ...baza, ocena: '4+' })).toBe('4+');
+  });
+
+  it('numer pracy z końcówki id (kolejność zdjęć)', () => {
+    expect(numerPracy('sprawdzian-klasa4-rozdzial3-4b-12')).toBe(12);
+    expect(numerPracy('cos-bez-numeru')).toBe(0);
   });
 });

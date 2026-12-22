@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useStore } from '../data/store';
 import { Button } from '../components/ui/Button';
-import { wczytajPraceKlasy } from '../data/pracePisemne';
-import { CZESCI_LISTU, maCzesc, type PracaPisemna } from '../lib/pracePisemne';
+import { adresZdjecia, wczytajPraceKlasy } from '../data/pracePisemne';
+import { CZESCI_LISTU, czySprawdzian, maCzesc, numerPracy, type PracaPisemna } from '../lib/pracePisemne';
 import type { Student } from '../data/types';
 
 /**
@@ -108,6 +108,28 @@ function Kartka({ praca, uczen, klasa, dwie }: { praca: PracaPisemna; uczen?: St
   );
 }
 
+/** Sprawdzony skan na całą stronę A4; druk czeka, aż wszystkie się odszyfrują. */
+function Skan({ sciezka, onGotowy }: { sciezka: string; onGotowy: () => void }) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [blad, setBlad] = useState(false);
+  useEffect(() => {
+    let zywy = true;
+    adresZdjecia(sciezka).then(
+      (u) => zywy && setUrl(u),
+      () => zywy && setBlad(true),
+    );
+    return () => {
+      zywy = false;
+    };
+  }, [sciezka]);
+  return (
+    <div className="arkusz overflow-hidden bg-white shadow print:shadow-none" style={{ height: '296.9mm' }}>
+      {url && <img src={url} alt="" onLoad={onGotowy} className="h-full w-full object-contain" />}
+      {blad && <p className="p-8 text-red-600">Nie udało się otworzyć skanu.</p>}
+    </div>
+  );
+}
+
 export function PracePrint() {
   const { id } = useParams<{ id: string }>();
   const [params, setParams] = useSearchParams();
@@ -117,6 +139,7 @@ export function PracePrint() {
   const students = useStore((s) => s.students);
   const [prace, setPrace] = useState<PracaPisemna[] | null>(null);
   const [blad, setBlad] = useState<string | null>(null);
+  const [gotowe, setGotowe] = useState(0);
 
   useEffect(() => {
     if (!id) return;
@@ -126,8 +149,17 @@ export function PracePrint() {
   const klasa = classes.find((c) => c.id === id);
   const lista = useMemo(() => {
     const nr = (p: PracaPisemna) => students.find((s) => s.id === p.studentId)?.number ?? 999;
-    return (prace ?? []).filter((p) => !zadanie || p.zadanie === zadanie).sort((a, b) => nr(a) - nr(b));
+    const wybrane = (prace ?? []).filter((p) => !zadanie || p.zadanie === zadanie);
+    // Skany idą w kolejności kartek (jak zdjęcia), żeby dało się je spinać po kolei z oryginałami.
+    if (wybrane.length > 0 && wybrane.every((p) => czySprawdzian(p.dane))) {
+      return wybrane.sort((a, b) => numerPracy(a.id) - numerPracy(b.id));
+    }
+    return wybrane.sort((a, b) => nr(a) - nr(b));
   }, [prace, students, zadanie]);
+  const skany = lista.length > 0 && lista.every((p) => czySprawdzian(p.dane));
+  // Druk dwustronny: praca z jedną stroną dostaje pusty tył, żeby nie przesunęła następnych.
+  const strony = skany ? lista.flatMap((p) => (p.zdjecia.length % 2 ? [...p.zdjecia, null] : p.zdjecia)) : [];
+  const doWczytania = strony.filter(Boolean).length;
 
   return (
     <div className="min-h-screen bg-gray-200 print:bg-white">
@@ -136,10 +168,11 @@ export function PracePrint() {
         <Link to={`/klasy/${id}`}>
           <Button variant="secondary">Wróć</Button>
         </Link>
-        <Button onClick={() => window.print()} disabled={lista.length === 0}>
-          Drukuj ({lista.length})
+        <Button onClick={() => window.print()} disabled={lista.length === 0 || (skany && gotowe < doWczytania)}>
+          {skany && gotowe < doWczytania ? `Wczytuję skany ${gotowe}/${doWczytania}...` : `Drukuj (${lista.length})`}
         </Button>
-        <Button
+        {skany && <span className="text-sm text-gray-600">Drukuj dwustronnie, w kolorze (przerzucanie wzdłuż dłuższej krawędzi).</span>}
+        {!skany && <Button
           variant="secondary"
           onClick={() => {
             const p = new URLSearchParams(params);
@@ -149,12 +182,19 @@ export function PracePrint() {
           }}
         >
           {dwie ? 'Jedna kartka na A4' : 'Dwie na A4 (do przecięcia)'}
-        </Button>
+        </Button>}
         {blad && <span className="text-sm text-red-600">{blad}</span>}
         {prace === null && !blad && <span className="text-sm text-gray-500">Wczytuję...</span>}
       </div>
       <div className="mx-auto w-[210mm] space-y-4 print:space-y-0">
-        {(dwie ? poDwie(lista) : lista.map((p) => [p])).map((arkusz, i) => (
+        {strony.map((s, i) =>
+          s ? (
+            <Skan key={s} sciezka={s} onGotowy={() => setGotowe((n) => n + 1)} />
+          ) : (
+            <div key={`pusta-${i}`} className="arkusz bg-white" style={{ height: '296.9mm' }} />
+          ),
+        )}
+        {!skany && (dwie ? poDwie(lista) : lista.map((p) => [p])).map((arkusz, i) => (
           <div key={i} className="arkusz overflow-hidden shadow print:shadow-none" style={{ height: '297mm' }}>
             {arkusz.map((p, j) => (
               <div key={p.id} className={dwie && j === 0 ? 'border-b border-dashed border-gray-400' : ''}>

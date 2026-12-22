@@ -4,7 +4,7 @@ import { Button } from '../ui/Button';
 import { EmptyState } from '../ui/EmptyState';
 import { Table, THead, TBody, TR, TH, TD } from '../ui/Table';
 import { wczytajPraceKlasy } from '../../data/pracePisemne';
-import type { PracaPisemna } from '../../lib/pracePisemne';
+import { czySprawdzian, krotkiWynik, type PracaPisemna } from '../../lib/pracePisemne';
 import type { Student } from '../../data/types';
 import { ImportPracModal } from './ImportPracModal';
 import { PracaKarta } from './PracaKarta';
@@ -12,10 +12,10 @@ import { PracaKarta } from './PracaKarta';
 const krotkaData = (iso: string) => iso.slice(8, 10) + '.' + iso.slice(5, 7);
 
 /**
- * Zakladka "Pisanie" w klasie: prace pisemne kazdego ucznia (zdjecia, ocena,
- * informacja zwrotna, opinia o pisaniu) - do opinii na koniec roku i rozmow z rodzicami.
+ * Zakladka "Sprawdziany" w klasie (dawniej "Pisanie"): sprawdziany ze sprawdzonymi
+ * skanami i wypracowania kazdego ucznia (zdjecia, wynik, informacja zwrotna) - do opinii na koniec roku i rozmow z rodzicami.
  */
-export function PisanieKlasy({ classId, students }: { classId: string; students: Student[] }) {
+export function SprawdzianyKlasy({ classId, students }: { classId: string; students: Student[] }) {
   const [prace, setPrace] = useState<PracaPisemna[] | null>(null);
   const [blad, setBlad] = useState<string | null>(null);
   const [importOpen, setImportOpen] = useState(false);
@@ -30,9 +30,9 @@ export function PisanieKlasy({ classId, students }: { classId: string; students:
 
   const aktywni = useMemo(() => students.filter((s) => s.active), [students]);
   const zadania = useMemo(() => {
-    const m = new Map<string, string>();
-    for (const p of prace ?? []) if (!m.has(p.zadanie)) m.set(p.zadanie, p.tytul);
-    return [...m.entries()];
+    const m = new Map<string, PracaPisemna>();
+    for (const p of prace ?? []) if (!m.has(p.zadanie)) m.set(p.zadanie, p);
+    return [...m.values()];
   }, [prace]);
   const bezUcznia = (prace ?? []).filter((p) => !p.studentId || !students.some((s) => s.id === p.studentId));
 
@@ -45,7 +45,7 @@ export function PisanieKlasy({ classId, students }: { classId: string; students:
         className="mr-1.5 rounded border border-gray-200 px-2 py-0.5 text-sm hover:border-accent-400 hover:bg-accent-50"
         title={p.tytul}
       >
-        {krotkaData(p.data)} · <span className="font-semibold">{p.dane.ocena}</span>
+        <span className="font-semibold">{krotkiWynik(p.dane)}</span>
       </button>
     );
   }
@@ -54,21 +54,14 @@ export function PisanieKlasy({ classId, students }: { classId: string; students:
     <div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Button variant="secondary" onClick={() => setImportOpen(true)}>
-          Importuj prace
+          Importuj sprawdziany
         </Button>
-        {zadania.map(([zadanie, tytul]) => (
-          <Link key={zadanie} to={`/klasy/${classId}/pisanie/druk?zadanie=${encodeURIComponent(zadanie)}`} target="_blank">
-            <Button variant="secondary" title={tytul}>
-              Drukuj informacje zwrotne{zadania.length > 1 ? ` - ${tytul}` : ''}
-            </Button>
-          </Link>
-        ))}
       </div>
 
       {blad && <p className="mb-3 text-sm text-red-600">{blad}</p>}
-      {prace === null && !blad && <p className="text-sm text-gray-500">Wczytuję prace...</p>}
+      {prace === null && !blad && <p className="text-sm text-gray-500">Wczytuję sprawdziany...</p>}
       {prace !== null && prace.length === 0 && (
-        <EmptyState title="Brak prac" description="Zaimportuj paczkę prac przygotowaną z fotek." />
+        <EmptyState title="Brak sprawdzianów" description="Zaimportuj paczkę przygotowaną z fotek." />
       )}
 
       {prace !== null && prace.length > 0 && (
@@ -87,7 +80,21 @@ export function PisanieKlasy({ classId, students }: { classId: string; students:
               <TR>
                 <TH>Nr</TH>
                 <TH>Uczeń</TH>
-                <TH>Prace</TH>
+                {zadania.map((z) => (
+                  <TH key={z.zadanie}>
+                    <span className="block">{z.tytul}</span>
+                    <span className="font-normal normal-case">
+                      {krotkaData(z.data)} ·{' '}
+                      <Link
+                        to={`/klasy/${classId}/pisanie/druk?zadanie=${encodeURIComponent(z.zadanie)}`}
+                        target="_blank"
+                        className="text-accent-700 hover:underline"
+                      >
+                        {czySprawdzian(z.dane) ? 'drukuj skany' : 'drukuj informacje zwrotne'}
+                      </Link>
+                    </span>
+                  </TH>
+                ))}
               </TR>
             </THead>
             <TBody>
@@ -99,7 +106,14 @@ export function PisanieKlasy({ classId, students }: { classId: string; students:
                     <TD className="font-medium text-gray-900">
                       {s.lastName} {s.firstName}
                     </TD>
-                    <TD>{jego.length > 0 ? jego.map(chip) : <span className="text-gray-400">-</span>}</TD>
+                    {zadania.map((z) => {
+                      const praca = jego.filter((p) => p.zadanie === z.zadanie);
+                      return (
+                        <TD key={z.zadanie}>
+                          {praca.length > 0 ? praca.map(chip) : <span className="text-gray-400">-</span>}
+                        </TD>
+                      );
+                    })}
                   </TR>
                 );
               })}

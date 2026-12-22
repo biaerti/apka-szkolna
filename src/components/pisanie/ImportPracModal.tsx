@@ -8,6 +8,7 @@ import {
   czytajPaczke,
   dopasujKlase,
   kluczKlasy,
+  krotkiWynik,
   type Paczka,
   type PaczkaPraca,
   type PracaDane,
@@ -143,7 +144,7 @@ export function ImportPracModal({ open, onClose, onDone }: { open: boolean; onCl
     <Modal
       open={open}
       onClose={postep ? () => undefined : onClose}
-      title="Import prac pisemnych"
+      title="Import sprawdzianów i prac"
       widthClassName="max-w-3xl"
       footer={
         <>
@@ -190,7 +191,7 @@ export function ImportPracModal({ open, onClose, onDone }: { open: boolean; onCl
                         <td className="w-8 py-1 text-gray-400">{w.praca.nr}</td>
                         <td className="py-1 pr-2">
                           <span className="font-medium">{w.praca.podpis || 'bez podpisu'}</span>
-                          <span className="ml-2 text-gray-500">ocena {w.praca.ocena}</span>
+                          <span className="ml-2 text-gray-500">{krotkiWynik(w.praca)}</span>
                           {w.juzJest && <span className="ml-2 text-gray-500">już w apce</span>}
                         </td>
                         <td className="w-72 py-1">
