@@ -4,6 +4,7 @@
 import type { PytanieGry } from '../../lib/gra';
 import { PYTANIA as KLASA4_R3 } from './klasa4-rozdzial3';
 import { PYTANIA as KLASA5_D3 } from './klasa5-dzial3';
+import { PYTANIA as KLASA5_D3_POWTORKA } from './klasa5-dzial3-powtorka';
 import { PYTANIA as KLASA8_EGZAMIN } from './klasa8-egzamin';
 import { PYTANIA as KLASA7_OPOWIESC } from './klasa7-opowiesc-wigilijna';
 import { PYTANIA as KLASA6B_GRUDZIEN } from './klasa6b-grudzien';
@@ -19,6 +20,8 @@ export const ZESTAWY_GIER: Record<string, ZestawGry> = {
   'klasa4-rozdzial3': { tytul: 'Rozdział III. Od pomysłu do działania', pytania: KLASA4_R3 },
   'klasa4c-legendy-wigilia': { tytul: 'Klasa 4C. Legendy (Lech, Piast, Wars i Sawa) i Wigilia', pytania: KLASA4C_LEGENDY },
   'klasa5-dzial3': { tytul: 'Dział 3. Ideały, autorytety, idole', pytania: KLASA5_D3 },
+  // <folder>-powtorka = wyjasnienie na slajdzie przed kazdym tematem (pole `temat`), osobny przycisk w pasku "Po dziale".
+  'klasa5-dzial3-powtorka': { tytul: 'Klasa 5. Powtórka działu 3 - wyjaśnienie i pytania', pytania: KLASA5_D3_POWTORKA },
   'klasa8-egzamin': { tytul: 'Klasa 8. Przed egzaminem ósmoklasisty', pytania: KLASA8_EGZAMIN },
   'klasa7-opowiesc-wigilijna': {
     tytul: 'Klasa 7. „Opowieść wigilijna” - gatunek, problematyka, motywy',

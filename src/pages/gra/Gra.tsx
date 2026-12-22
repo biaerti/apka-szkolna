@@ -211,6 +211,19 @@ export function Gra() {
   const p = stan.pytanie;
   if (!p) return <div className={tlo}>{gora}<Srodek ikona="⏳" tytul="Czekaj…" /></div>;
 
+  // Miedzy tematami powtorki nauczyciel tlumaczy na tablicy - telefon ma nie rozpraszac.
+  if (stan.faza === 'wyniki' && p.tablica) {
+    return (
+      <div className={tlo}>
+        {gora}
+        <Srodek ikona="👀" tytul="Patrz na tablicę">
+          <p>Teraz: {p.tablica}</p>
+          <p>Za chwilę pytania.</p>
+        </Srodek>
+      </div>
+    );
+  }
+
   if (stan.faza === 'wyniki') {
     const w = stan.wynik;
     const s = w?.ocena?.stan;

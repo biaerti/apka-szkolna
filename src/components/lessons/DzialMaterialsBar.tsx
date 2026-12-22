@@ -46,6 +46,9 @@ export function DzialMaterialsBar({ grade, dzial }: { grade: string; dzial?: str
       {materialy && ZESTAWY_GIER[materialy.folder] && (
         <Link to={`/quiz/${materialy.folder}`} className={btn}>Quiz na żywo</Link>
       )}
+      {materialy && ZESTAWY_GIER[`${materialy.folder}-powtorka`] && (
+        <Link to={`/quiz/${materialy.folder}-powtorka`} className={btn}>Powtórka z quizem</Link>
+      )}
       {materialy && (
         <>
           <span className="mx-1 h-4 w-px bg-gray-300" aria-hidden="true" />

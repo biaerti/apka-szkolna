@@ -21,7 +21,7 @@ export function Gry() {
               <div className="min-w-0">
                 <p className="font-medium text-gray-900">{z.tytul}</p>
                 <p className="mt-0.5 text-sm text-gray-500">
-                  {z.pytania.length} pytań:{' '}
+                  Pytania: {z.pytania.length}, w tym{' '}
                   {KOLEJNOSC_TYPOW.filter((t) => ile(t) > 0)
                     .map((t) => `${NAZWY_TYPOW[t]} ${ile(t)}`)
                     .join(', ')}

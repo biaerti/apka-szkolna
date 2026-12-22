@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { bezWyjasnien, poWynikach, poprawnaOdpowiedz, zCzasem, czasPytania, ocenZamkniete, normalizuj, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
+import { bezWyjasnien, poWynikach, poprawnaOdpowiedz, zCzasem, czasPytania, ocenZamkniete, normalizuj, podzielNaTematy, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
 import { ZESTAWY_GIER } from '../data/gry';
+import { przypomnienieById } from '../data/przypomnienia';
 
 const jeden: PytanieGry = { typ: 'jeden', t: 'x', o: ['a', 'b', 'c', 'd'], ok: 2 };
 const wiele: PytanieGry = { typ: 'wiele', t: 'x', o: ['a', 'b', 'c', 'd'], ok: [0, 2] };
@@ -91,6 +92,27 @@ describe('gra', () => {
     expect(nowyKod(() => 0)).toBe('100000');
     expect(nowyKod(() => 0.9999999)).toMatch(/^\d{6}$/);
   });
+});
+
+describe('powtórka z wyjaśnieniem', () => {
+  it('dzieli zestaw na tematy, zwykły zestaw nie ma tematów, telefon nie dostaje id tematu', () => {
+    const zT: PytanieGry = { ...jeden, temat: 'a' };
+    expect(podzielNaTematy([zT, krotka, { ...wiele, temat: 'b' }]).map((t) => [t.temat, t.pytania.length])).toEqual([['a', 2], ['b', 1]]);
+    expect(podzielNaTematy([jeden, krotka])).toEqual([]);
+    expect(publiczne(zT)).not.toHaveProperty('temat');
+  });
+
+  for (const [folder, z] of Object.entries(ZESTAWY_GIER).filter(([f]) => f.endsWith('-powtorka'))) {
+    it(`${folder}: każdy temat ma slajd, 2 pytania A-D i 1 pisane`, () => {
+      const tematy = podzielNaTematy(z.pytania);
+      expect(tematy.flatMap((t) => t.pytania)).toHaveLength(z.pytania.length);
+      expect(new Set(tematy.map((t) => t.temat)).size).toBe(tematy.length);
+      for (const t of tematy) {
+        expect(przypomnienieById(t.temat), t.temat).toBeTruthy();
+        expect(t.pytania.map((p) => (p.typ === 'otwarta' || p.typ === 'krotka' ? 'pisane' : 'A-D')), t.temat).toEqual(['A-D', 'A-D', 'pisane']);
+      }
+    });
+  }
 });
 
 describe('zestawy', () => {

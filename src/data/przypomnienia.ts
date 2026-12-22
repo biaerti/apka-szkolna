@@ -36,6 +36,8 @@ export interface Przypomnienie {
 // Jedno zagadnienie na slajd (Bartek 2026-11-01: "rozdzielilbym, bo sa na 1 slajdzie oba zagadnienia").
 const R2 = (n: number) => `Powtórka rozdziału II · ${n}/9`;
 const R5 = (n: number) => `Powtórka działu 2 · ${n}/10`;
+// Bez numeru: na starcie quizu mozna pominac temat, a licznik "Temat 2 / 11" jest pod slajdem.
+const D3 = 'Powtórka działu 3';
 
 export const PRZYPOMNIENIA: Przypomnienie[] = [
   // ---------- Klasa 4, rozdzial II - lekcja 29 (powtorka z nauczycielem) ----------
@@ -245,6 +247,128 @@ export const PRZYPOMNIENIA: Przypomnienie[] = [
       { typ: 'regula', tekst: 'Tekst reklamowy ==namawia== do kupna albo skorzystania z usługi.' },
       { typ: 'czesci', czesci: [['NOWOŚĆ! GRATIS!', 'słowa-wabiki'], ['Tylko dziś!', 'pośpiech'], ['Będziesz najlepszy!', 'obietnica']] },
       { typ: 'regula', tekst: 'Reklama pokazuje świat ==piękniejszy niż naprawdę== - najpierw sprawdzam, potem kupuję.' },
+    ],
+  },
+
+  // ---------- Klasa 5, dzial 3 - powtorka z quizem (src/data/gry/klasa5-dzial3-powtorka.ts) ----------
+  {
+    id: 'p5-d3-epitet',
+    naglowek: D3,
+    tytul: 'Epitet',
+    kroki: [
+      { typ: 'regula', tekst: '**Epitet** określa rzeczownik. Odpowiada na pytanie ==jaki? jaka? jakie?==' },
+      { typ: 'pytanie', zdanie: 'Po parku biegał kudłaty pies.', od: 'pies', do: 'kudłaty', pytanie: 'jaki?', wynik: 'epitet' },
+      { typ: 'zamiana', pary: [['fajny pies', 'kudłaty pies'], ['ładny dom', 'drewniany dom']], podpis: 'trafny epitet pokazuje obraz' },
+      { typ: 'regula', tekst: 'Budują **nastrój**: ==ciemny== las straszy, ==słoneczny== zaprasza.' },
+    ],
+  },
+  {
+    id: 'p5-d3-autorytet',
+    naglowek: D3,
+    tytul: 'Autorytet, idol, dedykacja',
+    kroki: [
+      { typ: 'czesci', czesci: [['autorytet', 'szanuję za to, jak postępuje'], ['idol', 'podziwiam za sławę, wygląd, talent']] },
+      { typ: 'regula', tekst: 'Autorytet ==nie musi być sławny==: babcia, trener, starszy brat.' },
+      { typ: 'regula', tekst: 'Idol, który dobrze postępuje, może być **też autorytetem**.' },
+      { typ: 'regula', tekst: '**Dedykacja** - krótki zapis ==przed tekstem== utworu: komu autor go poświęca.' },
+    ],
+  },
+  {
+    id: 'p5-d3-opinia',
+    naglowek: D3,
+    tytul: 'Informacja czy opinia?',
+    kroki: [
+      { typ: 'regula', tekst: '**Tekst publicystyczny** (artykuł, wywiad) mówi o ==aktualnych sprawach==. Są w nim informacje i opinie.' },
+      { typ: 'czesci', czesci: [['Basen ma 25 metrów.', 'informacja - da się sprawdzić'], ['Basen jest za krótki.', 'opinia - ktoś tak uważa']] },
+      { typ: 'regula', tekst: 'Słowa opinii: ==moim zdaniem, chyba, najlepszy, wszyscy==.' },
+      { typ: 'czesci', czesci: [['artykuł', 'pisze dziennikarz'], ['wywiad', 'pytania i odpowiedzi']] },
+    ],
+  },
+  {
+    id: 'p5-d3-przymiotnik',
+    naglowek: D3,
+    tytul: 'Odmiana przymiotnika',
+    kroki: [
+      { typ: 'regula', tekst: 'Ma ten sam ==przypadek, liczbę i rodzaj== co rzeczownik.' },
+      { typ: 'czesci', czesci: [['oni: mili chłopcy', 'męskoosobowy'], ['one: miłe psy, miłe panie', 'niemęskoosobowy']] },
+      { typ: 'zamiana', pary: [['zdolne uczniowie', 'zdolni uczniowie'], ['szybcy konie', 'szybkie konie']] },
+      { typ: 'regula', tekst: 'Na -cy, -dzy, -czy, -ży bez zmian: obcy pan - ==obcy panowie==. Wyjątek: duży - ==duzi==.' },
+    ],
+  },
+  {
+    id: 'p5-d3-stopniowanie',
+    naglowek: D3,
+    tytul: 'Stopniowanie przymiotników',
+    kroki: [
+      { typ: 'czesci', czesci: [['miły', 'stopień równy'], ['milszy', 'stopień wyższy'], ['najmilszy', 'stopień najwyższy']] },
+      { typ: 'czesci', czesci: [['szybki - szybszy', 'regularnie'], ['dobry - lepszy', 'nieregularnie'], ['bardziej zmęczony', 'opisowo']] },
+      { typ: 'zamiana', pary: [['bardziej milszy', 'milszy'], ['dobrzejszy', 'lepszy']], podpis: 'dwa częste błędy' },
+      { typ: 'regula', tekst: 'Nie stopniujemy: ==drewniany, polski, koci== - nie da się bardziej.' },
+    ],
+  },
+  {
+    id: 'p5-d3-film',
+    naglowek: D3,
+    tytul: 'Ludzie filmu i rodzaje filmów',
+    kroki: [
+      { typ: 'czesci', czesci: [['reżyser', 'kieruje ekipą'], ['scenarzysta', 'pisze scenariusz'], ['operator', 'filmuje'], ['montażysta', 'skleja sceny']] },
+      { typ: 'czesci', czesci: [['scenograf', 'dekoracje'], ['charakteryzator', 'makijaż, peruki'], ['kaskader', 'niebezpieczne sceny']] },
+      { typ: 'czesci', czesci: [['fabularny', 'wymyślona historia, aktorzy'], ['dokumentalny', 'prawdziwe wydarzenia'], ['animowany', 'rysunki, lalki, komputer']] },
+      { typ: 'regula', tekst: '**Gatunek** to temat i nastrój filmu: ==komedia, kryminał, fantasy==.' },
+    ],
+  },
+  {
+    id: 'p5-d3-sprawozdanie',
+    naglowek: D3,
+    tytul: 'Sprawozdanie z filmu',
+    kroki: [
+      { typ: 'czesci', czesci: [['wstęp', 'kiedy, gdzie, z kim, tytuł'], ['rozwinięcie', 'krótko o czym i co zrobiło wrażenie'], ['zakończenie', 'ocena i dlaczego']] },
+      { typ: 'regula', tekst: 'Co zrobiło wrażenie? ==Gra aktorów, muzyka, kostiumy, scenografia, efekty==.' },
+      { typ: 'zamiana', pary: [['Film był fajny.', 'Film mi się podobał, bo trzymał w napięciu.']], podpis: 'ocena zawsze z uzasadnieniem' },
+      { typ: 'regula', tekst: 'Nie opowiadam wszystkiego po kolei i ==nie zdradzam zakończenia==.' },
+    ],
+  },
+  {
+    id: 'p5-d3-liczebnik',
+    naglowek: D3,
+    tytul: 'Liczebnik główny i porządkowy',
+    kroki: [
+      { typ: 'czesci', czesci: [['pięć', 'główny - ile?'], ['piąty', 'porządkowy - który?']] },
+      { typ: 'czesci', czesci: [['dwa psy, dwa okna', 'rodzaj męski i nijaki'], ['dwie siostry', 'rodzaj żeński'], ['dwaj bracia', 'mężczyźni']] },
+      { typ: 'regula', tekst: 'Datę czytamy porządkowo: 5 maja to ==piątego maja==.' },
+    ],
+  },
+  {
+    id: 'p5-d3-zbiorowy',
+    naglowek: D3,
+    tytul: 'Liczebnik zbiorowy i lata',
+    kroki: [
+      { typ: 'regula', tekst: '**Liczebniki zbiorowe**: ==dwoje, troje, czworo, pięcioro==.' },
+      { typ: 'czesci', czesci: [['czworo kociąt', 'dzieci i młode zwierzęta'], ['dwoje uczniów', 'chłopiec i dziewczynka'], ['dwoje drzwi', 'tylko liczba mnoga']] },
+      { typ: 'czesci', czesci: [['dwoje', 'kto? co?'], ['dwojga', 'kogo? czego?'], ['dwojgu', 'komu? czemu?'], ['dwojgiem', 'z kim? z czym?']] },
+      { typ: 'regula', tekst: 'W latach odmieniamy **dwa ostatnie wyrazy**: w dwa tysiące ==dwudziestym szóstym== roku.' },
+    ],
+  },
+  {
+    id: 'p5-d3-daty',
+    naglowek: D3,
+    tytul: 'Daty i kropka po liczbie',
+    kroki: [
+      { typ: 'czesci', czesci: [['5.05.2027', 'same cyfry arabskie - kropki'], ['5 V 2027', 'miesiąc rzymski - bez kropek'], ['5 maja 2027 r.', 'słowem - po dniu bez kropki']] },
+      { typ: 'czesci', czesci: [['I', 'styczeń'], ['IV', 'kwiecień'], ['V', 'maj'], ['VI', 'czerwiec'], ['IX', 'wrzesień'], ['XI', 'listopad'], ['XII', 'grudzień']] },
+      { typ: 'regula', tekst: 'Kropka po cyfrze = liczebnik porządkowy: ==8. piętro== to ósme piętro.' },
+      { typ: 'zamiana', pary: [['3. maja', '3 maja'], ['w 5 klasie', 'w 5. klasie']] },
+    ],
+  },
+  {
+    id: 'p5-d3-ou',
+    naglowek: D3,
+    tytul: 'Pisownia ó i u',
+    kroki: [
+      { typ: 'czesci', czesci: [['stół - stoły', 'ó, bo wymienia się na o'], ['Kraków, żarówka', 'ó w -ów, -ówka, -ówna']] },
+      { typ: 'czesci', czesci: [['rysunek', '-unek'], ['kotuś', '-uś'], ['malutki', '-utki'], ['serduszko', '-uszko']] },
+      { typ: 'regula', tekst: 'W zakończeniach **zdrobnień** zawsze ==u==: mamusia, kwiatuszek.' },
+      { typ: 'regula', tekst: 'Nie ma wymiany ani zasady? ==Sprawdzam w słowniku==.' },
     ],
   },
 ];

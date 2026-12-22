@@ -3,7 +3,7 @@
 // trafiaja do bazy (telefon ucznia dostaje tylko liczbe kafelkow albo pole do pisania).
 // Odpowiedzi otwarte ocenia AI (api/gra-ocen.ts), nauczyciel moze to poprawic.
 
-export type PytanieGry =
+export type PytanieGry = (
   /** Jednokrotny wybor: `ok` = indeks poprawnej odpowiedzi (od 0). */
   | { typ: 'jeden'; t: string; o: string[]; ok: number; czas?: number; dlaczego?: string }
   /** Wielokrotny wybor: `ok` = indeksy wszystkich poprawnych. */
@@ -11,14 +11,19 @@ export type PytanieGry =
   /** Krotka odpowiedz wpisywana: musi pasowac do jednej z wersji (wielkosc liter i kropka bez znaczenia, ogonki tak). */
   | { typ: 'krotka'; t: string; ok: string[]; czas?: number; dlaczego?: string }
   /** Odpowiedz wlasnymi slowami, ocenia AI wg wzoru i kryteriow. */
-  | { typ: 'otwarta'; t: string; wzor: string; kryteria: string; maks: number; czas?: number };
+  | { typ: 'otwarta'; t: string; wzor: string; kryteria: string; maks: number; czas?: number }
+) & {
+  /** Powtorka z wyjasnieniem: id przypomnienia (src/data/przypomnienia.ts), ktore nauczyciel omawia PRZED tym pytaniem. */
+  temat?: string;
+};
 
 export type TypPytania = PytanieGry['typ'];
 
 /** To, co widzi telefon ucznia (zapisane w gra_sesje.pytania). */
 /** Po zamknieciu pytania dochodzi `poprawna` (tekst dla telefonu ucznia: dobra odpowiedz albo wzor)
- *  i `dlaczego` - krotkie wyjasnienie, gdy zestaw je ma, a nauczyciel ich nie wylaczyl. */
-export type PytaniePubliczne = { typ: TypPytania; czas: number; n?: number; t?: string; poprawna?: string; dlaczego?: string };
+ *  i `dlaczego` - krotkie wyjasnienie, gdy zestaw je ma, a nauczyciel ich nie wylaczyl.
+ *  `tablica` = nauczyciel omawia juz nastepny temat (telefon: "Patrz na tablicę"). */
+export type PytaniePubliczne = { typ: TypPytania; czas: number; n?: number; t?: string; poprawna?: string; dlaczego?: string; tablica?: string };
 
 /** Odpowiedz ucznia (gra_odpowiedzi.odpowiedz). */
 export type OdpowiedzGry = { wybor: number } | { wybor: number[] } | { tekst: string };
@@ -146,6 +151,16 @@ export function wybierzPytania<T>(pytania: T[], ile: number, los: () => number =
     .slice(0, ile)
     .sort((a, b) => a - b)
     .map((i) => pytania[i]);
+}
+
+/** Zestaw z wyjasnieniami podzielony na tematy: temat zaczyna sie od pytania z polem `temat`. Zwykly zestaw = []. */
+export function podzielNaTematy(pytania: PytanieGry[]): { temat: string; pytania: PytanieGry[] }[] {
+  const tematy: { temat: string; pytania: PytanieGry[] }[] = [];
+  for (const p of pytania) {
+    if (p.temat) tematy.push({ temat: p.temat, pytania: [p] });
+    else tematy[tematy.length - 1]?.pytania.push(p);
+  }
+  return tematy;
 }
 
 export type GraczWyniku = { id: string; nick: string };
