@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bezWyjasnien, poWynikach, poprawnaOdpowiedz, zCzasem, czasPytania, ocenZamkniete, normalizuj, pasujeKrotka, podzielNaTematy, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
+import { bezWyjasnien, poWynikach, poprawnaOdpowiedz, zCzasem, czasPytania, ocenZamkniete, normalizuj, pasujeKrotka, podzielNaTematy, publiczne, punktyZaOtwarta, ranking, wybierzPytania, zaliczKrotka, nowyKod, type PytanieGry } from './gra';
 import { ZESTAWY_GIER } from '../data/gry';
 import { przypomnienieById } from '../data/przypomnienia';
 
@@ -39,6 +39,12 @@ describe('punkty', () => {
     expect(pasujeKrotka(data, ['9.11.2026'], '9 11 2026')).toBe(false);
     expect(pasujeKrotka(data, ['9.11.2026'], '9.11.2026 r.')).toBe(true);
     expect(pasujeKrotka('Gniezno założył Lech czy Czech?', ['Lech'], 'Lech Czech')).toBe(false);
+  });
+
+  it('nauczyciel zalicza wpisaną odpowiedź: tyle punktów co za dobrą, da się cofnąć', () => {
+    if (krotka.typ !== 'krotka') throw new Error();
+    expect(zaliczKrotka(krotka, 15000, true)).toEqual({ punkty: ocenZamkniete(krotka, { tekst: 'król' }, 15000).punkty, ocena: { stan: 'dobrze', dlaczego: 'Zaliczył nauczyciel.' } });
+    expect(zaliczKrotka(krotka, 15000, false)).toEqual({ punkty: 0, ocena: { stan: 'zle' } });
   });
 
   it('otwarta: punkty AI na punkty gry', () => {

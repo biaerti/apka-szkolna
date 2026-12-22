@@ -27,6 +27,7 @@ import {
   czasPytania,
   nowyKod,
   ocenZamkniete,
+  pasujeKrotka,
   podzielNaTematy,
   publiczne,
   punktyZaOtwarta,
@@ -34,6 +35,7 @@ import {
   wybierzPytania,
   poWynikach,
   zCzasem,
+  zaliczKrotka,
   type Ocena,
   type OdpowiedzGry,
   type PytanieGry,
@@ -85,6 +87,9 @@ function wczytaj(zestaw: string): Gra | null {
     return null;
   }
 }
+
+/** Te same wpisane odpowiedzi (bez wielkosci liter) sa na wynikach jednym kafelkiem. */
+const kluczWpisanej = (r: Odp): string => ('tekst' in r.odpowiedz ? r.odpowiedz.tekst.trim().toLowerCase() : '');
 
 function adresGry(): string {
   const host = window.location.host;
@@ -199,6 +204,10 @@ export function QuizNaZywo() {
       if (gra.faza === 'pytanie') {
         const { data: o } = await sb.from('gra_odpowiedzi').select('*').eq('sesja', gra.id).eq('nr', gra.nr);
         if (!stop && o) setOdp(o as Odp[]);
+      } else if (gra.faza === 'wyniki') {
+        // Po odswiezeniu projektora na wynikach odpowiedzi trzeba pobrac od nowa.
+        const { data: o } = await sb.from('gra_odpowiedzi').select('*').eq('sesja', gra.id).eq('nr', gra.nr);
+        if (!stop && o) setOdp((stare) => (stare.length > 0 ? stare : (o as Odp[])));
       }
     };
     void tick();
@@ -350,6 +359,21 @@ export function QuizNaZywo() {
     const { error } = await getSupabase().from('gra_odpowiedzi').update({ punkty: w.punkty, ocena }).eq('id', r.id);
     if (error) setBlad(error.message);
     else setOdp((lista) => lista.map((x) => (x.id === r.id ? { ...x, punkty: w.punkty, ocena } : x)));
+  }
+
+  /** Klik w czerwona odpowiedz na wynikach: zaliczona wszystkim, ktorzy tak wpisali (drugi klik cofa). */
+  async function zaliczWpisana(tekst: string, zaliczona: boolean) {
+    const p = gra?.pytania[gra.nr];
+    if (p?.typ !== 'krotka') return;
+    setPauza(true);
+    const zmienione = odp.filter((r) => kluczWpisanej(r) === tekst).map((r) => ({ ...r, ...zaliczKrotka(p, r.ms, zaliczona) }));
+    const { error } = await getSupabase().from('gra_odpowiedzi').upsert(zmienione);
+    if (error) {
+      setBlad(`Nie udało się zapisać punktów: ${error.message}`);
+      return;
+    }
+    setBlad(null);
+    setOdp((lista) => lista.map((x) => zmienione.find((z) => z.id === x.id) ?? x));
   }
 
   async function pokazRanking() {
@@ -920,16 +944,24 @@ export function QuizNaZywo() {
             <ul className="mt-4 flex flex-wrap gap-3">
               {Object.entries(
                 odp.reduce<Record<string, { n: number; ok: boolean; kto: string[] }>>((a, r) => {
-                  const t = 'tekst' in r.odpowiedz ? r.odpowiedz.tekst.trim().toLowerCase() : '';
+                  const t = kluczWpisanej(r);
                   a[t] = { n: (a[t]?.n ?? 0) + 1, ok: r.ocena?.stan === 'dobrze', kto: [...(a[t]?.kto ?? []), nickOf(r.gracz)] };
                   return a;
                 }, {}),
               )
                 .sort((a, b) => b[1].n - a[1].n)
                 .map(([t, v]) => (
-                  <li key={t} className={clsx('rounded-xl px-4 py-2 text-2xl font-bold', v.ok ? 'bg-[#2f9e5b]' : 'bg-[#e5484d]/80')}>
-                    {t || '(pusto)'} <span className="text-white/70">× {v.n}</span>
-                    {ktoCo && <span className="block text-lg font-normal text-white/85">{v.kto.join(' · ')}</span>}
+                  <li key={t}>
+                    <button
+                      type="button"
+                      disabled={pasujeKrotka(p.t, p.ok, t)}
+                      title={pasujeKrotka(p.t, p.ok, t) ? undefined : v.ok ? 'Kliknij, żeby cofnąć zaliczenie' : 'Kliknij, żeby zaliczyć tę odpowiedź'}
+                      onClick={() => void zaliczWpisana(t, !v.ok)}
+                      className={clsx('rounded-xl px-4 py-2 text-left text-2xl font-bold enabled:hover:ring-4 enabled:hover:ring-white/40', v.ok ? 'bg-[#2f9e5b]' : 'bg-[#e5484d]/80')}
+                    >
+                      {t || '(pusto)'} <span className="text-white/70">× {v.n}</span>
+                      {ktoCo && <span className="block text-lg font-normal text-white/85">{v.kto.join(' · ')}</span>}
+                    </button>
                   </li>
                 ))}
             </ul>

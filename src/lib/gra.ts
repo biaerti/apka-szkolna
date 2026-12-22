@@ -151,6 +151,12 @@ export function ocenZamkniete(p: PytanieGry, odp: OdpowiedzGry, ms: number): { p
   throw new Error('Pytanie otwarte ocenia AI');
 }
 
+/** Nauczyciel zalicza wpisana odpowiedz (punkty jak za dobra, z premia za czas) albo cofa zaliczenie. */
+export function zaliczKrotka(p: Extract<PytanieGry, { typ: 'krotka' }>, ms: number, zaliczona: boolean): { punkty: number; ocena: Ocena } {
+  if (!zaliczona) return { punkty: 0, ocena: { stan: 'zle' } };
+  return { punkty: ocenZamkniete(p, { tekst: p.ok[0] }, ms).punkty, ocena: { stan: 'dobrze', dlaczego: 'Zaliczył nauczyciel.' } };
+}
+
 /** Punkty AI (0..maks) na punkty gry. Bez premii za czas - pisanie trwa. */
 export function punktyZaOtwarta(ai: number, maks: number, dlaczego?: string): { punkty: number; ocena: Ocena } {
   const a = Math.max(0, Math.min(maks, Math.round(ai)));
