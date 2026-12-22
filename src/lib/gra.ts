@@ -8,7 +8,7 @@ export type PytanieGry = (
   | { typ: 'jeden'; t: string; o: string[]; ok: number; czas?: number; dlaczego?: string }
   /** Wielokrotny wybor: `ok` = indeksy wszystkich poprawnych. */
   | { typ: 'wiele'; t: string; o: string[]; ok: number[]; czas?: number; dlaczego?: string }
-  /** Krotka odpowiedz wpisywana: musi pasowac do jednej z wersji (wielkosc liter i kropka bez znaczenia, ogonki tak). */
+  /** Krotka odpowiedz wpisywana: musi pasowac do jednej z wersji (wielkosc liter, kropka i slowa powtorzone z pytania bez znaczenia, ogonki tak). */
   | { typ: 'krotka'; t: string; ok: string[]; czas?: number; dlaczego?: string }
   /** Odpowiedz wlasnymi slowami, ocenia AI wg wzoru i kryteriow. */
   | { typ: 'otwarta'; t: string; wzor: string; kryteria: string; maks: number; czas?: number }
@@ -95,6 +95,28 @@ export function normalizuj(tekst: string): string {
     .trim();
 }
 
+/** Slowa, ktore uczniowie dopisuja do dobrej odpowiedzi („był biały”, „to Lech”). Bez „nie” - zmienia sens. */
+const DODATKOWE = new Set(['to', 'jest', 'był', 'była', 'było', 'były', 'są', 'kolor', 'koloru', 'robi', 'robił', 'nazywa', 'się', 'nazywał', 'nazywała', 'od', 'o', 'w', 'na', 'nad', 'do']);
+/** Tylko po spacjach i bez interpunkcji na brzegach slowa: kropki w dacie „9.11.2026” dalej sie licza. */
+const slowa = (tekst: string): string[] => normalizuj(tekst).split(' ').map((s) => s.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter(Boolean);
+
+/** Krotka odpowiedz: dokladnie jedna z wersji albo wersja + slowa powtorzone z pytania („koła do wozów”).
+ *  Literowki nadal sa bledem. Przy pytaniu „X czy Y” slow z pytania nie pomijamy (uczen wpisalby oba). */
+export function pasujeKrotka(pytanie: string, wersje: string[], tekst: string): boolean {
+  const n = normalizuj(tekst);
+  if (wersje.some((w) => normalizuj(w) === n)) return true;
+  const zPytania = slowa(pytanie);
+  const pomijalne = new Set([...DODATKOWE, ...(zPytania.includes('czy') ? [] : zPytania)]);
+  pomijalne.delete('nie');
+  const odp = slowa(tekst);
+  return wersje.some((w) => {
+    const wzor = slowa(w);
+    if (wzor.length === 0) return false;
+    // Wersja musi stac w odpowiedzi w calosci, a reszta slow ma byc bez znaczenia.
+    return odp.some((_, i) => wzor.every((s, j) => odp[i + j] === s) && odp.every((s, j) => (j >= i && j < i + wzor.length) || pomijalne.has(s)));
+  });
+}
+
 /** Premia za szybkosc jak w Kahoocie: od 1000 (od razu) do 500 (na ostatnia sekunde). */
 function zaCzas(ms: number, czasS: number): number {
   const ulamek = Math.min(1, Math.max(0, ms / (czasS * 1000)));
@@ -123,8 +145,7 @@ export function ocenZamkniete(p: PytanieGry, odp: OdpowiedzGry, ms: number): { p
   }
   if (p.typ === 'krotka') {
     if (!('tekst' in odp)) return zle;
-    const n = normalizuj(odp.tekst);
-    if (!p.ok.some((w) => normalizuj(w) === n)) return zle;
+    if (!pasujeKrotka(p.t, p.ok, odp.tekst)) return zle;
     return { punkty: Math.round(MAKS_PUNKTOW * zaCzas(ms, czas)), ocena: { stan: 'dobrze' } };
   }
   throw new Error('Pytanie otwarte ocenia AI');

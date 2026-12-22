@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bezWyjasnien, poWynikach, poprawnaOdpowiedz, zCzasem, czasPytania, ocenZamkniete, normalizuj, podzielNaTematy, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
+import { bezWyjasnien, poWynikach, poprawnaOdpowiedz, zCzasem, czasPytania, ocenZamkniete, normalizuj, pasujeKrotka, podzielNaTematy, publiczne, punktyZaOtwarta, ranking, wybierzPytania, nowyKod, type PytanieGry } from './gra';
 import { ZESTAWY_GIER } from '../data/gry';
 import { przypomnienieById } from '../data/przypomnienia';
 
@@ -27,6 +27,18 @@ describe('punkty', () => {
     expect(ocenZamkniete(krotka, { tekst: 'krul' }, 0).ocena.stan).toBe('zle');
     expect(ocenZamkniete(krotka, { tekst: 'krol' }, 0).ocena.stan).toBe('zle');
     expect(normalizuj('„Najlepszy”!')).toBe('najlepszy');
+  });
+
+  it('krótka: słowa powtórzone z pytania nie psują dobrej odpowiedzi (z gry 4C, 22.12)', () => {
+    const kon = 'Jakiego koloru był święty koń w osadzie braci?';
+    for (const o of ['był biały', 'koloru białego', 'był kolor białego', 'Biały.']) expect(pasujeKrotka(kon, ['biały', 'białego'], o), o).toBe(true);
+    expect(pasujeKrotka('Co robił kołodziej? Dokończ: robił … do wozów.', ['koła'], 'koła do wozów')).toBe(true);
+    expect(pasujeKrotka('Według legendy nazwa Gniezno pochodzi od słowa…', ['gniazdo'], 'pochodzi od słowa gniazdo')).toBe(true);
+    for (const o of ['nie biały', 'biały albo czarny', 'brązowy', 'był', 'bialy', '']) expect(pasujeKrotka(kon, ['biały'], o), o).toBe(false);
+    const data = 'Zapisz datę cyframi arabskimi: 9 listopada 2026 r.';
+    expect(pasujeKrotka(data, ['9.11.2026'], '9 11 2026')).toBe(false);
+    expect(pasujeKrotka(data, ['9.11.2026'], '9.11.2026 r.')).toBe(true);
+    expect(pasujeKrotka('Gniezno założył Lech czy Czech?', ['Lech'], 'Lech Czech')).toBe(false);
   });
 
   it('otwarta: punkty AI na punkty gry', () => {
